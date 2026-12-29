@@ -1,0 +1,1241 @@
+{
+  "version": 1,
+  "title": "Hello America UI Kit",
+  "componentCount": 49,
+  "categories": [
+    "Foundation",
+    "Explore",
+    "Learn",
+    "Plan",
+    "Journey",
+    "Mentor",
+    "System"
+  ],
+  "components": [
+    {
+      "id": "button-group",
+      "group": "Foundation",
+      "name": "Action buttons",
+      "summary": "Consistent primary, secondary, text and disabled actions.",
+      "defaults": {
+        "id": "action-demo",
+        "items": [
+          {
+            "text": "Tiếp tục",
+            "variant": "primary",
+            "action": "continue"
+          },
+          {
+            "text": "Lưu lại",
+            "variant": "secondary",
+            "action": "save"
+          },
+          {
+            "text": "Quay lại",
+            "variant": "ghost",
+            "action": "back"
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "status-labels",
+      "group": "Foundation",
+      "name": "Status labels",
+      "summary": "Semantic labels for sources, decisions, tasks and warnings.",
+      "defaults": {
+        "labels": [
+          [
+            "Đã tìm hiểu",
+            "sage"
+          ],
+          [
+            "Cần xem thêm",
+            "honey"
+          ],
+          [
+            "Đang cân nhắc",
+            "sky"
+          ],
+          [
+            "Lựa chọn riêng",
+            "lilac"
+          ],
+          [
+            "Cần kiểm chứng",
+            "peach"
+          ]
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "breadcrumb",
+      "group": "Foundation",
+      "name": "Breadcrumb trail",
+      "summary": "Reusable navigation trail for every nested page.",
+      "defaults": {
+        "items": [
+          {
+            "name": "Trang chủ",
+            "id": "home"
+          },
+          {
+            "name": "Khám phá",
+            "id": "states"
+          },
+          {
+            "name": "Texas",
+            "id": "tx"
+          },
+          {
+            "name": "Houston",
+            "id": "houston"
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "segmented-tabs",
+      "group": "Foundation",
+      "name": "Segmented tabs",
+      "summary": "Tabs to switch category, resource format, time period or geography.",
+      "defaults": {
+        "id": "explore-tabs",
+        "selected": "jobs",
+        "items": [
+          [
+            "all",
+            "Tất cả"
+          ],
+          [
+            "jobs",
+            "Việc làm"
+          ],
+          [
+            "schools",
+            "Học tập"
+          ],
+          [
+            "living",
+            "Cuộc sống"
+          ]
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "search-filter",
+      "group": "Foundation",
+      "name": "Search and filter bar",
+      "summary": "Search catalog entities and filter by a controlled category.",
+      "defaults": {
+        "id": "library-search",
+        "query": "",
+        "filter": "all",
+        "placeholder": "Tìm thành phố, công việc…",
+        "options": [
+          [
+            "all",
+            "Tất cả"
+          ],
+          [
+            "cities",
+            "Thành phố"
+          ],
+          [
+            "jobs",
+            "Việc làm"
+          ],
+          [
+            "resources",
+            "Tài liệu"
+          ]
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "form-panel",
+      "group": "Foundation",
+      "name": "Reusable planning fields",
+      "summary": "Accessible labels, select, input and note fields for plans.",
+      "defaults": {
+        "id": "plan-form",
+        "title": "Thêm vào kế hoạch",
+        "fields": [
+          {
+            "id": "name",
+            "label": "Tên mục tiêu",
+            "type": "text",
+            "value": "Tìm lớp tiếng Anh"
+          },
+          {
+            "id": "priority",
+            "label": "Mức ưu tiên",
+            "type": "select",
+            "value": "normal",
+            "options": [
+              [
+                "normal",
+                "Bình thường"
+              ],
+              [
+                "high",
+                "Ưu tiên cao"
+              ]
+            ]
+          },
+          {
+            "id": "note",
+            "label": "Ghi chú (tùy chọn)",
+            "type": "textarea",
+            "value": ""
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "toggle-setting",
+      "group": "Foundation",
+      "name": "Privacy & settings toggle",
+      "summary": "Accessible binary controls for optional settings.",
+      "defaults": {
+        "id": "analytics-consent",
+        "title": "Hiển thị thời gian học",
+        "description": "Bạn có thể tắt bất cứ lúc nào.",
+        "checked": false
+      },
+      "wide": false
+    },
+    {
+      "id": "illustrated-hero",
+      "group": "Explore",
+      "name": "Illustrated chapter hero",
+      "summary": "A flexible scene plus text overlay for cities, career, learning and landing pages.",
+      "defaults": {
+        "id": "hero-city",
+        "title": "Một khởi đầu mới tại Texas",
+        "description": "Cùng tìm hiểu nơi ở, công việc và những lựa chọn cho gia đình.",
+        "imageFolder": "states",
+        "image": "tx",
+        "cta": "Bắt đầu khám phá",
+        "theme": "sage"
+      },
+      "wide": true
+    },
+    {
+      "id": "destination-postcard",
+      "group": "Explore",
+      "name": "Destination postcard",
+      "summary": "Large illustrated location card with bookmark and open action.",
+      "defaults": {
+        "id": "houston",
+        "title": "Houston",
+        "subtitle": "Texas",
+        "image": "houston",
+        "folder": "cities",
+        "saved": false,
+        "tag": "Khám phá"
+      },
+      "wide": false
+    },
+    {
+      "id": "chapter-tile",
+      "group": "Explore",
+      "name": "Illustrated chapter tile",
+      "summary": "Compact navigation tile with interchangeable landmark artwork.",
+      "defaults": {
+        "id": "work",
+        "title": "Công việc",
+        "description": "Tìm hiểu việc làm đầu tiên và những yêu cầu cần biết.",
+        "image": "factory",
+        "folder": "buildings",
+        "theme": "honey"
+      },
+      "wide": false
+    },
+    {
+      "id": "fact-ribbon",
+      "group": "Explore",
+      "name": "Location fact ribbon",
+      "summary": "Mix of small fact blocks; suitable for any local guide.",
+      "defaults": {
+        "facts": [
+          {
+            "icon": "home",
+            "label": "Nhà ở",
+            "value": "2 lựa chọn"
+          },
+          {
+            "icon": "bus",
+            "label": "Đi lại",
+            "value": "Cần tìm hiểu"
+          },
+          {
+            "icon": "books",
+            "label": "Học tập",
+            "value": "3 nguồn"
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "season-strip",
+      "group": "Explore",
+      "name": "Four-season weather strip",
+      "summary": "Four seasons shown as adaptable editorial cards (not weather forecasts).",
+      "defaults": {
+        "title": "Thời tiết theo mùa",
+        "note": "Minh họa bố cục; thêm dữ liệu thời tiết đã kiểm chứng theo thành phố.",
+        "seasons": [
+          [
+            "Xuân",
+            "🌱",
+            "Tìm hiểu mưa và dị ứng",
+            "sage"
+          ],
+          [
+            "Hè",
+            "☀",
+            "Tìm hiểu nhiệt độ",
+            "honey"
+          ],
+          [
+            "Thu",
+            "🍂",
+            "Chọn trang phục",
+            "peach"
+          ],
+          [
+            "Đông",
+            "❄",
+            "Chuẩn bị áo ấm",
+            "sky"
+          ]
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "location-list",
+      "group": "Explore",
+      "name": "Nearby location list",
+      "summary": "Identical pattern for stores, ESL providers, schools, jobs and support centers.",
+      "defaults": {
+        "title": "Địa điểm đã lưu",
+        "items": [
+          {
+            "id": "groceries",
+            "icon": "grocery",
+            "name": "Siêu thị châu Á",
+            "meta": "Thêm địa chỉ và giờ mở cửa"
+          },
+          {
+            "id": "library",
+            "icon": "books",
+            "name": "Thư viện cộng đồng",
+            "meta": "Tìm chương trình tiếng Anh"
+          },
+          {
+            "id": "bus",
+            "icon": "bus",
+            "name": "Bến xe gần nhà",
+            "meta": "Kiểm tra tuyến đường"
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "shortlist-tray",
+      "group": "Explore",
+      "name": "Saved destination tray",
+      "summary": "Scrapbook-style horizontally arranged shortlist.",
+      "defaults": {
+        "id": "city-tray",
+        "title": "Những nơi đang cân nhắc",
+        "items": [
+          {
+            "id": "houston",
+            "name": "Houston",
+            "folder": "cities",
+            "image": "houston"
+          },
+          {
+            "id": "charlotte",
+            "name": "Charlotte",
+            "folder": "states",
+            "image": "nc"
+          },
+          {
+            "id": "atlanta",
+            "name": "Atlanta",
+            "folder": "states",
+            "image": "ga"
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "compare-postcards",
+      "group": "Explore",
+      "name": "Side-by-side decision postcards",
+      "summary": "A visual comparison entrance for two cities or choices.",
+      "defaults": {
+        "id": "compare-city",
+        "left": {
+          "title": "Houston",
+          "folder": "cities",
+          "image": "houston",
+          "tag": "Đang tìm hiểu"
+        },
+        "right": {
+          "title": "Charlotte",
+          "folder": "states",
+          "image": "nc",
+          "tag": "Đang tìm hiểu"
+        },
+        "description": "So sánh chi phí, cơ hội, trường học và phương tiện đi lại."
+      },
+      "wide": true
+    },
+    {
+      "id": "resource-card",
+      "group": "Learn",
+      "name": "Resource library card",
+      "summary": "A complete card for any guide, article, resource or video.",
+      "defaults": {
+        "id": "resource-esl",
+        "title": "Tìm lớp ESL phù hợp",
+        "description": "Những câu hỏi nên đặt trước khi chọn một chương trình.",
+        "image": "english-library",
+        "folder": "buildings",
+        "tag": "Học tiếng Anh",
+        "theme": "sky",
+        "duration": "5 phút đọc",
+        "saved": false
+      },
+      "wide": false
+    },
+    {
+      "id": "reader-outline",
+      "group": "Learn",
+      "name": "Reader chapter outline",
+      "summary": "Compact progress-aware table of contents.",
+      "defaults": {
+        "id": "reader-outline",
+        "title": "Nội dung bài đọc",
+        "active": "requirements",
+        "sections": [
+          [
+            "intro",
+            "Giới thiệu",
+            true
+          ],
+          [
+            "requirements",
+            "Yêu cầu cơ bản",
+            false
+          ],
+          [
+            "next",
+            "Bước tiếp theo",
+            false
+          ],
+          [
+            "sources",
+            "Nguồn tham khảo",
+            false
+          ]
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "source-citation",
+      "group": "Learn",
+      "name": "Source and verification card",
+      "summary": "Record source provenance without implying verification before review.",
+      "defaults": {
+        "id": "source-001",
+        "title": "Trang web chính thức",
+        "publisher": "Nguồn chính thức cần xác minh",
+        "status": "Cần kiểm chứng",
+        "verified": false,
+        "description": "Xem thông tin gốc và ngày cập nhật trước khi quyết định."
+      },
+      "wide": false
+    },
+    {
+      "id": "companion-note",
+      "group": "Learn",
+      "name": "Mây companion note",
+      "summary": "Friendly contextual guidance, with any of the original mascot poses.",
+      "defaults": {
+        "id": "may-tip",
+        "pose": "thinking",
+        "title": "Mây nhắc bạn",
+        "message": "Bạn không cần chọn ngay. Hãy ghi lại những điều quan trọng nhất cho gia đình.",
+        "theme": "honey",
+        "cta": "Ghi lại suy nghĩ"
+      },
+      "wide": false
+    },
+    {
+      "id": "faq-accordion",
+      "group": "Learn",
+      "name": "Ask Mây accordion",
+      "summary": "Expandable practical questions with native details/summary.",
+      "defaults": {
+        "title": "Câu hỏi thường gặp",
+        "items": [
+          {
+            "q": "Tôi nên bắt đầu từ đâu?",
+            "a": "Chọn một mục tiêu nhỏ, ví dụ tìm hiểu hai thành phố hoặc hai loại công việc. Sau đó ghi lại điều cần xác minh."
+          },
+          {
+            "q": "Tôi chưa biết tiếng Anh thì sao?",
+            "a": "Tìm chương trình tiếng Anh phù hợp và kiểm tra yêu cầu đăng ký với nơi cung cấp."
+          },
+          {
+            "q": "Tôi có cần quyết định ngay không?",
+            "a": "Không. Bạn có thể lưu lựa chọn và thảo luận với gia đình."
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "glossary-card",
+      "group": "Learn",
+      "name": "Bilingual vocabulary card",
+      "summary": "Small language flashcard used in articles, work or education.",
+      "defaults": {
+        "id": "word-commute",
+        "word": "Commute",
+        "phonetic": "",
+        "translation": "Đi lại giữa nhà và nơi làm việc/học tập",
+        "example": "I commute to work by bus.",
+        "exampleVi": "Tôi đi làm bằng xe buýt.",
+        "revealed": false
+      },
+      "wide": false
+    },
+    {
+      "id": "discovery-prompt",
+      "group": "Learn",
+      "name": "Discovery moment",
+      "summary": "Optional illustrated reflection; can be shared or kept private.",
+      "defaults": {
+        "id": "job-shift",
+        "pose": "reading",
+        "title": "Bạn nghĩ sao?",
+        "question": "Bạn có cân nhắc làm ca đêm không?",
+        "options": [
+          [
+            "yes",
+            "Có, tôi sẵn sàng",
+            "moon"
+          ],
+          [
+            "maybe",
+            "Có thể cân nhắc",
+            "signpost"
+          ],
+          [
+            "day",
+            "Tôi ưu tiên ca ngày",
+            "sunrise"
+          ],
+          [
+            "unsure",
+            "Chưa quyết định",
+            "undecided"
+          ]
+        ],
+        "choice": "",
+        "status": ""
+      },
+      "wide": false
+    },
+    {
+      "id": "transit-route",
+      "group": "Plan",
+      "name": "Journey route ticket",
+      "summary": "Visual route timeline for commute, transit or itinerary.",
+      "defaults": {
+        "id": "route-home",
+        "title": "Hành trình đi làm",
+        "sub": "Ví dụ minh họa, chưa phải tuyến xe thật",
+        "steps": [
+          {
+            "name": "Nhà",
+            "detail": "Đi bộ đến trạm",
+            "icon": "home"
+          },
+          {
+            "name": "Xe buýt",
+            "detail": "Kiểm tra số tuyến và giờ chạy",
+            "icon": "bus"
+          },
+          {
+            "name": "Nơi làm việc",
+            "detail": "Xác nhận thời gian tới nơi",
+            "icon": "hardhat"
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "class-ticket",
+      "group": "Plan",
+      "name": "Program & class ticket",
+      "summary": "Reusable for ESL classes, workshops, school orientation or appointments.",
+      "defaults": {
+        "id": "esl-class",
+        "title": "Chương trình ESL",
+        "provider": "Cơ sở đang nghiên cứu",
+        "schedule": "Lịch: cần xác nhận",
+        "cost": "Chi phí: cần xác nhận",
+        "status": "Đang tìm hiểu",
+        "icon": "books",
+        "theme": "sky",
+        "saved": false
+      },
+      "wide": false
+    },
+    {
+      "id": "job-profile",
+      "group": "Plan",
+      "name": "Opportunity / job profile",
+      "summary": "Illustrated opportunity card with requirements and next action.",
+      "defaults": {
+        "id": "job-manufacturing",
+        "title": "Công việc trong nhà máy",
+        "image": "manufacturing",
+        "folder": "scenes",
+        "requirements": [
+          "Kiểm tra điều kiện tuyển dụng",
+          "Tìm hiểu ca làm và quy trình an toàn",
+          "Xác nhận tiếng Anh cần thiết"
+        ],
+        "tag": "Nghề nghiệp",
+        "saved": false
+      },
+      "wide": false
+    },
+    {
+      "id": "budget-builder",
+      "group": "Plan",
+      "name": "Monthly budget builder",
+      "summary": "Editable family budget planning panel with total derived from inputs.",
+      "defaults": {
+        "id": "budget",
+        "title": "Ngân sách mỗi tháng",
+        "amounts": [
+          {
+            "id": "housing",
+            "name": "Nhà ở",
+            "value": 1500,
+            "icon": "home"
+          },
+          {
+            "id": "groceries",
+            "name": "Thực phẩm",
+            "value": 650,
+            "icon": "grocery"
+          },
+          {
+            "id": "transport",
+            "name": "Đi lại",
+            "value": 450,
+            "icon": "bus"
+          },
+          {
+            "id": "other",
+            "name": "Khác",
+            "value": 400,
+            "icon": "coins"
+          }
+        ],
+        "note": "Số liệu giả định để thử công cụ, không phải ước tính địa phương."
+      },
+      "wide": true
+    },
+    {
+      "id": "expense-ledger",
+      "group": "Plan",
+      "name": "Expense ledger receipt",
+      "summary": "Printable-style spending breakdown or requirements tally.",
+      "defaults": {
+        "title": "Chi phí dự kiến",
+        "items": [
+          [
+            "Nhà ở",
+            1500
+          ],
+          [
+            "Thực phẩm",
+            650
+          ],
+          [
+            "Đi lại",
+            450
+          ],
+          [
+            "Khác",
+            400
+          ]
+        ],
+        "note": "Ví dụ ngân sách giả định"
+      },
+      "wide": false
+    },
+    {
+      "id": "decision-card",
+      "group": "Plan",
+      "name": "Decision canvas",
+      "summary": "Record tentative options, uncertainty, and family-shared next steps.",
+      "defaults": {
+        "id": "choice-city",
+        "title": "Chọn nơi sinh sống",
+        "description": "Những lựa chọn đang được thảo luận trong gia đình.",
+        "status": "Đang cân nhắc",
+        "options": [
+          [
+            "houston",
+            "Houston"
+          ],
+          [
+            "charlotte",
+            "Charlotte"
+          ],
+          [
+            "unsure",
+            "Chưa quyết định"
+          ]
+        ],
+        "selected": "unsure",
+        "next": "So sánh các chi phí quan trọng"
+      },
+      "wide": false
+    },
+    {
+      "id": "next-step",
+      "group": "Plan",
+      "name": "Action envelope",
+      "summary": "Single specific next action with task owner and priority.",
+      "defaults": {
+        "id": "next-esl",
+        "title": "Liên hệ một lớp ESL",
+        "description": "Chuẩn bị câu hỏi về lịch học và yêu cầu đăng ký.",
+        "due": "Ngày: gia đình tự chọn",
+        "owner": "Cả gia đình",
+        "icon": "flag",
+        "done": false
+      },
+      "wide": false
+    },
+    {
+      "id": "comparison-table",
+      "group": "Plan",
+      "name": "Comparison matrix",
+      "summary": "Reusable responsive comparison table for locations, budgets, schools and jobs.",
+      "defaults": {
+        "title": "So sánh lựa chọn",
+        "columns": [
+          "Houston",
+          "Charlotte"
+        ],
+        "rows": [
+          [
+            "Nhà ở",
+            "Cần xác minh",
+            "Cần xác minh"
+          ],
+          [
+            "Việc làm",
+            "Đã lưu 2 nguồn",
+            "Đã lưu 1 nguồn"
+          ],
+          [
+            "ESL",
+            "Chưa tìm hiểu",
+            "Đang tìm hiểu"
+          ],
+          [
+            "Đi lại",
+            "Đang tìm hiểu",
+            "Chưa tìm hiểu"
+          ]
+        ],
+        "note": "Dữ liệu minh họa về trạng thái nghiên cứu."
+      },
+      "wide": true
+    },
+    {
+      "id": "journey-roadmap",
+      "group": "Journey",
+      "name": "Illustrated journey roadmap",
+      "summary": "Road-connected stages; each is a deliberate milestone, not an engagement score.",
+      "defaults": {
+        "id": "journey",
+        "title": "Hành trình chuẩn bị",
+        "steps": [
+          {
+            "id": "explore",
+            "title": "Khám phá",
+            "icon": "map",
+            "status": "done"
+          },
+          {
+            "id": "compare",
+            "title": "So sánh",
+            "icon": "compass",
+            "status": "current"
+          },
+          {
+            "id": "plan",
+            "title": "Lên kế hoạch",
+            "icon": "backpack",
+            "status": "next"
+          },
+          {
+            "id": "act",
+            "title": "Thực hiện",
+            "icon": "flag",
+            "status": "next"
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "task-checklist",
+      "group": "Journey",
+      "name": "Milestone checklist",
+      "summary": "Controlled task completion with clear progress and undo.",
+      "defaults": {
+        "id": "family-checklist",
+        "title": "Việc cần chuẩn bị",
+        "tasks": [
+          {
+            "id": "city",
+            "name": "So sánh hai thành phố",
+            "done": true
+          },
+          {
+            "id": "esl",
+            "name": "Tìm một chương trình ESL",
+            "done": false
+          },
+          {
+            "id": "jobs",
+            "name": "Tìm hai loại công việc",
+            "done": false
+          },
+          {
+            "id": "budget",
+            "name": "Dự thảo ngân sách",
+            "done": true
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "progress-garden",
+      "group": "Journey",
+      "name": "Future garden",
+      "summary": "Plant metaphor for explicitly completed preparation goals.",
+      "defaults": {
+        "title": "Vườn tương lai",
+        "description": "Mỗi mục tiêu hoàn thành là một bước tiến.",
+        "items": [
+          {
+            "name": "Nơi ở",
+            "done": 2,
+            "total": 3
+          },
+          {
+            "name": "Việc làm",
+            "done": 2,
+            "total": 3
+          },
+          {
+            "name": "Học tập",
+            "done": 1,
+            "total": 4
+          },
+          {
+            "name": "Đi lại",
+            "done": 0,
+            "total": 2
+          },
+          {
+            "name": "Cộng đồng",
+            "done": 1,
+            "total": 3
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "passport-stamps",
+      "group": "Journey",
+      "name": "Preparation passport stamps",
+      "summary": "Earned indicators tied to concrete review and milestone actions.",
+      "defaults": {
+        "title": "Hộ chiếu hành trình",
+        "stamps": [
+          {
+            "icon": "map",
+            "name": "Khám phá",
+            "earned": true
+          },
+          {
+            "icon": "books",
+            "name": "Học tiếng Anh",
+            "earned": true
+          },
+          {
+            "icon": "home",
+            "name": "Nhà ở",
+            "earned": false
+          },
+          {
+            "icon": "flag",
+            "name": "Kế hoạch",
+            "earned": false
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "milestone-timeline",
+      "group": "Journey",
+      "name": "Milestone timeline",
+      "summary": "Chronological confirmed progress and optional next goals.",
+      "defaults": {
+        "title": "Những bước đã đi qua",
+        "items": [
+          {
+            "title": "Đã so sánh Houston và Charlotte",
+            "date": "Tuần này",
+            "done": true
+          },
+          {
+            "title": "Đã tạo ngân sách dự thảo",
+            "date": "Tuần này",
+            "done": true
+          },
+          {
+            "title": "Tìm chương trình ESL",
+            "date": "Bước tiếp theo",
+            "done": false
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "weekly-plan",
+      "group": "Journey",
+      "name": "Weekly plan board",
+      "summary": "Small actionable week plan, without penalizing days away.",
+      "defaults": {
+        "id": "week",
+        "title": "Kế hoạch tuần này",
+        "items": [
+          {
+            "id": "m1",
+            "day": "Thứ 2",
+            "task": "Xem hai thành phố",
+            "done": true
+          },
+          {
+            "id": "m2",
+            "day": "Thứ 4",
+            "task": "Tìm lớp ESL",
+            "done": false
+          },
+          {
+            "id": "m3",
+            "day": "Cuối tuần",
+            "task": "Thảo luận ngân sách",
+            "done": false
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "metric-tiles",
+      "group": "Mentor",
+      "name": "Illustrated KPI tiles",
+      "summary": "Reusable headline metrics; values, denominator, units and context are explicit.",
+      "defaults": {
+        "items": [
+          {
+            "label": "Hoạt động ước tính",
+            "value": "62 phút",
+            "sub": "7 ngày qua",
+            "icon": "compass",
+            "theme": "sage"
+          },
+          {
+            "label": "Tài liệu đã tìm hiểu",
+            "value": "14",
+            "sub": "Tài liệu có tương tác",
+            "icon": "books",
+            "theme": "sky"
+          },
+          {
+            "label": "Mục tiêu hoàn thành",
+            "value": "8/15",
+            "sub": "Kế hoạch gia đình",
+            "icon": "flag",
+            "theme": "honey"
+          }
+        ]
+      },
+      "wide": true
+    },
+    {
+      "id": "topic-bars",
+      "group": "Mentor",
+      "name": "Topic engagement bars",
+      "summary": "Horizontal chart for counts, minutes or scores with labeled units.",
+      "defaults": {
+        "title": "Thời gian theo chủ đề",
+        "sub": "Ví dụ minh họa — phút hoạt động ước tính",
+        "items": [
+          [
+            "Việc làm",
+            32,
+            "sage"
+          ],
+          [
+            "Nhà ở",
+            18,
+            "honey"
+          ],
+          [
+            "Học tiếng Anh",
+            12,
+            "sky"
+          ],
+          [
+            "Đi lại",
+            8,
+            "lilac"
+          ]
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "session-mix",
+      "group": "Mentor",
+      "name": "Engagement time breakdown",
+      "summary": "A reconciled segmented bar for visible, active and external-wrapper categories.",
+      "defaults": {
+        "title": "Thời gian trên nền tảng",
+        "sub": "Dữ liệu minh họa",
+        "segments": [
+          {
+            "name": "Hoạt động ước tính",
+            "value": 62,
+            "theme": "sage"
+          },
+          {
+            "name": "Hiển thị yên lặng",
+            "value": 20,
+            "theme": "honey"
+          },
+          {
+            "name": "Trang nguồn",
+            "value": 12,
+            "theme": "sky"
+          }
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "activity-week",
+      "group": "Mentor",
+      "name": "Weekly activity columns",
+      "summary": "Small weekly chart with values visible and no streak pressure.",
+      "defaults": {
+        "title": "Hoạt động theo ngày",
+        "sub": "Ví dụ minh họa — phút hoạt động ước tính",
+        "days": [
+          [
+            "T2",
+            15
+          ],
+          [
+            "T3",
+            0
+          ],
+          [
+            "T4",
+            28
+          ],
+          [
+            "T5",
+            8
+          ],
+          [
+            "T6",
+            0
+          ],
+          [
+            "T7",
+            11
+          ],
+          [
+            "CN",
+            0
+          ]
+        ]
+      },
+      "wide": false
+    },
+    {
+      "id": "shared-reflection",
+      "group": "Mentor",
+      "name": "Shared family reflection",
+      "summary": "Explicitly shared feedback with context, not inferred preferences.",
+      "defaults": {
+        "id": "reflection",
+        "title": "Gia đình chia sẻ",
+        "topic": "Nghề nghiệp",
+        "response": "Tôi ưu tiên công việc ca ngày.",
+        "context": "Câu hỏi về công việc nhà máy",
+        "time": "Tuần này",
+        "shared": true
+      },
+      "wide": false
+    },
+    {
+      "id": "family-summary",
+      "group": "Mentor",
+      "name": "Family overview card",
+      "summary": "Reusable family-level summary with sharing/measurement coverage.",
+      "defaults": {
+        "id": "family-nguyen",
+        "title": "Gia đình Nguyễn",
+        "label": "Bản minh họa",
+        "active": "4 ngày hoạt động",
+        "milestones": "8/15 mục tiêu",
+        "coverage": "Dữ liệu quan sát được",
+        "progress": 8,
+        "total": 15
+      },
+      "wide": false
+    },
+    {
+      "id": "support-nudge",
+      "group": "Mentor",
+      "name": "Mentor conversation prompt",
+      "summary": "Evidence-linked support suggestion, phrased as invitation.",
+      "defaults": {
+        "id": "nudge-esl",
+        "title": "Thảo luận về lịch học ESL?",
+        "reason": "Gia đình đã lưu một tài liệu ESL nhưng chưa chia sẻ lựa chọn cụ thể.",
+        "action": "Mời gia đình thảo luận",
+        "pose": "thinking"
+      },
+      "wide": false
+    },
+    {
+      "id": "empty-state",
+      "group": "System",
+      "name": "Illustrated empty state",
+      "summary": "Friendly next action when there is no saved resource, choice or feedback.",
+      "defaults": {
+        "id": "empty-saves",
+        "title": "Hành trang còn trống",
+        "message": "Hãy lưu những tài liệu hữu ích để xem lại sau.",
+        "pose": "map",
+        "cta": "Khám phá tài liệu"
+      },
+      "wide": false
+    },
+    {
+      "id": "error-state",
+      "group": "System",
+      "name": "Recoverable error state",
+      "summary": "Non-alarming error, a retry action and a fallback route.",
+      "defaults": {
+        "id": "source-error",
+        "title": "Chưa mở được trang nguồn",
+        "message": "Bạn có thể thử lại hoặc mở trang chính thức ở một cửa sổ riêng.",
+        "cta": "Thử lại",
+        "fallback": "Mở nguồn chính thức"
+      },
+      "wide": false
+    },
+    {
+      "id": "loading-state",
+      "group": "System",
+      "name": "Skeleton loading pattern",
+      "summary": "Static skeleton creates layout stability; announces loading to assistive tech.",
+      "defaults": {
+        "label": "Đang tải nội dung…"
+      },
+      "wide": false
+    },
+    {
+      "id": "info-banner",
+      "group": "System",
+      "name": "Contextual callout banner",
+      "summary": "Inline informational, caution or success notices.",
+      "defaults": {
+        "title": "Cần kiểm chứng thông tin",
+        "message": "Chi phí và yêu cầu có thể thay đổi. Hãy kiểm tra nguồn chính thức.",
+        "theme": "honey",
+        "icon": "passport"
+      },
+      "wide": false
+    },
+    {
+      "id": "confirm-dialog",
+      "group": "System",
+      "name": "Confirmation dialog",
+      "summary": "A reusable confirm/cancel dialog; caller controls open state.",
+      "defaults": {
+        "id": "confirm-remove",
+        "title": "Bỏ mục đã lưu?",
+        "message": "Bạn vẫn có thể tìm và lưu lại tài liệu này bất cứ lúc nào.",
+        "confirm": "Bỏ lưu",
+        "cancel": "Giữ lại"
+      },
+      "wide": false
+    },
+    {
+      "id": "toast-feedback",
+      "group": "System",
+      "name": "Action feedback toast",
+      "summary": "Inline preview of a brief status or success toast.",
+      "defaults": {
+        "title": "Đã lưu vào hành trang",
+        "message": "Bạn có thể xem lại ở bất cứ lúc nào.",
+        "id": "toast",
+        "theme": "sage"
+      },
+      "wide": false
+    }
+  ]
+}

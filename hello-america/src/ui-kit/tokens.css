@@ -1,0 +1,12 @@
+/* Hello America original design language. Scoped: override these on a .ha-ui container. */
+.ha-ui {
+ --ha-forest:#18483e; --ha-deep:#103c34; --ha-leaf:#2b745e; --ha-cream:#faf5eb; --ha-paper:#fffaf2;
+ --ha-ink:#203b37; --ha-muted:#60736a; --ha-line:#d7d0c1; --ha-sage:#e4efd6; --ha-honey:#fff0c7;
+ --ha-sky:#d8eff8; --ha-lilac:#eee2f6; --ha-peach:#fbe5d4; --ha-rose:#f7e1e3;
+ --ha-green-strong:#377b5f; --ha-gold-strong:#9f681f; --ha-sky-strong:#316580; --ha-lilac-strong:#74518d; --ha-coral-strong:#963e36;
+ --ha-radius-sm:9px; --ha-radius:15px; --ha-radius-lg:21px; --ha-radius-pill:999px;
+ --ha-space-1:4px; --ha-space-2:8px; --ha-space-3:12px; --ha-space-4:16px; --ha-space-5:20px; --ha-space-6:24px;
+ --ha-shadow:0 2px 3px #523d2313,0 6px 17px #523d2308;
+ --ha-font:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;
+ color:var(--ha-ink);font:15px/1.5 var(--ha-font);
+}

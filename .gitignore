@@ -1,0 +1,7 @@
+.DS_Store
+hello-america/node_modules/
+hello-america/dist/
+hello-america/.data/
+hello-america/.env
+hello-america/.env.*
+!hello-america/.env.example

@@ -1,0 +1,1028 @@
+[
+  {
+    "name": "character sheet",
+    "path": "atlases/character-sheet.png",
+    "category": "atlases",
+    "kind": "Clean generated atlas",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2381895
+  },
+  {
+    "name": "icon sheet",
+    "path": "atlases/icon-sheet.png",
+    "category": "atlases",
+    "kind": "Clean generated atlas",
+    "width": 1402,
+    "height": 1122,
+    "bytes": 1992901
+  },
+  {
+    "name": "scene sheet",
+    "path": "atlases/scene-sheet.png",
+    "category": "atlases",
+    "kind": "Clean generated atlas",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 3316055
+  },
+  {
+    "name": "state city sheet",
+    "path": "atlases/state-city-sheet.png",
+    "category": "atlases",
+    "kind": "Clean generated atlas",
+    "width": 1983,
+    "height": 793,
+    "bytes": 3329873
+  },
+  {
+    "name": "wordmark dark",
+    "path": "brand/wordmark-dark.png",
+    "category": "brand",
+    "kind": "Reference screenshot crop",
+    "width": 229,
+    "height": 84,
+    "bytes": 40256
+  },
+  {
+    "name": "wordmark light",
+    "path": "brand/wordmark-light.png",
+    "category": "brand",
+    "kind": "Reference screenshot crop",
+    "width": 240,
+    "height": 83,
+    "bytes": 32933
+  },
+  {
+    "name": "wordmark mentor",
+    "path": "brand/wordmark-mentor.png",
+    "category": "brand",
+    "kind": "Reference screenshot crop",
+    "width": 330,
+    "height": 80,
+    "bytes": 33283
+  },
+  {
+    "name": "wordmark reader",
+    "path": "brand/wordmark-reader.png",
+    "category": "brand",
+    "kind": "Reference screenshot crop",
+    "width": 226,
+    "height": 91,
+    "bytes": 36397
+  },
+  {
+    "name": "bank",
+    "path": "buildings/bank.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 385,
+    "height": 228,
+    "bytes": 179360
+  },
+  {
+    "name": "bridge",
+    "path": "buildings/bridge.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 355,
+    "height": 170,
+    "bytes": 125922
+  },
+  {
+    "name": "english library",
+    "path": "buildings/english-library.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 410,
+    "height": 210,
+    "bytes": 184494
+  },
+  {
+    "name": "factory",
+    "path": "buildings/factory.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 430,
+    "height": 270,
+    "bytes": 237216
+  },
+  {
+    "name": "fountain",
+    "path": "buildings/fountain.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 230,
+    "height": 180,
+    "bytes": 89085
+  },
+  {
+    "name": "future garden",
+    "path": "buildings/future-garden.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 450,
+    "height": 320,
+    "bytes": 312165
+  },
+  {
+    "name": "grocery market",
+    "path": "buildings/grocery-market.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 410,
+    "height": 240,
+    "bytes": 210036
+  },
+  {
+    "name": "housing",
+    "path": "buildings/housing.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 380,
+    "height": 280,
+    "bytes": 232001
+  },
+  {
+    "name": "school",
+    "path": "buildings/school.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 390,
+    "height": 265,
+    "bytes": 216430
+  },
+  {
+    "name": "transit station",
+    "path": "buildings/transit-station.png",
+    "category": "buildings",
+    "kind": "Landmark scene crop",
+    "width": 500,
+    "height": 235,
+    "bytes": 234375
+  },
+  {
+    "name": "may avatar reference",
+    "path": "characters/may-avatar-reference.png",
+    "category": "characters",
+    "kind": "Reference screenshot crop",
+    "width": 56,
+    "height": 56,
+    "bytes": 7012
+  },
+  {
+    "name": "may avatar",
+    "path": "characters/may-avatar.png",
+    "category": "characters",
+    "kind": "Clean generated artwork",
+    "width": 512,
+    "height": 512,
+    "bytes": 378382
+  },
+  {
+    "name": "may celebrate",
+    "path": "characters/may-celebrate.png",
+    "category": "characters",
+    "kind": "Clean generated artwork",
+    "width": 512,
+    "height": 512,
+    "bytes": 402311
+  },
+  {
+    "name": "may map",
+    "path": "characters/may-map.png",
+    "category": "characters",
+    "kind": "Clean generated artwork",
+    "width": 512,
+    "height": 512,
+    "bytes": 385610
+  },
+  {
+    "name": "may mentor reference",
+    "path": "characters/may-mentor-reference.png",
+    "category": "characters",
+    "kind": "Reference screenshot crop",
+    "width": 125,
+    "height": 106,
+    "bytes": 23354
+  },
+  {
+    "name": "may reading",
+    "path": "characters/may-reading.png",
+    "category": "characters",
+    "kind": "Clean generated artwork",
+    "width": 512,
+    "height": 512,
+    "bytes": 387320
+  },
+  {
+    "name": "may thinking",
+    "path": "characters/may-thinking.png",
+    "category": "characters",
+    "kind": "Clean generated artwork",
+    "width": 512,
+    "height": 512,
+    "bytes": 374659
+  },
+  {
+    "name": "may wave",
+    "path": "characters/may-wave.png",
+    "category": "characters",
+    "kind": "Clean generated artwork",
+    "width": 512,
+    "height": 512,
+    "bytes": 382478
+  },
+  {
+    "name": "austin reference",
+    "path": "cities/austin-reference.png",
+    "category": "cities",
+    "kind": "Reference screenshot crop",
+    "width": 259,
+    "height": 104,
+    "bytes": 68769
+  },
+  {
+    "name": "austin",
+    "path": "cities/austin.png",
+    "category": "cities",
+    "kind": "Clean generated artwork",
+    "width": 397,
+    "height": 397,
+    "bytes": 322052
+  },
+  {
+    "name": "dallas fort worth reference",
+    "path": "cities/dallas-fort-worth-reference.png",
+    "category": "cities",
+    "kind": "Reference screenshot crop",
+    "width": 263,
+    "height": 104,
+    "bytes": 61910
+  },
+  {
+    "name": "dallas fort worth",
+    "path": "cities/dallas-fort-worth.png",
+    "category": "cities",
+    "kind": "Clean generated artwork",
+    "width": 396,
+    "height": 397,
+    "bytes": 310541
+  },
+  {
+    "name": "houston reference",
+    "path": "cities/houston-reference.png",
+    "category": "cities",
+    "kind": "Reference screenshot crop",
+    "width": 259,
+    "height": 104,
+    "bytes": 61254
+  },
+  {
+    "name": "houston",
+    "path": "cities/houston.png",
+    "category": "cities",
+    "kind": "Clean generated artwork",
+    "width": 397,
+    "height": 397,
+    "bytes": 298925
+  },
+  {
+    "name": "san antonio reference",
+    "path": "cities/san-antonio-reference.png",
+    "category": "cities",
+    "kind": "Reference screenshot crop",
+    "width": 263,
+    "height": 104,
+    "bytes": 70343
+  },
+  {
+    "name": "san antonio",
+    "path": "cities/san-antonio.png",
+    "category": "cities",
+    "kind": "Clean generated artwork",
+    "width": 397,
+    "height": 397,
+    "bytes": 323495
+  },
+  {
+    "name": "brand mountains reference",
+    "path": "decorations/brand-mountains-reference.png",
+    "category": "decorations",
+    "kind": "Reference screenshot crop",
+    "width": 263,
+    "height": 96,
+    "bytes": 39742
+  },
+  {
+    "name": "mentor mountains reference",
+    "path": "decorations/mentor-mountains-reference.png",
+    "category": "decorations",
+    "kind": "Reference screenshot crop",
+    "width": 110,
+    "height": 81,
+    "bytes": 11114
+  },
+  {
+    "name": "sidebar explorer reference",
+    "path": "decorations/sidebar-explorer-reference.png",
+    "category": "decorations",
+    "kind": "Reference screenshot crop",
+    "width": 270,
+    "height": 477,
+    "bytes": 277648
+  },
+  {
+    "name": "sidebar garden reference",
+    "path": "decorations/sidebar-garden-reference.png",
+    "category": "decorations",
+    "kind": "Reference screenshot crop",
+    "width": 265,
+    "height": 251,
+    "bytes": 124053
+  },
+  {
+    "name": "sidebar mentor reference",
+    "path": "decorations/sidebar-mentor-reference.png",
+    "category": "decorations",
+    "kind": "Reference screenshot crop",
+    "width": 257,
+    "height": 185,
+    "bytes": 46867
+  },
+  {
+    "name": "sidebar reader reference",
+    "path": "decorations/sidebar-reader-reference.png",
+    "category": "decorations",
+    "kind": "Reference screenshot crop",
+    "width": 263,
+    "height": 377,
+    "bytes": 220798
+  },
+  {
+    "name": "backpack reference",
+    "path": "icons/backpack-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 58,
+    "height": 56,
+    "bytes": 6712
+  },
+  {
+    "name": "backpack",
+    "path": "icons/backpack.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 281,
+    "bytes": 105713
+  },
+  {
+    "name": "bank",
+    "path": "icons/bank.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 280,
+    "bytes": 99781
+  },
+  {
+    "name": "books reference",
+    "path": "icons/books-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 54,
+    "height": 54,
+    "bytes": 6163
+  },
+  {
+    "name": "books",
+    "path": "icons/books.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 280,
+    "bytes": 92485
+  },
+  {
+    "name": "bus",
+    "path": "icons/bus.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 281,
+    "bytes": 99759
+  },
+  {
+    "name": "calendar reference",
+    "path": "icons/calendar-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 69,
+    "height": 60,
+    "bytes": 6764
+  },
+  {
+    "name": "calendar",
+    "path": "icons/calendar.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 69,
+    "height": 60,
+    "bytes": 6764
+  },
+  {
+    "name": "chat reference",
+    "path": "icons/chat-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 62,
+    "height": 51,
+    "bytes": 6140
+  },
+  {
+    "name": "chat",
+    "path": "icons/chat.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 281,
+    "bytes": 81571
+  },
+  {
+    "name": "coins",
+    "path": "icons/coins.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 281,
+    "bytes": 86974
+  },
+  {
+    "name": "compass",
+    "path": "icons/compass.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 280,
+    "bytes": 87983
+  },
+  {
+    "name": "discussion",
+    "path": "icons/discussion.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 111,
+    "height": 96,
+    "bytes": 12432
+  },
+  {
+    "name": "explore map reference",
+    "path": "icons/explore-map-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 196,
+    "height": 140,
+    "bytes": 54338
+  },
+  {
+    "name": "flag",
+    "path": "icons/flag.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 281,
+    "bytes": 78442
+  },
+  {
+    "name": "garden reference",
+    "path": "icons/garden-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 207,
+    "height": 137,
+    "bytes": 61064
+  },
+  {
+    "name": "garden",
+    "path": "icons/garden.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 280,
+    "bytes": 117100
+  },
+  {
+    "name": "gears reference",
+    "path": "icons/gears-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 69,
+    "height": 60,
+    "bytes": 8602
+  },
+  {
+    "name": "gears",
+    "path": "icons/gears.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 69,
+    "height": 60,
+    "bytes": 8602
+  },
+  {
+    "name": "grocery",
+    "path": "icons/grocery.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 281,
+    "bytes": 109451
+  },
+  {
+    "name": "hardhat reference",
+    "path": "icons/hardhat-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 56,
+    "height": 53,
+    "bytes": 5907
+  },
+  {
+    "name": "hardhat",
+    "path": "icons/hardhat.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 280,
+    "bytes": 89409
+  },
+  {
+    "name": "home reference",
+    "path": "icons/home-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 51,
+    "height": 52,
+    "bytes": 5543
+  },
+  {
+    "name": "home",
+    "path": "icons/home.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 280,
+    "bytes": 105639
+  },
+  {
+    "name": "id badge reference",
+    "path": "icons/id-badge-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 69,
+    "height": 60,
+    "bytes": 8276
+  },
+  {
+    "name": "id",
+    "path": "icons/id.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 69,
+    "height": 60,
+    "bytes": 8276
+  },
+  {
+    "name": "living reference",
+    "path": "icons/living-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 63,
+    "height": 57,
+    "bytes": 7347
+  },
+  {
+    "name": "map reference",
+    "path": "icons/map-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 61,
+    "height": 42,
+    "bytes": 5230
+  },
+  {
+    "name": "map",
+    "path": "icons/map.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 280,
+    "bytes": 85470
+  },
+  {
+    "name": "mentor book reference",
+    "path": "icons/mentor-book-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 77,
+    "height": 74,
+    "bytes": 6542
+  },
+  {
+    "name": "mentor chat reference",
+    "path": "icons/mentor-chat-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 75,
+    "height": 74,
+    "bytes": 6716
+  },
+  {
+    "name": "mentor discussion reference",
+    "path": "icons/mentor-discussion-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 111,
+    "height": 96,
+    "bytes": 12432
+  },
+  {
+    "name": "mentor flag reference",
+    "path": "icons/mentor-flag-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 75,
+    "height": 74,
+    "bytes": 6099
+  },
+  {
+    "name": "moon reference",
+    "path": "icons/moon-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 111,
+    "height": 48,
+    "bytes": 10823
+  },
+  {
+    "name": "moon",
+    "path": "icons/moon.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 281,
+    "bytes": 97801
+  },
+  {
+    "name": "passport reference",
+    "path": "icons/passport-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 185,
+    "height": 140,
+    "bytes": 50455
+  },
+  {
+    "name": "passport",
+    "path": "icons/passport.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 280,
+    "bytes": 106243
+  },
+  {
+    "name": "seedling reference",
+    "path": "icons/seedling-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 54,
+    "height": 50,
+    "bytes": 5277
+  },
+  {
+    "name": "seedling",
+    "path": "icons/seedling.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 281,
+    "bytes": 72108
+  },
+  {
+    "name": "signpost reference",
+    "path": "icons/signpost-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 111,
+    "height": 48,
+    "bytes": 10521
+  },
+  {
+    "name": "signpost",
+    "path": "icons/signpost.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 280,
+    "height": 281,
+    "bytes": 90126
+  },
+  {
+    "name": "sunrise reference",
+    "path": "icons/sunrise-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 111,
+    "height": 48,
+    "bytes": 9690
+  },
+  {
+    "name": "sunrise",
+    "path": "icons/sunrise.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 280,
+    "bytes": 82231
+  },
+  {
+    "name": "trail",
+    "path": "icons/trail.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 280,
+    "bytes": 115215
+  },
+  {
+    "name": "undecided reference",
+    "path": "icons/undecided-reference.png",
+    "category": "icons",
+    "kind": "Reference screenshot crop",
+    "width": 111,
+    "height": 48,
+    "bytes": 10600
+  },
+  {
+    "name": "undecided",
+    "path": "icons/undecided.png",
+    "category": "icons",
+    "kind": "Clean generated artwork",
+    "width": 281,
+    "height": 281,
+    "bytes": 94558
+  },
+  {
+    "name": "home screen",
+    "path": "originals/home-screen.png",
+    "category": "originals",
+    "kind": "Original UI concept",
+    "width": 1487,
+    "height": 1058,
+    "bytes": 2817068
+  },
+  {
+    "name": "mentor screen",
+    "path": "originals/mentor-screen.png",
+    "category": "originals",
+    "kind": "Original UI concept",
+    "width": 1586,
+    "height": 992,
+    "bytes": 1895925
+  },
+  {
+    "name": "resource reader screen",
+    "path": "originals/resource-reader-screen.png",
+    "category": "originals",
+    "kind": "Original UI concept",
+    "width": 1487,
+    "height": 1058,
+    "bytes": 2795726
+  },
+  {
+    "name": "state explorer screen",
+    "path": "originals/state-explorer-screen.png",
+    "category": "originals",
+    "kind": "Original UI concept",
+    "width": 1487,
+    "height": 1058,
+    "bytes": 3097419
+  },
+  {
+    "name": "adventure town",
+    "path": "scenes/adventure-town.png",
+    "category": "scenes",
+    "kind": "Clean generated artwork",
+    "width": 1672,
+    "height": 941,
+    "bytes": 3540037
+  },
+  {
+    "name": "companion reader reference",
+    "path": "scenes/companion-reader-reference.png",
+    "category": "scenes",
+    "kind": "Reference screenshot crop",
+    "width": 440,
+    "height": 254,
+    "bytes": 222218
+  },
+  {
+    "name": "companion waving reference",
+    "path": "scenes/companion-waving-reference.png",
+    "category": "scenes",
+    "kind": "Reference screenshot crop",
+    "width": 278,
+    "height": 244,
+    "bytes": 131357
+  },
+  {
+    "name": "explorer hero reference",
+    "path": "scenes/explorer-hero-reference.png",
+    "category": "scenes",
+    "kind": "Reference screenshot crop",
+    "width": 716,
+    "height": 216,
+    "bytes": 354605
+  },
+  {
+    "name": "explorer hero",
+    "path": "scenes/explorer-hero.png",
+    "category": "scenes",
+    "kind": "Clean generated artwork",
+    "width": 768,
+    "height": 512,
+    "bytes": 810069
+  },
+  {
+    "name": "manufacturing reference",
+    "path": "scenes/manufacturing-reference.png",
+    "category": "scenes",
+    "kind": "Reference screenshot crop",
+    "width": 710,
+    "height": 349,
+    "bytes": 485438
+  },
+  {
+    "name": "manufacturing",
+    "path": "scenes/manufacturing.png",
+    "category": "scenes",
+    "kind": "Clean generated artwork",
+    "width": 768,
+    "height": 512,
+    "bytes": 726755
+  },
+  {
+    "name": "reading room",
+    "path": "scenes/reading-room.png",
+    "category": "scenes",
+    "kind": "Clean generated artwork",
+    "width": 768,
+    "height": 512,
+    "bytes": 731448
+  },
+  {
+    "name": "river town",
+    "path": "scenes/river-town.png",
+    "category": "scenes",
+    "kind": "Clean generated artwork",
+    "width": 768,
+    "height": 512,
+    "bytes": 809634
+  },
+  {
+    "name": "texas banner reference",
+    "path": "scenes/texas-banner-reference.png",
+    "category": "scenes",
+    "kind": "Reference screenshot crop",
+    "width": 548,
+    "height": 144,
+    "bytes": 184484
+  },
+  {
+    "name": "town reference",
+    "path": "scenes/town-reference.png",
+    "category": "scenes",
+    "kind": "Reference screenshot crop",
+    "width": 918,
+    "height": 594,
+    "bytes": 1172272
+  },
+  {
+    "name": "us map reference",
+    "path": "scenes/us-map-reference.png",
+    "category": "scenes",
+    "kind": "Reference screenshot crop",
+    "width": 593,
+    "height": 376,
+    "bytes": 286924
+  },
+  {
+    "name": "ca reference",
+    "path": "states/ca-reference.png",
+    "category": "states",
+    "kind": "Reference screenshot crop",
+    "width": 181,
+    "height": 104,
+    "bytes": 44172
+  },
+  {
+    "name": "ca",
+    "path": "states/ca.png",
+    "category": "states",
+    "kind": "Clean generated artwork",
+    "width": 397,
+    "height": 396,
+    "bytes": 292577
+  },
+  {
+    "name": "ga reference",
+    "path": "states/ga-reference.png",
+    "category": "states",
+    "kind": "Reference screenshot crop",
+    "width": 181,
+    "height": 105,
+    "bytes": 49840
+  },
+  {
+    "name": "ga",
+    "path": "states/ga.png",
+    "category": "states",
+    "kind": "Clean generated artwork",
+    "width": 397,
+    "height": 396,
+    "bytes": 307539
+  },
+  {
+    "name": "nc reference",
+    "path": "states/nc-reference.png",
+    "category": "states",
+    "kind": "Reference screenshot crop",
+    "width": 179,
+    "height": 102,
+    "bytes": 41516
+  },
+  {
+    "name": "nc",
+    "path": "states/nc.png",
+    "category": "states",
+    "kind": "Clean generated artwork",
+    "width": 397,
+    "height": 396,
+    "bytes": 303276
+  },
+  {
+    "name": "sc reference",
+    "path": "states/sc-reference.png",
+    "category": "states",
+    "kind": "Reference screenshot crop",
+    "width": 182,
+    "height": 106,
+    "bytes": 49557
+  },
+  {
+    "name": "sc",
+    "path": "states/sc.png",
+    "category": "states",
+    "kind": "Clean generated artwork",
+    "width": 396,
+    "height": 396,
+    "bytes": 325382
+  },
+  {
+    "name": "tn reference",
+    "path": "states/tn-reference.png",
+    "category": "states",
+    "kind": "Reference screenshot crop",
+    "width": 180,
+    "height": 104,
+    "bytes": 46719
+  },
+  {
+    "name": "tn",
+    "path": "states/tn.png",
+    "category": "states",
+    "kind": "Clean generated artwork",
+    "width": 396,
+    "height": 397,
+    "bytes": 308202
+  },
+  {
+    "name": "tx reference",
+    "path": "states/tx-reference.png",
+    "category": "states",
+    "kind": "Reference screenshot crop",
+    "width": 184,
+    "height": 104,
+    "bytes": 47077
+  },
+  {
+    "name": "tx",
+    "path": "states/tx.png",
+    "category": "states",
+    "kind": "Clean generated artwork",
+    "width": 396,
+    "height": 396,
+    "bytes": 316335
+  }
+]

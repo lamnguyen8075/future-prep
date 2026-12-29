@@ -1,0 +1,493 @@
+/** City and metro facts from official U.S. sources. Retrieved 2026-12-26. */
+export const retrieved='2026-12-26';
+export const cityFacts={
+  "TX:Houston": {
+    "geography": "Houston city, Texas",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 2328253,
+    "housing": "Thuê trung vị $1,361/tháng · nhà trung vị $277,800",
+    "income": "$64,813 / năm",
+    "transit": "67.7% lái xe một mình · 3.2% xe buýt/tàu",
+    "vietnamese": "31,712 người nói tiếng Việt tại nhà",
+    "esl": "19,578 người Việt nói tiếng Anh chưa thành thạo · 1.5% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 70.5°F · hè 84.4°F · đông 55.6°F · mưa 51.84 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,361/tháng",
+      "Việc làm": "Thu nhập hộ $64,813",
+      "ESL": "19,578 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "67.7% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 70.5°F · mưa 51.84 in"
+    },
+    "geoId": "1600000US4835000",
+    "station": "USW00012960"
+  },
+  "TX:Dallas–Fort Worth": {
+    "geography": "Dallas-Fort Worth-Arlington, TX Metro Area",
+    "note": "Số liệu ACS theo vùng metro",
+    "population": 7985590,
+    "housing": "Thuê trung vị $1,614/tháng · nhà trung vị $359,500",
+    "income": "$90,275 / năm",
+    "transit": "69.2% lái xe một mình · 0.7% xe buýt/tàu",
+    "vietnamese": "82,682 người nói tiếng Việt tại nhà",
+    "esl": "45,588 người Việt nói tiếng Anh chưa thành thạo · 1.1% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 66.6°F · hè 84.5°F · đông 48.3°F · mưa 37.01 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,614/tháng",
+      "Việc làm": "Thu nhập hộ $90,275",
+      "ESL": "45,588 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "69.2% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 66.6°F · mưa 37.01 in"
+    },
+    "geoId": "310M700US19100",
+    "station": "USW00003927"
+  },
+  "TX:Austin": {
+    "geography": "Austin city, Texas",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 979539,
+    "housing": "Thuê trung vị $1,729/tháng · nhà trung vị $555,300",
+    "income": "$93,658 / năm",
+    "transit": "56.0% lái xe một mình · 2.0% xe buýt/tàu",
+    "vietnamese": "6,881 người nói tiếng Việt tại nhà",
+    "esl": "3,674 người Việt nói tiếng Anh chưa thành thạo · 0.7% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 68.4°F · hè 83.9°F · đông 52.0°F · mưa 35.57 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,729/tháng",
+      "Việc làm": "Thu nhập hộ $93,658",
+      "ESL": "3,674 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "56.0% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 68.4°F · mưa 35.57 in"
+    },
+    "geoId": "1600000US4805000",
+    "station": "USW00013904"
+  },
+  "TX:San Antonio": {
+    "geography": "San Antonio city, Texas",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 1479835,
+    "housing": "Thuê trung vị $1,324/tháng · nhà trung vị $235,700",
+    "income": "$65,056 / năm",
+    "transit": "68.3% lái xe một mình · 2.0% xe buýt/tàu",
+    "vietnamese": "4,102 người nói tiếng Việt tại nhà",
+    "esl": "2,087 người Việt nói tiếng Anh chưa thành thạo · 0.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 69.6°F · hè 84.3°F · đông 54.0°F · mưa 32.38 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,324/tháng",
+      "Việc làm": "Thu nhập hộ $65,056",
+      "ESL": "2,087 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "68.3% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 69.6°F · mưa 32.38 in"
+    },
+    "geoId": "1600000US4865000",
+    "station": "USW00012921"
+  },
+  "NC:Charlotte": {
+    "geography": "Charlotte city, North Carolina",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 903844,
+    "housing": "Thuê trung vị $1,612/tháng · nhà trung vị $385,700",
+    "income": "$82,068 / năm",
+    "transit": "57.4% lái xe một mình · 1.9% xe buýt/tàu",
+    "vietnamese": "5,977 người nói tiếng Việt tại nhà",
+    "esl": "3,883 người Việt nói tiếng Anh chưa thành thạo · 0.7% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 61.4°F · hè 78.4°F · đông 44.2°F · mưa 43.60 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,612/tháng",
+      "Việc làm": "Thu nhập hộ $82,068",
+      "ESL": "3,883 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "57.4% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 61.4°F · mưa 43.60 in"
+    },
+    "geoId": "1600000US3712000",
+    "station": "USW00013881"
+  },
+  "NC:Greensboro–High Point": {
+    "geography": "Greensboro-High Point, NC Metro Area",
+    "note": "Số liệu ACS theo vùng metro",
+    "population": 786419,
+    "housing": "Thuê trung vị $1,093/tháng · nhà trung vị $231,000",
+    "income": "$65,565 / năm",
+    "transit": "75.6% lái xe một mình · 0.8% xe buýt/tàu",
+    "vietnamese": "3,711 người nói tiếng Việt tại nhà",
+    "esl": "2,340 người Việt nói tiếng Anh chưa thành thạo · 0.5% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 59.6°F · hè 77.2°F · đông 41.7°F · mưa 43.95 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,093/tháng",
+      "Việc làm": "Thu nhập hộ $65,565",
+      "ESL": "2,340 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "75.6% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 59.6°F · mưa 43.95 in"
+    },
+    "geoId": "310M700US24660",
+    "station": "USW00013723"
+  },
+  "NC:Raleigh–Durham": {
+    "geography": "Raleigh-Durham-Cary, NC CSA",
+    "note": "Số liệu ACS theo vùng thống kê kết hợp",
+    "population": 2336314,
+    "housing": "Thuê trung vị $1,493/tháng · nhà trung vị $390,400",
+    "income": "$91,160 / năm",
+    "transit": "65.1% lái xe một mình · 0.9% xe buýt/tàu",
+    "vietnamese": "7,360 người nói tiếng Việt tại nhà",
+    "esl": "4,295 người Việt nói tiếng Anh chưa thành thạo · 0.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 61.2°F · hè 78.7°F · đông 43.8°F · mưa 46.07 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,493/tháng",
+      "Việc làm": "Thu nhập hộ $91,160",
+      "ESL": "4,295 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "65.1% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 61.2°F · mưa 46.07 in"
+    },
+    "geoId": "330M700US450",
+    "station": "USW00013722"
+  },
+  "NC:Winston-Salem": {
+    "geography": "Winston-Salem city, North Carolina",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 252037,
+    "housing": "Thuê trung vị $1,087/tháng · nhà trung vị $233,800",
+    "income": "$59,268 / năm",
+    "transit": "71.7% lái xe một mình · 1.1% xe buýt/tàu",
+    "vietnamese": "303 người nói tiếng Việt tại nhà",
+    "esl": "167 người Việt nói tiếng Anh chưa thành thạo · 0.1% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 59.5°F · hè 76.9°F · đông 41.8°F · mưa 43.20 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,087/tháng",
+      "Việc làm": "Thu nhập hộ $59,268",
+      "ESL": "167 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "71.7% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 59.5°F · mưa 43.20 in"
+    },
+    "geoId": "1600000US3775000",
+    "station": "USW00093807"
+  },
+  "SC:Greenville–Spartanburg": {
+    "geography": "Greenville-Spartanburg-Anderson, SC CSA",
+    "note": "Số liệu ACS theo vùng thống kê kết hợp",
+    "population": 1567701,
+    "housing": "Thuê trung vị $1,087/tháng · nhà trung vị $243,000",
+    "income": "$67,259 / năm",
+    "transit": "78.0% lái xe một mình · 0.2% xe buýt/tàu",
+    "vietnamese": "1,772 người nói tiếng Việt tại nhà",
+    "esl": "949 người Việt nói tiếng Anh chưa thành thạo · 0.1% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 61.4°F · hè 78.2°F · đông 44.4°F · mưa 49.67 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,087/tháng",
+      "Việc làm": "Thu nhập hộ $67,259",
+      "ESL": "949 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "78.0% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 61.4°F · mưa 49.67 in"
+    },
+    "geoId": "330M700US273",
+    "station": "USW00003870"
+  },
+  "SC:Rock Hill": {
+    "geography": "Rock Hill city, South Carolina",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 75259,
+    "housing": "Thuê trung vị $1,341/tháng · nhà trung vị $295,100",
+    "income": "$68,771 / năm",
+    "transit": "75.8% lái xe một mình · 0.5% xe buýt/tàu",
+    "vietnamese": "275 người nói tiếng Việt tại nhà",
+    "esl": "136 người Việt nói tiếng Anh chưa thành thạo · 0.4% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 61.0°F · hè 78.2°F · đông 43.6°F · mưa 42.38 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,341/tháng",
+      "Việc làm": "Thu nhập hộ $68,771",
+      "ESL": "136 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "75.8% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 61.0°F · mưa 42.38 in"
+    },
+    "geoId": "1600000US4561405",
+    "station": "USW00053871"
+  },
+  "SC:Columbia": {
+    "geography": "Columbia city, South Carolina",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 139643,
+    "housing": "Thuê trung vị $1,204/tháng · nhà trung vị $264,300",
+    "income": "$55,529 / năm",
+    "transit": "63.0% lái xe một mình · 1.0% xe buýt/tàu",
+    "vietnamese": "290 người nói tiếng Việt tại nhà",
+    "esl": "48 người Việt nói tiếng Anh chưa thành thạo · 0.2% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 64.3°F · hè 80.8°F · đông 47.5°F · mưa 45.24 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,204/tháng",
+      "Việc làm": "Thu nhập hộ $55,529",
+      "ESL": "48 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "63.0% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 64.3°F · mưa 45.24 in"
+    },
+    "geoId": "1600000US4516000",
+    "station": "USW00013883"
+  },
+  "SC:Charleston": {
+    "geography": "Charleston city, South Carolina",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 154338,
+    "housing": "Thuê trung vị $1,722/tháng · nhà trung vị $509,700",
+    "income": "$92,414 / năm",
+    "transit": "66.2% lái xe một mình · 0.7% xe buýt/tàu",
+    "vietnamese": "188 người nói tiếng Việt tại nhà",
+    "esl": "32 người Việt nói tiếng Anh chưa thành thạo · 0.1% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 66.5°F · hè 81.1°F · đông 51.5°F · mưa 52.51 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,722/tháng",
+      "Việc làm": "Thu nhập hộ $92,414",
+      "ESL": "32 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "66.2% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 66.5°F · mưa 52.51 in"
+    },
+    "geoId": "1600000US4513330",
+    "station": "USW00013880"
+  },
+  "GA:Atlanta–Gwinnett County": {
+    "geography": "Gwinnett County, Georgia",
+    "note": "Số liệu ACS theo quận Gwinnett; thành phố Atlanta có ít người nói tiếng Việt hơn",
+    "population": 979864,
+    "housing": "Thuê trung vị $1,810/tháng · nhà trung vị $380,900",
+    "income": "$87,890 / năm",
+    "transit": "66.7% lái xe một mình · 0.5% xe buýt/tàu",
+    "vietnamese": "22,497 người nói tiếng Việt tại nhà",
+    "esl": "13,862 người Việt nói tiếng Anh chưa thành thạo · 2.4% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 63.6°F · hè 79.6°F · đông 46.9°F · mưa 50.43 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,810/tháng",
+      "Việc làm": "Thu nhập hộ $87,890",
+      "ESL": "13,862 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "66.7% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 63.6°F · mưa 50.43 in"
+    },
+    "geoId": "0500000US13135",
+    "station": "USW00013874"
+  },
+  "GA:Gainesville": {
+    "geography": "Gainesville city, Georgia",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 45032,
+    "housing": "Thuê trung vị $1,299/tháng · nhà trung vị $382,200",
+    "income": "$66,974 / năm",
+    "transit": "68.4% lái xe một mình · 3.3% xe buýt/tàu",
+    "vietnamese": "406 người nói tiếng Việt tại nhà",
+    "esl": "264 người Việt nói tiếng Anh chưa thành thạo · 1.0% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 61.2°F · hè 77.5°F · đông 44.3°F · mưa 52.38 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,299/tháng",
+      "Việc làm": "Thu nhập hộ $66,974",
+      "ESL": "264 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "68.4% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 61.2°F · mưa 52.38 in"
+    },
+    "geoId": "1600000US1331908",
+    "station": "USW00053838"
+  },
+  "GA:Savannah": {
+    "geography": "Savannah city, Georgia",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 147898,
+    "housing": "Thuê trung vị $1,382/tháng · nhà trung vị $248,900",
+    "income": "$57,137 / năm",
+    "transit": "69.7% lái xe một mình · 2.3% xe buýt/tàu",
+    "vietnamese": "260 người nói tiếng Việt tại nhà",
+    "esl": "166 người Việt nói tiếng Anh chưa thành thạo · 0.2% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 67.4°F · hè 81.7°F · đông 52.6°F · mưa 48.12 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,382/tháng",
+      "Việc làm": "Thu nhập hộ $57,137",
+      "ESL": "166 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "69.7% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 67.4°F · mưa 48.12 in"
+    },
+    "geoId": "1600000US1369000",
+    "station": "USW00003822"
+  },
+  "CA:San Jose": {
+    "geography": "San Jose city, California",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 990138,
+    "housing": "Thuê trung vị $2,669/tháng · nhà trung vị $1,233,200",
+    "income": "$146,427 / năm",
+    "transit": "62.9% lái xe một mình · 2.4% xe buýt/tàu",
+    "vietnamese": "96,813 người nói tiếng Việt tại nhà",
+    "esl": "59,977 người Việt nói tiếng Anh chưa thành thạo · 10.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 60.7°F · hè 68.9°F · đông 51.5°F · mưa 13.48 in",
+    "compare": {
+      "Nhà ở": "Thuê $2,669/tháng",
+      "Việc làm": "Thu nhập hộ $146,427",
+      "ESL": "59,977 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "62.9% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 60.7°F · mưa 13.48 in"
+    },
+    "geoId": "1600000US0668000",
+    "station": "USW00023293"
+  },
+  "CA:Sacramento": {
+    "geography": "Sacramento city, California",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 528706,
+    "housing": "Thuê trung vị $1,779/tháng · nhà trung vị $506,300",
+    "income": "$87,321 / năm",
+    "transit": "64.0% lái xe một mình · 1.8% xe buýt/tàu",
+    "vietnamese": "6,971 người nói tiếng Việt tại nhà",
+    "esl": "4,458 người Việt nói tiếng Anh chưa thành thạo · 1.4% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 61.8°F · hè 74.5°F · đông 48.8°F · mưa 18.14 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,779/tháng",
+      "Việc làm": "Thu nhập hộ $87,321",
+      "ESL": "4,458 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "64.0% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 61.8°F · mưa 18.14 in"
+    },
+    "geoId": "1600000US0664000",
+    "station": "USW00023232"
+  },
+  "CA:Fresno": {
+    "geography": "Fresno city, California",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 545970,
+    "housing": "Thuê trung vị $1,421/tháng · nhà trung vị $374,800",
+    "income": "$70,991 / năm",
+    "transit": "72.1% lái xe một mình · 1.2% xe buýt/tàu",
+    "vietnamese": "1,806 người nói tiếng Việt tại nhà",
+    "esl": "1,039 người Việt nói tiếng Anh chưa thành thạo · 0.4% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 65.0°F · hè 81.1°F · đông 49.3°F · mưa 10.99 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,421/tháng",
+      "Việc làm": "Thu nhập hộ $70,991",
+      "ESL": "1,039 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "72.1% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 65.0°F · mưa 10.99 in"
+    },
+    "geoId": "1600000US0627000",
+    "station": "USW00093193"
+  },
+  "TN:Nashville": {
+    "geography": "Nashville-Davidson metropolitan government (balance), Tennessee",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 690130,
+    "housing": "Thuê trung vị $1,586/tháng · nhà trung vị $413,600",
+    "income": "$77,371 / năm",
+    "transit": "66.5% lái xe một mình · 1.5% xe buýt/tàu",
+    "vietnamese": "2,199 người nói tiếng Việt tại nhà",
+    "esl": "1,206 người Việt nói tiếng Anh chưa thành thạo · 0.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 60.8°F · hè 79.2°F · đông 41.9°F · mưa 50.51 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,586/tháng",
+      "Việc làm": "Thu nhập hộ $77,371",
+      "ESL": "1,206 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "66.5% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 60.8°F · mưa 50.51 in"
+    },
+    "geoId": "1600000US4752006",
+    "station": "USW00013897"
+  },
+  "TN:Chattanooga": {
+    "geography": "Chattanooga city, Tennessee",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 185783,
+    "housing": "Thuê trung vị $1,256/tháng · nhà trung vị $283,200",
+    "income": "$64,523 / năm",
+    "transit": "73.6% lái xe một mình · 0.9% xe buýt/tàu",
+    "vietnamese": "495 người nói tiếng Việt tại nhà",
+    "esl": "352 người Việt nói tiếng Anh chưa thành thạo · 0.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 61.9°F · hè 79.4°F · đông 43.9°F · mưa 55.00 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,256/tháng",
+      "Việc làm": "Thu nhập hộ $64,523",
+      "ESL": "352 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "73.6% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 61.9°F · mưa 55.00 in"
+    },
+    "geoId": "1600000US4714000",
+    "station": "USW00013882"
+  },
+  "TN:Memphis": {
+    "geography": "Memphis city, Tennessee",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 618980,
+    "housing": "Thuê trung vị $1,181/tháng · nhà trung vị $169,000",
+    "income": "$51,736 / năm",
+    "transit": "76.2% lái xe một mình · 0.8% xe buýt/tàu",
+    "vietnamese": "1,951 người nói tiếng Việt tại nhà",
+    "esl": "1,182 người Việt nói tiếng Anh chưa thành thạo · 0.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 63.4°F · hè 81.6°F · đông 44.3°F · mưa 54.94 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,181/tháng",
+      "Việc làm": "Thu nhập hộ $51,736",
+      "ESL": "1,182 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "76.2% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 63.4°F · mưa 54.94 in"
+    },
+    "geoId": "1600000US4748000",
+    "station": "USW00013893"
+  },
+  "CA:Westminster–Garden Grove": {
+    "geography": "Westminster city and Garden Grove city, California",
+    "note": "ACS không công bố trung vị gộp cho hai thành phố, nên nhà ở và thu nhập được ghi riêng. Các số đếm được cộng lại.",
+    "population": 260824,
+    "housing": "Westminster thuê $2,168 · Garden Grove $2,012/tháng",
+    "income": "Westminster $85,541 · Garden Grove $92,174",
+    "transit": "71.6% lái xe một mình · 1.0% xe buýt/tàu (hai thành phố cộng lại)",
+    "vietnamese": "86,617 người nói tiếng Việt tại nhà (Westminster 34,983 · Garden Grove 51,634)",
+    "esl": "56,654 người Việt nói tiếng Anh chưa thành thạo · 34.9% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 64.9°F · hè 71.6°F · đông 57.9°F · mưa 11.18 in · trạm Santa Ana gần khu vực",
+    "compare": {
+      "Nhà ở": "WG $2,168 · GG $2,012",
+      "Việc làm": "WG $85,541 · GG $92,174",
+      "ESL": "56,654 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "71.6% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 64.9°F · mưa 11.18 in"
+    },
+    "geoId": "1600000US0684550+1600000US0629000",
+    "station": "USW00093184"
+  }
+};
+export const cityFact=(state,name)=>cityFacts[state+':'+name];
+export const citySources=(fact)=>[
+  {label:'U.S. Census Bureau, ACS 2024 5-year estimates', url:'https://www.census.gov/programs-surveys/acs'},
+  {label:'ACS geography: '+fact.geography, url:'https://data.census.gov/table/ACSDT5Y2024.B19013'}
+];
