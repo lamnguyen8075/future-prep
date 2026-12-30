@@ -221,12 +221,12 @@ function homeSteps(){
  const started=state.journeyStarted||state.learned.size>0;
  const stopsDone=state.cityChosen&&cityProgress().done===cityProgress().total;
  const steps=[
-  {id:'map',title:'Khám phá bản đồ',status:started?'done':'current'},
-  {id:'city',title:'Chọn thành phố',status:state.cityChosen?'done':started?'current':'next'},
-  {id:'stops',title:'Đi năm trạm',status:stopsDone?'done':state.cityChosen?'current':'next'},
-  {id:'learn',title:'Xem kiến thức',status:stopsDone?'current':'next'}
+  {id:'map',title:'Khám phá bản đồ',icon:'map',status:started?'done':'current'},
+  {id:'city',title:'Chọn thành phố',icon:'home',status:state.cityChosen?'done':started?'current':'next'},
+  {id:'stops',title:'Đi năm trạm',icon:'trail',status:stopsDone?'done':state.cityChosen?'current':'next'},
+  {id:'learn',title:'Xem kiến thức',icon:'seedling',status:stopsDone?'current':'next'}
  ];
- return '<ol class="home-steps" aria-label="Các bước cần làm">'+steps.map((s,i)=>'<li><button type="button" class="home-step '+s.status+'" data-action="home-step:'+s.id+'" '+(s.status==='current'?'aria-current="step"':'')+'><span class="home-step-num">'+(s.status==='done'?'✓':String(i+1))+'</span><strong>'+esc(s.title)+'</strong></button></li>').join('')+'</ol>';
+ return '<ol class="home-steps" aria-label="Các bước cần làm">'+steps.map((s,i)=>'<li><button type="button" class="home-step '+s.status+'" data-action="home-step:'+s.id+'" '+(s.status==='current'?'aria-current="step"':'')+'><span class="home-step-num">'+(s.status==='done'?'✓':String(i+1))+'</span>'+icon(s.icon)+'<strong>'+esc(s.title)+'</strong></button></li>').join('')+'</ol>';
 }
 function knowledgeChip(){
  const n=knowledgeCount();
