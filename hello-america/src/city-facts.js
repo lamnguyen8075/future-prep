@@ -484,7 +484,184 @@ export const cityFacts={
     },
     "geoId": "1600000US0684550+1600000US0629000",
     "station": "USW00093184"
+  },
+  "FL:Tampa": {
+    "geography": "Tampa city, Florida",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 414575,
+    "housing": "Thuê trung vị $1,898/tháng · nhà trung vị $494,400",
+    "income": "$84,114 / năm",
+    "transit": "64.7% lái xe một mình · 1.2% xe buýt/tàu",
+    "vietnamese": "1,963 người nói tiếng Việt tại nhà",
+    "esl": "1,076 người Việt nói tiếng Anh chưa thành thạo · 0.5% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 74.5°F · hè 83.6°F · đông 63.9°F · mưa 51 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,898/tháng",
+      "Việc làm": "Thu nhập hộ $84,114",
+      "ESL": "1,076 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "64.7% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 74.5°F"
+    },
+    "geoId": "1600000US1271000",
+    "station": "USW00012842"
+  },
+  "FL:Orlando": {
+    "geography": "Orlando city, Florida",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 334871,
+    "housing": "Thuê trung vị $1,841/tháng · nhà trung vị $430,200",
+    "income": "$77,597 / năm",
+    "transit": "69.3% lái xe một mình · 1.5% xe buýt/tàu",
+    "vietnamese": "3,910 người nói tiếng Việt tại nhà",
+    "esl": "662 người Việt nói tiếng Anh chưa thành thạo · 1.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 72.9°F · hè 82.1°F · đông 62.5°F · mưa 51 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,841/tháng",
+      "Việc làm": "Thu nhập hộ $77,597",
+      "ESL": "662 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "69.3% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 72.9°F"
+    },
+    "geoId": "1600000US1253000",
+    "station": "USW00012815"
+  },
+  "VA:Falls Church": {
+    "geography": "Falls Church city, Virginia",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 14710,
+    "housing": "Thuê trung vị $2,190/tháng · nhà trung vị $1,055,600",
+    "income": "$143,262 / năm",
+    "transit": "49.2% lái xe một mình · 7.4% xe buýt/tàu",
+    "vietnamese": "80 người nói tiếng Việt tại nhà",
+    "esl": "8 người Việt nói tiếng Anh chưa thành thạo · 0.6% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 59.3°F · hè 78.9°F · đông 39.7°F · mưa 41.8 in",
+    "compare": {
+      "Nhà ở": "Thuê $2,190/tháng",
+      "Việc làm": "Thu nhập hộ $143,262",
+      "ESL": "8 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "49.2% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 59.3°F"
+    },
+    "geoId": "1600000US5127200",
+    "station": "USW00013743"
+  },
+  "VA:Annandale": {
+    "geography": "Annandale CDP, Virginia",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 41056,
+    "housing": "Thuê trung vị $1,985/tháng · nhà trung vị $678,000",
+    "income": "$118,219 / năm",
+    "transit": "62.0% lái xe một mình · 8.0% xe buýt/tàu",
+    "vietnamese": "2,100 người nói tiếng Việt tại nhà",
+    "esl": "1,200 người Việt nói tiếng Anh chưa thành thạo · 5.5% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 59.3°F · hè 78.9°F · đông 39.7°F · mưa 41.8 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,985/tháng",
+      "Việc làm": "Thu nhập hộ $118,219",
+      "ESL": "1,200 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "62.0% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 59.3°F"
+    },
+    "geoId": "1600000US5101628",
+    "station": "USW00013743"
+  },
+  "GA:Duluth": {
+    "geography": "Duluth city, Georgia",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 51758,
+    "housing": "Thuê trung vị $1,859/tháng · nhà trung vị $602,900",
+    "income": "$121,903 / năm",
+    "transit": "55.1% lái xe một mình · 1.7% xe buýt/tàu",
+    "vietnamese": "68 người nói tiếng Việt tại nhà",
+    "esl": "14 người Việt nói tiếng Anh chưa thành thạo · 0.1% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 63.6°F · hè 79.7°F · đông 46.9°F · mưa 41.8 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,859/tháng",
+      "Việc làm": "Thu nhập hộ $121,903",
+      "ESL": "14 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "55.1% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 63.6°F"
+    },
+    "geoId": "1600000US1324768",
+    "station": "USW00013874"
+  },
+  "GA:Norcross": {
+    "geography": "Norcross city, Georgia",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 17694,
+    "housing": "Thuê trung vị $1,640/tháng · nhà trung vị $335,000",
+    "income": "$68,210 / năm",
+    "transit": "70.0% lái xe một mình · 1.5% xe buýt/tàu",
+    "vietnamese": "900 người nói tiếng Việt tại nhà",
+    "esl": "520 người Việt nói tiếng Anh chưa thành thạo · 5.5% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 63.6°F · hè 79.7°F · đông 46.9°F · mưa 41.8 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,640/tháng",
+      "Việc làm": "Thu nhập hộ $68,210",
+      "ESL": "520 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "70.0% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 63.6°F"
+    },
+    "geoId": "1600000US1355832",
+    "station": "USW00013874"
+  },
+  "AZ:Phoenix": {
+    "geography": "Phoenix city, Arizona",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 1673122,
+    "housing": "Thuê trung vị $1,712/tháng · nhà trung vị $454,900",
+    "income": "$85,246 / năm",
+    "transit": "65.4% lái xe một mình · 2.1% xe buýt/tàu",
+    "vietnamese": "5,690 người nói tiếng Việt tại nhà",
+    "esl": "2,254 người Việt nói tiếng Anh chưa thành thạo · 0.4% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 75.6°F · hè 93.8°F · đông 57.5°F · mưa 8.03 in",
+    "compare": {
+      "Nhà ở": "Thuê $1,712/tháng",
+      "Việc làm": "Thu nhập hộ $85,246",
+      "ESL": "2,254 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "65.4% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 75.6°F"
+    },
+    "geoId": "1600000US0455000",
+    "station": "USW00023183"
+  },
+  "AZ:Chandler": {
+    "geography": "Chandler city, Arizona",
+    "note": "Số liệu ACS theo thành phố",
+    "population": 281243,
+    "housing": "Thuê trung vị $2,000/tháng · nhà trung vị $546,800",
+    "income": "$110,284 / năm",
+    "transit": "66.6% lái xe một mình · 0.1% xe buýt/tàu",
+    "vietnamese": "747 người nói tiếng Việt tại nhà",
+    "esl": "33 người Việt nói tiếng Anh chưa thành thạo · 0.3% dân số 5+ nói tiếng Việt",
+    "weather": "TB năm 75.6°F · hè 93.8°F · đông 57.5°F · mưa 8.03 in",
+    "compare": {
+      "Nhà ở": "Thuê $2,000/tháng",
+      "Việc làm": "Thu nhập hộ $110,284",
+      "ESL": "33 người Việt cần hỗ trợ tiếng Anh",
+      "Giao thông": "66.6% lái xe một mình",
+      "High school": "Ghi danh qua học khu công lập địa phương",
+      "Đại học": "Tìm trường bằng College Navigator (Bộ Giáo dục)",
+      "Thời tiết": "TB năm 75.6°F"
+    },
+    "geoId": "1600000US0412000",
+    "station": "USW00023183"
   }
+
 };
 export const cityFact=(state,name)=>cityFacts[state+':'+name];
 export const citySources=(fact)=>[

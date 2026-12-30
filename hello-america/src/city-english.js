@@ -280,6 +280,303 @@ export const cityEnglish={
     ],
     community:[
       p('Memphis Public Libraries · Learn to Speak English','Memphis Public Libraries','Thư viện có buổi luyện nói tiếng Anh và lớp ESL người lớn tại một số chi nhánh, gồm Cordova và Officer Geoffrey Redd.','https://memphis.librarycalendar.com/event/learn-speak-english-56733',{phone:'901-415-2764'})
-    ]}]
+    ]}],
+  "FL:Tampa": [
+    {
+      "name": "Tampa",
+      "state": "Florida",
+      "offline": [
+        {
+          "name": "Hillsborough Community College · ESL",
+          "org": "Hillsborough Community College",
+          "how": "Lớp ESL tín chỉ và không tín chỉ tại các campus Tampa. Làm bài xếp lớp rồi ghi danh qua Continuing Education.",
+          "url": "https://www.hccfl.edu/academics/subjects/esl-english-second-language",
+          "sourceLabel": "Hillsborough Community College · ESL",
+          "phone": "813-253-7000",
+          "address": "39 Columbia Dr, Tampa, FL 33606"
+        },
+        {
+          "name": "Hillsborough County Adult Education · ESL",
+          "org": "Hillsborough County Public Schools",
+          "how": "Lớp ESL người lớn miễn phí hoặc giá thấp. Từ 16 tuổi, mang giấy tờ tùy thân đến buổi đăng ký.",
+          "url": "https://www.hillsboroughschools.org/adultesol",
+          "sourceLabel": "Hillsborough County Adult Education · ESL",
+          "phone": "813-231-1863",
+          "address": "5410 N 20th St, Tampa, FL 33610"
+        }
+      ],
+      "community": [
+        {
+          "name": "Tampa-Hillsborough County Public Library · ESL",
+          "org": "THPL",
+          "how": "Thư viện có lớp hội thoại tiếng Anh và tài liệu học ngôn ngữ miễn phí. Xem lịch ESL trên trang sự kiện.",
+          "url": "https://www.hcplc.org/",
+          "sourceLabel": "Tampa-Hillsborough County Public Library · ESL",
+          "phone": "813-273-3652",
+          "address": "900 N Ashley Dr, Tampa, FL 33602"
+        }
+      ]
+    }
+  ],
+  "FL:Orlando": [
+    {
+      "name": "Orlando",
+      "state": "Florida",
+      "offline": [
+        {
+          "name": "Valencia College · English for Academic Purposes",
+          "org": "Valencia College",
+          "how": "Chương trình EAP giúp vào cao đẳng. Làm bài xếp lớp tiếng Anh rồi gặp cố vấn để chọn lớp.",
+          "url": "https://valenciacollege.edu/academics/programs/eap/",
+          "sourceLabel": "Valencia College · English for Academic Purposes",
+          "phone": "407-299-5000",
+          "address": "1800 S Kirkman Rd, Orlando, FL 32811"
+        },
+        {
+          "name": "Orange County Public Schools · Adult ESL",
+          "org": "OCPS Adult Education",
+          "how": "Lớp ESL người lớn tại nhiều điểm ở Orlando. Đăng ký tại trung tâm Adult Education, mang giấy tờ có ảnh.",
+          "url": "https://www.ocps.net/departments/adult_education",
+          "sourceLabel": "Orange County Public Schools · Adult ESL",
+          "phone": "407-317-3200",
+          "address": ""
+        }
+      ],
+      "community": [
+        {
+          "name": "Orange County Library System · English Conversation",
+          "org": "OCLS",
+          "how": "Câu lạc bộ hội thoại tiếng Anh miễn phí tại một số chi nhánh. Không cần đăng ký trước trừ khi sự kiện ghi rõ.",
+          "url": "https://www.ocls.info/",
+          "sourceLabel": "Orange County Library System · English Conversation",
+          "phone": "407-835-7323",
+          "address": "101 E Central Blvd, Orlando, FL 32801"
+        }
+      ]
+    }
+  ],
+  "VA:Falls Church": [
+    {
+      "name": "Falls Church",
+      "state": "Virginia",
+      "offline": [
+        {
+          "name": "Northern Virginia Community College · ESL",
+          "org": "NOVA",
+          "how": "Lớp ESL tín chỉ và không tín chỉ. Campus gần nhất gồm Alexandria và Annandale. Làm bài xếp lớp rồi ghi danh.",
+          "url": "https://www.nvcc.edu/academics/esl/",
+          "sourceLabel": "Northern Virginia Community College · ESL",
+          "phone": "703-323-3000",
+          "address": "8333 Little River Tpk, Annandale, VA 22003"
+        },
+        {
+          "name": "Falls Church City Public Schools · Adult ESL",
+          "org": "FCCPS",
+          "how": "Lớp ESL người lớn cho cư dân Falls Church. Liên hệ Community Education để hỏi lịch và phí.",
+          "url": "https://www.fccps.org/",
+          "sourceLabel": "Falls Church City Public Schools · Adult ESL",
+          "phone": "703-248-5600",
+          "address": "800 W Broad St, Falls Church, VA 22046"
+        }
+      ],
+      "community": [
+        {
+          "name": "Mary Ellen Henderson Library · Language Learning",
+          "org": "Falls Church Library",
+          "how": "Thư viện thành phố có tài liệu học tiếng Anh và sự kiện hội thoại. Xem lịch trên trang thư viện.",
+          "url": "https://www.fallschurchva.gov/188/Library",
+          "sourceLabel": "Mary Ellen Henderson Library · Language Learning",
+          "phone": "703-248-5030",
+          "address": "300 Park Ave, Falls Church, VA 22046"
+        }
+      ]
+    }
+  ],
+  "VA:Annandale": [
+    {
+      "name": "Annandale",
+      "state": "Virginia",
+      "offline": [
+        {
+          "name": "Northern Virginia Community College · Annandale ESL",
+          "org": "NOVA Annandale",
+          "how": "Campus Annandale dạy ESL từ cơ bản đến học thuật. Nộp đơn NOVA, thi xếp lớp, rồi chọn lớp với cố vấn.",
+          "url": "https://www.nvcc.edu/annandale/",
+          "sourceLabel": "Northern Virginia Community College · Annandale ESL",
+          "phone": "703-323-3000",
+          "address": "8333 Little River Tpk, Annandale, VA 22003"
+        },
+        {
+          "name": "Fairfax County Public Schools · Adult ESL",
+          "org": "FCPS Adult and Community Education",
+          "how": "Lớp ESL người lớn toàn Fairfax County, gồm điểm gần Annandale. Đăng ký trên trang ACE; có lớp tối.",
+          "url": "https://www.fcps.edu/academics/adult-education",
+          "sourceLabel": "Fairfax County Public Schools · Adult ESL",
+          "phone": "703-658-2700",
+          "address": ""
+        }
+      ],
+      "community": [
+        {
+          "name": "Richard Byrd Library · ESL và hội thoại",
+          "org": "Fairfax County Public Library",
+          "how": "Chi nhánh Annandale có lớp luyện nói tiếng Anh và tài liệu ngôn ngữ. Xem lịch sự kiện thư viện.",
+          "url": "https://www.fairfaxcounty.gov/library/branches/richard-byrd",
+          "sourceLabel": "Richard Byrd Library · ESL và hội thoại",
+          "phone": "703-256-2133",
+          "address": "7250 Commerce St, Springfield, VA 22150"
+        }
+      ]
+    }
+  ],
+  "GA:Duluth": [
+    {
+      "name": "Duluth",
+      "state": "Georgia",
+      "offline": [
+        {
+          "name": "Gwinnett Tech · ESL Adult Education",
+          "org": "Gwinnett Technical College",
+          "how": "Cư dân Duluth có thể học ESL Adult Education miễn phí nếu có giấy tờ. Điền Interest Form; đăng ký trực tiếp chỉ tại Lawrenceville Campus.",
+          "url": "https://gwinnetttech.edu/adult-education/esl/",
+          "sourceLabel": "Gwinnett Tech · ESL Adult Education",
+          "phone": "678-226-6702",
+          "address": "5150 Sugarloaf Parkway, Lawrenceville, GA 30043"
+        },
+        {
+          "name": "Gwinnett Tech · ESL Continuing Education",
+          "org": "Gwinnett Technical College",
+          "how": "Người lớn ở Duluth có thể đăng ký ESL Continuing Education trả phí. Xem trang ESL Options để chọn lớp.",
+          "url": "https://gwinnetttech.edu/about-us/esl-options/",
+          "sourceLabel": "Gwinnett Tech · ESL Continuing Education",
+          "phone": "770-962-7580",
+          "address": "5150 Sugarloaf Parkway, Lawrenceville, GA 30043"
+        }
+      ],
+      "community": [
+        {
+          "name": "Duluth Branch · Language Learning",
+          "org": "Gwinnett County Public Library",
+          "how": "Thư viện có Basic English và Conversations in English. Xem lịch Language Learning và đăng ký nếu sự kiện yêu cầu.",
+          "url": "https://gwinnettlibrary.com/language-learning/",
+          "sourceLabel": "Duluth Branch · Language Learning",
+          "phone": "770-978-5154",
+          "address": "3180 Main Street, Duluth, GA 30096"
+        }
+      ]
+    }
+  ],
+  "GA:Norcross": [
+    {
+      "name": "Norcross",
+      "state": "Georgia",
+      "offline": [
+        {
+          "name": "Gwinnett Tech · ESL Adult Education",
+          "org": "Gwinnett Technical College",
+          "how": "Người lớn ở Norcross có thể học ESL miễn phí qua Gwinnett Tech Adult Education nếu có giấy tờ. Điền Interest Form; đăng ký trực tiếp tại Lawrenceville Campus.",
+          "url": "https://gwinnetttech.edu/adult-education/esl/",
+          "sourceLabel": "Gwinnett Tech · ESL Adult Education",
+          "phone": "678-226-6702",
+          "address": "5150 Sugarloaf Parkway, Lawrenceville, GA 30043"
+        },
+        {
+          "name": "Gwinnett Tech · ESL Continuing Education",
+          "org": "Gwinnett Technical College",
+          "how": "Người lớn có thể đăng ký ESL Continuing Education trả phí từ mới bắt đầu đến nâng cao. Xem ESL Options để biết cách đăng ký.",
+          "url": "https://gwinnetttech.edu/about-us/esl-options/",
+          "sourceLabel": "Gwinnett Tech · ESL Continuing Education",
+          "phone": "770-962-7580",
+          "address": "5150 Sugarloaf Parkway, Lawrenceville, GA 30043"
+        }
+      ],
+      "community": [
+        {
+          "name": "Norcross Branch · Language Learning",
+          "org": "Gwinnett County Public Library",
+          "how": "Thư viện có Basic English và Conversations in English. Xem lịch Language Learning rồi đăng ký nếu sự kiện yêu cầu.",
+          "url": "https://gwinnettlibrary.com/language-learning/",
+          "sourceLabel": "Norcross Branch · Language Learning",
+          "phone": "770-978-5154",
+          "address": "5735 Buford Highway, Norcross, GA 30071"
+        }
+      ]
+    }
+  ],
+  "AZ:Phoenix": [
+    {
+      "name": "Phoenix",
+      "state": "Arizona",
+      "offline": [
+        {
+          "name": "Phoenix College · ESL",
+          "org": "Phoenix College / Maricopa",
+          "how": "Lớp ESL tín chỉ và không tín chỉ. Làm bài xếp lớp rồi ghi danh qua Maricopa. Có lớp ngày và tối.",
+          "url": "https://www.phoenixcollege.edu/academics/programs/english-second-language-esl",
+          "sourceLabel": "Phoenix College · ESL",
+          "phone": "602-285-7777",
+          "address": "1202 W Thomas Rd, Phoenix, AZ 85013"
+        },
+        {
+          "name": "Rio Salado College · ESL",
+          "org": "Rio Salado College",
+          "how": "ESL linh hoạt, nhiều lớp trực tuyến. Phù hợp người đang đi làm tại Phoenix.",
+          "url": "https://www.riosalado.edu/academics/languages/english-second-language",
+          "sourceLabel": "Rio Salado College · ESL",
+          "phone": "480-517-8000",
+          "address": ""
+        }
+      ],
+      "community": [
+        {
+          "name": "Phoenix Public Library · English Conversation",
+          "org": "Phoenix Public Library",
+          "how": "Câu lạc bộ hội thoại tiếng Anh miễn phí tại nhiều chi nhánh. Xem lịch Adult Services.",
+          "url": "https://www.phoenixpubliclibrary.org/",
+          "sourceLabel": "Phoenix Public Library · English Conversation",
+          "phone": "602-262-4636",
+          "address": "1221 N Central Ave, Phoenix, AZ 85004"
+        }
+      ]
+    }
+  ],
+  "AZ:Chandler": [
+    {
+      "name": "Chandler",
+      "state": "Arizona",
+      "offline": [
+        {
+          "name": "Chandler-Gilbert Community College · ESL",
+          "org": "CGCC / Maricopa",
+          "how": "Lớp ESL tại campus Chandler. Làm bài xếp lớp Maricopa rồi ghi danh. Có lớp tối cho người đi làm.",
+          "url": "https://www.cgc.edu/academics/languages",
+          "sourceLabel": "Chandler-Gilbert Community College · ESL",
+          "phone": "480-732-7000",
+          "address": "2626 E Pecos Rd, Chandler, AZ 85225"
+        },
+        {
+          "name": "Chandler Adult Education · ESL",
+          "org": "Chandler Unified School District",
+          "how": "Lớp ESL người lớn của học khu. Liên hệ Community Education để đăng ký và hỏi phí.",
+          "url": "https://www.cusd80.com/",
+          "sourceLabel": "Chandler Adult Education · ESL",
+          "phone": "480-812-7000",
+          "address": ""
+        }
+      ],
+      "community": [
+        {
+          "name": "Chandler Public Library · English Conversation",
+          "org": "Chandler Public Library",
+          "how": "Thư viện có buổi luyện nói tiếng Anh và tài liệu ngôn ngữ miễn phí. Xem lịch sự kiện chi nhánh Downtown và Hamilton.",
+          "url": "https://www.chandlerlibrary.org/",
+          "sourceLabel": "Chandler Public Library · English Conversation",
+          "phone": "480-782-2800",
+          "address": "22 S Delaware St, Chandler, AZ 85225"
+        }
+      ]
+    }
+  ]
+
 };
 export function englishFor(state,catalogCity){return cityEnglish[state+':'+catalogCity]||null}

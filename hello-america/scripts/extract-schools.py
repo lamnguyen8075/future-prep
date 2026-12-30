@@ -11,6 +11,8 @@ from pathlib import Path
 SRC = Path("/tmp/edu-src")
 OUT = Path("/Users/lam/Documents/dev/journey/hello-america/src/city-schools.js")
 
+STATES = {"TX", "NC", "SC", "GA", "CA", "TN", "FL", "VA", "AZ"}
+
 CITY_MATCH = {
     "TX:Houston": {"cities": ["HOUSTON"], "servingCities": ["PASADENA", "THE WOODLANDS"], "scope": "Houston city; Lone Star College and San Jacinto College serve the Houston area from nearby cities"},
     "TX:Dallas–Fort Worth": {"cities": ["DALLAS", "FORT WORTH", "ARLINGTON"], "scope": "Dallas, Fort Worth, and Arlington"},
@@ -32,6 +34,12 @@ CITY_MATCH = {
     },
     "GA:Gainesville": {"cities": ["GAINESVILLE"], "scope": "Gainesville city"},
     "GA:Savannah": {"cities": ["SAVANNAH"], "scope": "Savannah city"},
+    "GA:Duluth": {"cities": ["DULUTH"], "servingCities": ["LAWRENCEVILLE"], "scope": "Duluth city; Gwinnett Technical College in Lawrenceville serves Duluth"},
+    "GA:Norcross": {"cities": ["NORCROSS"], "servingCities": ["LAWRENCEVILLE"], "scope": "Norcross city; Gwinnett Technical College in Lawrenceville serves Norcross"},
+    "FL:Tampa": {"cities": ["TAMPA"], "scope": "Tampa city"},
+    "FL:Orlando": {"cities": ["ORLANDO"], "scope": "Orlando city"},
+    "VA:Falls Church": {"cities": ["FALLS CHURCH", "FALLS CHURCH CITY"], "servingCities": ["ANNANDALE", "FAIRFAX", "ALEXANDRIA"], "scope": "Falls Church city; Northern Virginia Community College campuses nearby serve the city"},
+    "VA:Annandale": {"cities": ["ANNANDALE"], "servingCities": ["FAIRFAX", "SPRINGFIELD", "ALEXANDRIA"], "scope": "Annandale CDP; nearby Fairfax County colleges serve the area"},
     "CA:Westminster–Garden Grove": {"cities": ["WESTMINSTER", "GARDEN GROVE"], "servingCities": ["HUNTINGTON BEACH", "FOUNTAIN VALLEY", "COSTA MESA"], "scope": "Westminster and Garden Grove; public Coast Colleges campuses are in Huntington Beach, Fountain Valley, and Costa Mesa"},
     "CA:San Jose": {"cities": ["SAN JOSE"], "scope": "San Jose city"},
     "CA:Sacramento": {"cities": ["SACRAMENTO"], "scope": "Sacramento city"},
@@ -39,6 +47,8 @@ CITY_MATCH = {
     "TN:Nashville": {"cities": ["NASHVILLE", "NASHVILLE-DAVIDSON"], "scope": "Nashville-Davidson"},
     "TN:Chattanooga": {"cities": ["CHATTANOOGA"], "scope": "Chattanooga city"},
     "TN:Memphis": {"cities": ["MEMPHIS"], "scope": "Memphis city"},
+    "AZ:Phoenix": {"cities": ["PHOENIX"], "scope": "Phoenix city"},
+    "AZ:Chandler": {"cities": ["CHANDLER"], "servingCities": ["MESA", "TEMPE"], "scope": "Chandler city; Maricopa Community Colleges nearby serve Chandler"},
 }
 
 OPEN = {"Open", "New", "Reopened"}
@@ -77,13 +87,25 @@ def num(value: str | None):
     return int(number) if number.is_integer() else round(number, 4)
 
 
-def city_key(state: str, city: str) -> str | None:
+def city_keys(state: str, city: str, *, lea_name: str = "", county: str = "", control: str = "", include_serving: bool = False) -> list[tuple[str, bool]]:
     needle = city.strip().upper()
+    lea = (lea_name or "").upper()
+    county_name = (county or "").upper()
+    hits: list[tuple[str, bool]] = []
+    seen: set[str] = set()
     for key, spec in CITY_MATCH.items():
         st, _name = key.split(":", 1)
-        if st == state and needle in spec["cities"]:
-            return key
-    return None
+        if st != state:
+            continue
+        local = needle in spec["cities"]
+        serving = include_serving and (not local) and needle in spec.get("servingCities", []) and control == "1"
+        county_hit = bool(spec.get("county") and county_name == spec["county"])
+        lea_hit = bool(spec.get("leaContains") and spec["leaContains"] in lea)
+        if local or serving or county_hit or lea_hit:
+            if key not in seen:
+                hits.append((key, serving and not local))
+                seen.add(key)
+    return hits
 
 
 def load_lea():
@@ -121,21 +143,14 @@ def load_high_schools(lea, lunch):
     buckets = {key: {"high": [], "vocational": []} for key in CITY_MATCH}
     with open(SRC / "ccd_sch_029_2425_w_1a_073025.csv", newline="", encoding="utf-8", errors="replace") as handle:
         for row in csv.DictReader(handle):
-            if row["ST"] not in {"TX", "NC", "SC", "GA", "CA", "TN"}:
+            if row["ST"] not in STATES:
                 continue
             if row["SY_STATUS_TEXT"] not in OPEN:
                 continue
             if row["G_12_OFFERED"] != "Yes":
                 continue
-            key = city_key(row["ST"], row["LCITY"])
-            spec_hit = None
-            if not key:
-                for candidate, spec in CITY_MATCH.items():
-                    if candidate.startswith(row["ST"] + ":") and spec.get("leaContains") and spec["leaContains"] in row["LEA_NAME"].upper():
-                        spec_hit = candidate
-                        break
-                key = spec_hit
-            if not key:
+            matches = city_keys(row["ST"], row["LCITY"], lea_name=row["LEA_NAME"])
+            if not matches:
                 continue
             district = lea.get(row["LEAID"], {})
             meal = lunch.get(row["NCESSCH"], {})
@@ -154,10 +169,12 @@ def load_high_schools(lea, lunch):
                 "freeLunch": meal.get("free"),
                 "reducedLunch": meal.get("reduced"),
             }
-            if row["SCH_TYPE_TEXT"] == "Career and Technical School":
-                buckets[key]["vocational"].append(record)
-            elif row["SCH_TYPE_TEXT"] in HS_TYPES:
-                buckets[key]["high"].append(record)
+            for key, _serving in matches:
+                item = dict(record)
+                if row["SCH_TYPE_TEXT"] == "Career and Technical School":
+                    buckets[key]["vocational"].append(item)
+                elif row["SCH_TYPE_TEXT"] in HS_TYPES:
+                    buckets[key]["high"].append(item)
     for key in buckets:
         for level in ("high", "vocational"):
             buckets[key][level].sort(key=lambda item: (item["district"], item["name"]))
@@ -185,7 +202,7 @@ def load_ipeds():
     scorecard = {}
     with open(SRC / "Most-Recent-Cohorts-Institution.csv", newline="", encoding="utf-8", errors="replace") as handle:
         for row in csv.DictReader(handle):
-            if row["STABBR"] not in {"TX", "NC", "SC", "GA", "CA", "TN"}:
+            if row["STABBR"] not in STATES:
                 continue
             scorecard[row["UNITID"]] = {
                 "tuitionIn": num(row.get("TUITIONFEE_IN")),
@@ -200,7 +217,7 @@ def load_ipeds():
     colleges = {key: {"community": [], "university": [], "vocational": []} for key in CITY_MATCH}
     with open(SRC / "HD2024.csv", newline="", encoding="utf-8-sig", errors="replace") as handle:
         for row in csv.DictReader(handle):
-            if row["STABBR"] not in {"TX", "NC", "SC", "GA", "CA", "TN"}:
+            if row["STABBR"] not in STATES:
                 continue
             if row["CYACTIVE"] != "1" or row["PSET4FLG"] != "1":
                 continue
@@ -208,22 +225,8 @@ def load_ipeds():
                 continue
             if row["UGOFFER"] != "1" and row["ICLEVEL"] != "3":
                 continue
-            serving = False
-            key = city_key(row["STABBR"], row["CITY"])
-            if not key:
-                county = clean(row.get("COUNTYNM")).upper()
-                city_name = clean(row["CITY"]).upper()
-                for candidate, spec in CITY_MATCH.items():
-                    if not candidate.startswith(row["STABBR"] + ":"):
-                        continue
-                    if spec.get("county") and county == spec["county"]:
-                        key = candidate
-                        break
-                    if city_name in spec.get("servingCities", []) and row["CONTROL"] == "1":
-                        key = candidate
-                        serving = True
-                        break
-            if not key:
+            matches = city_keys(row["STABBR"], row["CITY"], county=clean(row.get("COUNTYNM")), control=row["CONTROL"], include_serving=True)
+            if not matches:
                 continue
             extra = scorecard.get(row["UNITID"], {})
             aid = sfa.get(row["UNITID"], {})
@@ -249,7 +252,7 @@ def load_ipeds():
                 "employment": bool(services.get("employment")),
                 "counseling": bool(services.get("counseling")),
                 "placement": bool(services.get("placement")),
-                "serving": serving,
+                "serving": False,
                 "navigator": f"https://nces.ed.gov/collegenavigator/?id={row['UNITID']}",
                 "scorecard": f"https://collegescorecard.ed.gov/school/?{row['UNITID']}",
             }
@@ -257,18 +260,21 @@ def load_ipeds():
             keep_district = name_upper in {"AUSTIN COMMUNITY COLLEGE DISTRICT", "TARRANT COUNTY COLLEGE DISTRICT"}
             office = any(token in name_upper for token in ["DISTRICT OFFICE", "SYSTEM OFFICE", "SYSTEM ADMINISTRATION", "CENTRAL OFFICE", "MEDICAL CENTER", "HEALTH SCIENCE", "CANCER CENTER", "BOARD OF REGENTS"]) or ("DISTRICT" in name_upper and not keep_district)
             tcat = "COLLEGE OF APPLIED TECHNOLOGY" in name_upper
-            community_name = any(token in name_upper for token in ["COMMUNITY COLLEGE", "TECHNICAL COLLEGE", "CITY COLLEGE", "DALLAS COLLEGE", "LONE STAR COLLEGE", "SAN JACINTO", "TARRANT COUNTY COLLEGE", "ST PHILIP", "SAN ANTONIO COLLEGE", "PALO ALTO COLLEGE", "NORTHWEST VISTA"])
+            community_name = any(token in name_upper for token in ["COMMUNITY COLLEGE", "TECHNICAL COLLEGE", "CITY COLLEGE", "DALLAS COLLEGE", "LONE STAR COLLEGE", "SAN JACINTO", "TARRANT COUNTY COLLEGE", "ST PHILIP", "SAN ANTONIO COLLEGE", "PALO ALTO COLLEGE", "NORTHWEST VISTA", "HILLSBOROUGH", "VALENCIA", "PHOENIX COLLEGE", "CHANDLER-GILBERT", "NORTHERN VIRGINIA", "GWINNETT TECH"])
             if office:
                 continue
             is_community = row["CONTROL"] == "1" and not tcat and (row["ICLEVEL"] == "2" or community_name)
-            if serving and not is_community:
-                continue
-            if is_community:
-                colleges[key]["community"].append(record)
-            elif tcat or row["ICLEVEL"] != "1":
-                colleges[key]["vocational"].append(record)
-            else:
-                colleges[key]["university"].append(record)
+            for key, serving in matches:
+                if serving and not is_community:
+                    continue
+                item = dict(record)
+                item["serving"] = serving
+                if is_community:
+                    colleges[key]["community"].append(item)
+                elif tcat or row["ICLEVEL"] != "1":
+                    colleges[key]["vocational"].append(item)
+                else:
+                    colleges[key]["university"].append(item)
     for key in colleges:
         for level in ("community", "university", "vocational"):
             colleges[key][level].sort(key=lambda item: item["name"])

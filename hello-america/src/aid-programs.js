@@ -38,6 +38,18 @@ export const stateAid={
  TN:[
   {id:'tn-promise',title:'Tennessee Promise',levels:['community','vocational'],how:'Học bổng last-dollar cho học phí và phí bắt buộc còn lại tại community college, TCAT hoặc trường đủ điều kiện có associate. Lớp 2027: nộp đơn 2/11/2026, FAFSA 1/4/2027, họp bắt buộc, 16 giờ phục vụ cộng đồng.',url:'https://www.collegefortn.org/tnpromise/'},
   {id:'tn-aid',title:'THEC / College for TN',levels:['university','community','vocational'],how:'Cổng thông tin hỗ trợ tài chính Tennessee, gồm FAFSA, TN Promise và các chương trình bang khác.',url:'https://www.tn.gov/thec/students-families/financial-aid.html'}
+ ],
+ FL:[
+  {id:'bright-futures',title:'Florida Bright Futures',levels:['university','community'],how:'Học bổng theo thành tích cho cư dân Florida. Nộp FAFSA và theo dõi trên Florida Student Scholarship & Grant Services.',url:'https://www.floridastudentfinancialaidsg.org/'},
+  {id:'fsag',title:'Florida Student Assistance Grant',levels:['university','community'],control:'Công lập',how:'Hỗ trợ theo nhu cầu cho sinh viên bậc đại học/cao đẳng công lập Florida. Nộp FAFSA; trường xét duyệt.',url:'https://www.floridastudentfinancialaidsg.org/'}
+ ],
+ VA:[
+  {id:'g3',title:'G3 — Get a Skill, Get a Job, Get Ahead',levels:['community','vocational'],control:'Công lập',how:'Miễn học phí một số chương trình nghề ngắn tại Virginia community college nếu đủ điều kiện thu nhập. Nộp FAFSA rồi hỏi nhà trường.',url:'https://www.vccs.edu/g3/'},
+  {id:'vgap',title:'Virginia Commonwealth Award / VGAP',levels:['university','community'],how:'Hỗ trợ theo nhu cầu của bang Virginia. Nộp FAFSA; văn phòng financial aid của trường xét.',url:'https://www.schev.edu/financial-aid'}
+ ],
+ AZ:[
+  {id:'az-promise',title:'Arizona Promise',levels:['university'],control:'Công lập',how:'Học bổng last-dollar học phí cho sinh viên đủ điều kiện Pell tại đại học công Arizona. Nộp FAFSA.',url:'https://www.azregents.edu/'},
+  {id:'maricopa-promise',title:'Maricopa Promise',levels:['community'],how:'Community college Maricopa (gồm Phoenix College và Chandler-Gilbert) có chương trình Promise cho học sinh đủ điều kiện. Hỏi campus.',url:'https://www.maricopa.edu/paying-for-college'}
  ]
 };
 
@@ -47,7 +59,10 @@ export const localWorkforce={
  SC:{label:'SC Works — việc làm Nam Carolina',url:'https://scworks.org/'},
  GA:{label:'Sở Lao động Georgia',url:'https://dol.georgia.gov/'},
  CA:{label:'Cơ quan Phát triển Việc làm California',url:'https://edd.ca.gov/'},
- TN:{label:'Sở Lao động và Phát triển Việc làm Tennessee',url:'https://www.tn.gov/workforce.html'}
+ TN:{label:'Sở Lao động và Phát triển Việc làm Tennessee',url:'https://www.tn.gov/workforce.html'},
+ FL:{label:'CareerSource Florida',url:'https://careersourceflorida.com/'},
+ VA:{label:'Virginia Employment Commission',url:'https://www.vec.virginia.gov/'},
+ AZ:{label:'Arizona@Work',url:'https://www.arizonaatwork.com/'}
 };
 
 export function programsForSchool(state,level,school){

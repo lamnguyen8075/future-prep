@@ -28,6 +28,14 @@ export const stateIncomeTax={
   NC:{kind:'flat',rate:0.0399,standardDeductionJoint:25500,url:'https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules'},
   GA:{kind:'flat',rate:0.0499,standardDeductionJoint:30000,url:'https://dor.georgia.gov/taxes/important-tax-updates'},
   SC:{kind:'sc2026',url:'https://dor.sc.gov/sites/dor/files/policies/IL26-20.pdf'},
+  FL:{kind:'none',url:'https://floridarevenue.com/taxes/taxesfees/Pages/individual.aspx'},
+  AZ:{kind:'flat',rate:0.025,standardDeductionJoint:29200,url:'https://azdor.gov/individuals/income-tax'},
+  VA:{
+    kind:'brackets',
+    standardDeductionJoint:17000,
+    brackets:[[3000,0.02,0],[5000,0.03,60],[17000,0.05,120],[Infinity,0.0575,720]],
+    url:'https://www.tax.virginia.gov/tax-rates'
+  },
   CA:{
     kind:'ca2026',
     standardDeductionJoint:11800,
@@ -53,7 +61,10 @@ export const depositRules={
   SC:{months:null,label:'Theo hợp đồng',note:'S.C. Code §27-40-410 không đặt mức cọc tối đa.',url:'https://www.scstatehouse.gov/code/t27c040'},
   GA:{months:2,label:'Tối đa 2 tháng thuê',note:'O.C.G.A. §44-7-30.1: tiền cọc không quá 2 tháng tiền thuê.',url:'https://www.legis.ga.gov/api/legislation/document/20232024/229083'},
   CA:{months:1,label:'Tối đa 1 tháng thuê',note:'California Civil Code §1950.5: hầu hết chủ nhà chỉ được thu cọc tối đa 1 tháng tiền thuê.',url:'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.'},
-  TN:{months:null,label:'Theo hợp đồng',note:'Tenn. Code §66-28-301 không đặt mức cọc tối đa.',url:'https://law.justia.com/codes/tennessee/title-66/chapter-28/part-3/section-66-28-301/'}
+  TN:{months:null,label:'Theo hợp đồng',note:'Tenn. Code §66-28-301 không đặt mức cọc tối đa.',url:'https://law.justia.com/codes/tennessee/title-66/chapter-28/part-3/section-66-28-301/'},
+  FL:{months:null,label:'Theo hợp đồng',note:'Florida không đặt mức cọc thuê nhà tối đa toàn bang.',url:'https://www.flsenate.gov/Laws/Statutes/2024/83.49'},
+  VA:{months:null,label:'Theo hợp đồng',note:'Virginia không đặt mức cọc tối đa toàn bang; một số địa phương có quy định riêng.',url:'https://law.lis.virginia.gov/vacode/title55.1/chapter12/'},
+  AZ:{months:null,label:'Theo hợp đồng',note:'Arizona không đặt mức cọc thuê nhà tối đa toàn bang.',url:'https://www.azleg.gov/ars/33/01321.htm'}
 };
 export const citySalesTax={
   Houston:{rate:0.0825,foodRate:0,url:'https://comptroller.texas.gov/taxes/sales/city.php'},
@@ -85,7 +96,13 @@ export const citySalesTax={
   Fresno:{rate:0.0835,foodRate:0,url:'https://cdtfa.ca.gov/taxes-and-fees/rates.aspx'},
   Nashville:{rate:0.0975,foodRate:0.0625,url:'https://www.tn.gov/revenue/taxes/sales-and-use-tax/local-sales-tax/local-sales-tax-rates-map.html'},
   Chattanooga:{rate:0.0925,foodRate:0.0625,url:'https://www.tn.gov/revenue/taxes/sales-and-use-tax/due-dates-and-tax-rates.html'},
-  Memphis:{rate:0.0975,foodRate:0.0675,url:'https://www.tn.gov/content/dam/tn/revenue/documents/notices/sales/sales19-21.pdf'}
+  Memphis:{rate:0.0975,foodRate:0.0675,url:'https://www.tn.gov/content/dam/tn/revenue/documents/notices/sales/sales19-21.pdf'},
+  Tampa:{rate:0.085,foodRate:0,url:'https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx'},
+  Orlando:{rate:0.065,foodRate:0,url:'https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx'},
+  'Falls Church':{rate:0.06,foodRate:0,url:'https://www.tax.virginia.gov/sales-and-use-tax'},
+  Annandale:{rate:0.06,foodRate:0,url:'https://www.tax.virginia.gov/sales-and-use-tax'},
+  Phoenix:{rate:0.086,foodRate:0,url:'https://azdor.gov/transaction-privilege-tax/tax-rate-table'},
+  Chandler:{rate:0.078,foodRate:0,url:'https://azdor.gov/transaction-privilege-tax/tax-rate-table'}
 };
 
 function bracketTax(taxable,brackets){
@@ -115,6 +132,9 @@ export function stateIncomeTaxOn(state,gross){
   if(rule.kind==='sc2026'){
     const taxable=Math.max(0,gross-sciadJoint(gross));
     return taxable<30000?taxable*0.0199:taxable*0.0521-966;
+  }
+  if(rule.kind==='brackets'){
+    return bracketTax(Math.max(0,gross-rule.standardDeductionJoint),rule.brackets);
   }
   if(rule.kind==='ca2026'){
     return bracketTax(Math.max(0,gross-rule.standardDeductionJoint),rule.brackets)+gross*rule.sdiRate;

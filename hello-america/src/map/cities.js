@@ -19,7 +19,15 @@ export const locations = [
   {code:'GA',name:'Georgia',color:'#b9d29a',art:'ga',cities:[
     {id:'atlanta-gwinnett-county',name:'Atlanta–Gwinnett County',lat:33.91,lon:-84.12},
     {id:'gainesville',name:'Gainesville',lat:34.30,lon:-83.82},
-    {id:'savannah',name:'Savannah',lat:32.08,lon:-81.09}]},
+    {id:'savannah',name:'Savannah',lat:32.08,lon:-81.09},
+    {id:'duluth',name:'Duluth',lat:34.00,lon:-84.14},
+    {id:'norcross',name:'Norcross',lat:33.94,lon:-84.21}]},
+  {code:'FL',name:'Florida',color:'#f4c27a',art:'fl',cities:[
+    {id:'tampa',name:'Tampa',lat:27.95,lon:-82.46},
+    {id:'orlando',name:'Orlando',lat:28.54,lon:-81.38}]},
+  {code:'VA',name:'Virginia',color:'#9bb8d4',art:'va',cities:[
+    {id:'falls-church',name:'Falls Church',lat:38.88,lon:-77.17},
+    {id:'annandale',name:'Annandale',lat:38.83,lon:-77.20}]},
   {code:'CA',name:'California',color:'#f6d36c',art:'ca',cities:[
     {id:'westminster-garden-grove',name:'Westminster–Garden Grove',lat:33.76,lon:-117.95},
     {id:'san-jose',name:'San Jose',lat:37.34,lon:-121.89},
@@ -28,7 +36,10 @@ export const locations = [
   {code:'TN',name:'Tennessee',color:'#dac4e4',art:'tn',cities:[
     {id:'nashville',name:'Nashville',lat:36.16,lon:-86.78},
     {id:'chattanooga',name:'Chattanooga',lat:35.05,lon:-85.31},
-    {id:'memphis',name:'Memphis',lat:35.15,lon:-90.05}]}
+    {id:'memphis',name:'Memphis',lat:35.15,lon:-90.05}]},
+  {code:'AZ',name:'Arizona',color:'#e8b48a',art:'az',cities:[
+    {id:'phoenix',name:'Phoenix',lat:33.45,lon:-112.07},
+    {id:'chandler',name:'Chandler',lat:33.31,lon:-111.84}]}
 ];
 export const locationsByCode = new Map(locations.map(s=>[s.code,s]));
 export const allCities = locations.flatMap(s=>s.cities.map(c=>({...c,state:s.code,stateName:s.name})));

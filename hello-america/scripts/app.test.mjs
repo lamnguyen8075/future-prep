@@ -42,8 +42,8 @@ test('catalog city lookup keeps San Jose in California',()=>{
  assert.equal(resolveCatalogCity('CO','Denver'),null);
 });
 test('sourced city facts, schools and topic articles cover the catalog',()=>{
- assert.equal(Object.keys(cityFacts).length,22);
- assert.equal(Object.keys(citySchools).length,22);
+ assert.equal(Object.keys(cityFacts).length,30);
+ assert.equal(Object.keys(citySchools).length,30);
  assert.equal(Object.keys(articles).length,21);
  assert.equal(articles['Kinh doanh nhỏ'],undefined);
  for(const city of cities){
@@ -59,7 +59,7 @@ test('sourced city facts, schools and topic articles cover the catalog',()=>{
  for(const article of Object.values(articles)){assert.ok(article.sources.length);assert.ok(article.sources.every(s=>/^https:\/\//.test(s.url)));}
 });
 test('city housing covers catalog places with city-level aid, listings and CrimeGrade',()=>{
- assert.equal(Object.keys(cityHousing).length,22);
+ assert.equal(Object.keys(cityHousing).length,30);
  assert.ok(housingSources.every(s=>/^https:\/\//.test(s.url)));
  assert.ok(housingSources.some(s=>s.url==='https://crimegrade.org/'));
  assert.deepEqual(housingFor('TX','Dallas–Fort Worth').map(c=>c.name),['Dallas','Fort Worth']);
@@ -100,7 +100,7 @@ test('city housing covers catalog places with city-level aid, listings and Crime
  assert.equal(crimeGrades['ZIP:77007'].url,'https://crimegrade.org/safest-places-in-77007/');
 });
 test('city life snapshots cover weather, grocery, commute, health and utilities',()=>{
- assert.equal(Object.keys(cityLife).length,22);
+ assert.equal(Object.keys(cityLife).length,30);
  assert.equal(foodPlan.monthly,1468.6);
  assert.equal(vietMeal.dinner,13.05);
  assert.equal(vietMeal.weekly,270.15);
@@ -152,7 +152,7 @@ test('city life snapshots cover weather, grocery, commute, health and utilities'
  assert.ok(taxOnGross('CA',80000)>taxOnGross('TX',80000));
 });
 test('city jobs cover split catalog places with salary, description and source links',()=>{
- assert.equal(Object.keys(cityJobs).length,22);
+ assert.equal(Object.keys(cityJobs).length,30);
  assert.ok(jobSources.every(s=>/^https:\/\//.test(s.url)));
  assert.deepEqual(careerLevels.map(l=>l.id),['easy','medium','hard']);
  assert.ok(careerPathSources.every(s=>/^https:\/\//.test(s.url)));
@@ -191,7 +191,7 @@ test('city jobs cover split catalog places with salary, description and source l
  assert.ok(jobsFor('TX','Houston')[0].jobs.length>0);
 });
 test('city English pages cover split catalog places with online, offline and community sources',()=>{
- assert.equal(Object.keys(cityEnglish).length,22);
+ assert.equal(Object.keys(cityEnglish).length,30);
  assert.ok(onlinePrograms.length>=3);
  assert.ok(englishSources.every(s=>/^https:\/\//.test(s.url)));
  assert.ok(onlinePrograms.every(p=>p.name&&p.how&&/^https:\/\//.test(p.url)));
@@ -225,18 +225,18 @@ test('city English pages cover split catalog places with online, offline and com
  assert.ok(englishFor('CA','Westminster–Garden Grove')[0].offline.some(x=>/Coastline/.test(x.name)));
  assert.ok(englishFor('CA','San Jose')[0].offline.some(x=>/Silicon Valley Adult Education/.test(x.name)));
 });
-test('interactive map catalog matches the six states and 22 cities',()=>{
+test('interactive map catalog matches the nine states and 30 cities',()=>{
  assert.equal(geometry.states.length,51);
- assert.equal(locations.length,6);
+ assert.equal(locations.length,9);
  assert.deepEqual(locations.map(s=>s.code),states.map(s=>s.code));
  assert.deepEqual(locations.flatMap(s=>s.cities.map(c=>c.name)),cities.map(c=>c.name));
 });
-test('all primary graphics exist; six states and 22 cities',async()=>{
- assert.equal(states.length,6);assert.equal(cities.length,22);
+test('all primary graphics exist; nine states and 30 cities',async()=>{
+ assert.equal(states.length,9);assert.equal(cities.length,30);
  for(const url of [...Object.values(artwork),...states.map(s=>stateArt(s.code)),...cities.map(c=>cityArt(c.name,c.state)),...questionOptions.map(o=>iconArt(o.icon))]){
    assert.ok((await stat(new URL(url.slice(1),base))).isFile(),url);
  }
- assert.equal(Object.keys(statePhotos).length,6);assert.equal(Object.keys(cityPhotos).length,22);
+ assert.equal(Object.keys(statePhotos).length,9);assert.equal(Object.keys(cityPhotos).length,30);
  for(const photo of [...Object.values(statePhotos),...Object.values(cityPhotos)]){assert.ok(photo.src.startsWith('/assets/photos/'));assert.ok(photo.landmark&&photo.artist&&photo.license&&/^https:\/\/commons\.wikimedia\.org\//.test(photo.page));}
 });
 test('manifest covers 114 valid PNG files',async()=>{

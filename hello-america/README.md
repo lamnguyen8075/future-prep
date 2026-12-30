@@ -24,7 +24,7 @@ Deploy the contents of `dist/` to a static host at its root URL. The repository 
 
 ## Screens
 
-- **Home** — illustrated journey start, a four-step roadmap, and the interactive SVG map of 50 states and DC. The six researched states and 22 cities open city-local pages. The left panel stays hidden until a city is selected.
+- **Home** — illustrated journey start, a four-step roadmap, and the interactive SVG map of 50 states and DC. The nine researched states and 30 cities open city-local pages. The left panel stays hidden until a city is selected.
 - **Explore America** — the same interactive map. Four Texas cities have individual artwork; the other locations deliberately reuse their state's illustration and are labeled as such.
 - **City profile & comparison** — ACS 2024 and NOAA climate facts, geography notes, and official source links.
 - **Career, education, everyday living, English and finance** — topic articles summarized from U.S. government pages, with source URLs.

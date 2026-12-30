@@ -2,9 +2,12 @@ export const states=[
  {code:'TX',name:'Texas',color:'honey',cities:['Houston','Dallas–Fort Worth','Austin','San Antonio']},
  {code:'NC',name:'North Carolina',color:'sage',cities:['Charlotte','Greensboro–High Point','Raleigh–Durham','Winston-Salem']},
  {code:'SC',name:'South Carolina',color:'sky',cities:['Greenville–Spartanburg','Rock Hill','Columbia','Charleston']},
- {code:'GA',name:'Georgia',color:'peach',cities:['Atlanta–Gwinnett County','Gainesville','Savannah']},
+ {code:'GA',name:'Georgia',color:'peach',cities:['Atlanta–Gwinnett County','Gainesville','Savannah','Duluth','Norcross']},
+ {code:'FL',name:'Florida',color:'honey',cities:['Tampa','Orlando']},
+ {code:'VA',name:'Virginia',color:'sky',cities:['Falls Church','Annandale']},
  {code:'CA',name:'California',color:'lilac',cities:['Westminster–Garden Grove','San Jose','Sacramento','Fresno']},
- {code:'TN',name:'Tennessee',color:'rose',cities:['Nashville','Chattanooga','Memphis']}
+ {code:'TN',name:'Tennessee',color:'rose',cities:['Nashville','Chattanooga','Memphis']},
+ {code:'AZ',name:'Arizona',color:'peach',cities:['Phoenix','Chandler']}
 ];
 export const chapters=[
  {id:'living',name:'Cuộc sống',subtitle:'Thời tiết, chợ, đi lại, nhà ở',icon:'home',color:'sage'},

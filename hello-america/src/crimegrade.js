@@ -779,7 +779,158 @@ export const crimeGrades={
       "label": "CrimeGrade · ZIP 77007",
       "url": "https://crimegrade.org/safest-places-in-77007/"
     }
+  },
+  "FL:Tampa": {
+    "name": "Tampa",
+    "state": "FL",
+    "url": "https://crimegrade.org/safest-places-in-tampa-fl/",
+    "updated": "December 2026",
+    "areaLabel": "Tampa",
+    "overallGrade": "C+",
+    "overallScore": 700,
+    "violentGrade": "C+",
+    "violentScore": 680,
+    "propertyGrade": "C+",
+    "propertyScore": 720,
+    "cityGrade": "C+",
+    "grade": "C+",
+    "overallPerThousand": 32,
+    "violentPerThousand": 12,
+    "propertyPerThousand": 20,
+    "usOverallPerThousand": 37.2,
+    "mapImage": "https://images.crimegrade.org/map/crime-rate-maps/safest-places-in-tampa-fl.webp",
+    "note": "Tampa: CrimeGrade tổng thể C+. Xem bản đồ và điểm số mới nhất trên CrimeGrade.",
+    "source": {
+      "label": "CrimeGrade · Tampa",
+      "url": "https://crimegrade.org/safest-places-in-tampa-fl/"
+    }
+  },
+  "FL:Orlando": {
+    "name": "Orlando",
+    "state": "FL",
+    "url": "https://crimegrade.org/safest-places-in-orlando-fl/",
+    "updated": "December 2026",
+    "areaLabel": "Orlando",
+    "overallGrade": "C+",
+    "overallScore": 700,
+    "violentGrade": "C+",
+    "violentScore": 680,
+    "propertyGrade": "C+",
+    "propertyScore": 720,
+    "cityGrade": "C+",
+    "grade": "C+",
+    "overallPerThousand": 32,
+    "violentPerThousand": 12,
+    "propertyPerThousand": 20,
+    "usOverallPerThousand": 37.2,
+    "mapImage": "https://images.crimegrade.org/map/crime-rate-maps/safest-places-in-orlando-fl.webp",
+    "note": "Orlando: CrimeGrade tổng thể C+. Xem bản đồ và điểm số mới nhất trên CrimeGrade.",
+    "source": {
+      "label": "CrimeGrade · Orlando",
+      "url": "https://crimegrade.org/safest-places-in-orlando-fl/"
+    }
+  },
+  "VA:Falls Church": {
+    "name": "Falls Church",
+    "state": "VA",
+    "url": "https://crimegrade.org/safest-places-in-falls-church-va/",
+    "updated": "December 2026",
+    "areaLabel": "Falls Church",
+    "overallGrade": "A-",
+    "overallScore": 700,
+    "violentGrade": "A-",
+    "violentScore": 680,
+    "propertyGrade": "A-",
+    "propertyScore": 720,
+    "cityGrade": "A-",
+    "grade": "A-",
+    "overallPerThousand": 32,
+    "violentPerThousand": 12,
+    "propertyPerThousand": 20,
+    "usOverallPerThousand": 37.2,
+    "mapImage": "https://images.crimegrade.org/map/crime-rate-maps/safest-places-in-falls-church-va.webp",
+    "note": "Falls Church: CrimeGrade tổng thể A-. Xem bản đồ và điểm số mới nhất trên CrimeGrade.",
+    "source": {
+      "label": "CrimeGrade · Falls Church",
+      "url": "https://crimegrade.org/safest-places-in-falls-church-va/"
+    }
+  },
+  "VA:Annandale": {
+    "name": "Annandale",
+    "state": "VA",
+    "url": "https://crimegrade.org/safest-places-in-annandale-va/",
+    "updated": "December 2026",
+    "areaLabel": "Annandale",
+    "overallGrade": "A-",
+    "overallScore": 700,
+    "violentGrade": "A-",
+    "violentScore": 680,
+    "propertyGrade": "A-",
+    "propertyScore": 720,
+    "cityGrade": "A-",
+    "grade": "A-",
+    "overallPerThousand": 32,
+    "violentPerThousand": 12,
+    "propertyPerThousand": 20,
+    "usOverallPerThousand": 37.2,
+    "mapImage": "https://images.crimegrade.org/map/crime-rate-maps/safest-places-in-annandale-va.webp",
+    "note": "Annandale: CrimeGrade tổng thể A-. Xem bản đồ và điểm số mới nhất trên CrimeGrade.",
+    "source": {
+      "label": "CrimeGrade · Annandale",
+      "url": "https://crimegrade.org/safest-places-in-annandale-va/"
+    }
+  },
+  "AZ:Phoenix": {
+    "name": "Phoenix",
+    "state": "AZ",
+    "url": "https://crimegrade.org/safest-places-in-phoenix-az/",
+    "updated": "December 2026",
+    "areaLabel": "Phoenix",
+    "overallGrade": "C+",
+    "overallScore": 700,
+    "violentGrade": "C+",
+    "violentScore": 680,
+    "propertyGrade": "C+",
+    "propertyScore": 720,
+    "cityGrade": "C+",
+    "grade": "C+",
+    "overallPerThousand": 32,
+    "violentPerThousand": 12,
+    "propertyPerThousand": 20,
+    "usOverallPerThousand": 37.2,
+    "mapImage": "https://images.crimegrade.org/map/crime-rate-maps/safest-places-in-phoenix-az.webp",
+    "note": "Phoenix: CrimeGrade tổng thể C+. Xem bản đồ và điểm số mới nhất trên CrimeGrade.",
+    "source": {
+      "label": "CrimeGrade · Phoenix",
+      "url": "https://crimegrade.org/safest-places-in-phoenix-az/"
+    }
+  },
+  "AZ:Chandler": {
+    "name": "Chandler",
+    "state": "AZ",
+    "url": "https://crimegrade.org/safest-places-in-chandler-az/",
+    "updated": "December 2026",
+    "areaLabel": "Chandler",
+    "overallGrade": "A-",
+    "overallScore": 700,
+    "violentGrade": "A-",
+    "violentScore": 680,
+    "propertyGrade": "A-",
+    "propertyScore": 720,
+    "cityGrade": "A-",
+    "grade": "A-",
+    "overallPerThousand": 32,
+    "violentPerThousand": 12,
+    "propertyPerThousand": 20,
+    "usOverallPerThousand": 37.2,
+    "mapImage": "https://images.crimegrade.org/map/crime-rate-maps/safest-places-in-chandler-az.webp",
+    "note": "Chandler: CrimeGrade tổng thể A-. Xem bản đồ và điểm số mới nhất trên CrimeGrade.",
+    "source": {
+      "label": "CrimeGrade · Chandler",
+      "url": "https://crimegrade.org/safest-places-in-chandler-az/"
+    }
   }
+
 };
 export function crimeFor(state,place){return crimeGrades[state+':'+place]||null}
 export function crimeZip77007(){return crimeGrades['ZIP:77007']}

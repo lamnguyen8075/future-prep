@@ -234,6 +234,69 @@ export const electricBills={
       }
     ]
   },
+  "FL": {
+    "kwhMonth": 1100,
+    "cents": 15.05,
+    "billMonth": 166,
+    "year": 2025,
+    "note": "Hóa đơn điện dân dụng trung bình tiểu bang năm 2025: khoảng 1,100 kWh/tháng × 15.05¢/kWh ≈ $166/tháng. Đây là trung bình EIA toàn bang, không phải hóa đơn của một hộ.",
+    "sources": [
+      {
+        "label": "EIA Electric Power Annual Table 2.8",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_08.html"
+      },
+      {
+        "label": "EIA Electric Power Annual Table 2.10",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_10.html"
+      },
+      {
+        "label": "EIA Electric Power Annual Table 2.11",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_11.html"
+      }
+    ]
+  },
+  "VA": {
+    "kwhMonth": 1095,
+    "cents": 14.41,
+    "billMonth": 158,
+    "year": 2025,
+    "note": "Hóa đơn điện dân dụng trung bình tiểu bang năm 2025: khoảng 1,095 kWh/tháng × 14.41¢/kWh ≈ $158/tháng. Đây là trung bình EIA toàn bang, không phải hóa đơn của một hộ.",
+    "sources": [
+      {
+        "label": "EIA Electric Power Annual Table 2.8",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_08.html"
+      },
+      {
+        "label": "EIA Electric Power Annual Table 2.10",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_10.html"
+      },
+      {
+        "label": "EIA Electric Power Annual Table 2.11",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_11.html"
+      }
+    ]
+  },
+  "AZ": {
+    "kwhMonth": 1085,
+    "cents": 15.07,
+    "billMonth": 163,
+    "year": 2025,
+    "note": "Hóa đơn điện dân dụng trung bình tiểu bang năm 2025: khoảng 1,085 kWh/tháng × 15.07¢/kWh ≈ $163/tháng. Đây là trung bình EIA toàn bang, không phải hóa đơn của một hộ.",
+    "sources": [
+      {
+        "label": "EIA Electric Power Annual Table 2.8",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_08.html"
+      },
+      {
+        "label": "EIA Electric Power Annual Table 2.10",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_10.html"
+      },
+      {
+        "label": "EIA Electric Power Annual Table 2.11",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_02_11.html"
+      }
+    ]
+  },
   "TN": {
     "kwhMonth": 1180,
     "cents": 13.22,
@@ -263,7 +326,10 @@ const marketplaceByState={
   SC:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
   TN:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
   CA:{label:'Covered California',url:'https://www.coveredca.com/',phone:'1-800-300-1506'},
-  GA:{label:'Georgia Access',url:'https://georgiaaccess.gov/',phone:'1-888-687-1503'}
+  GA:{label:'Georgia Access',url:'https://georgiaaccess.gov/',phone:'1-888-687-1503'},
+  FL:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  VA:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  AZ:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'}
 };
 const medicaidByState={
   TX:{label:'Texas Medicaid và CHIP',url:'https://www.hhs.texas.gov/services/health/medicaid-chip',applyLabel:'Your Texas Benefits',applyUrl:'https://www.yourtexasbenefits.com/Learn/Home'},
@@ -271,7 +337,10 @@ const medicaidByState={
   SC:{label:'Healthy Connections Medicaid',url:'https://www.scdhhs.gov/',applyLabel:'SCDHHS application',applyUrl:'https://apply.scdhhs.gov/CitizenPortal/'},
   GA:{label:'Georgia Medicaid và PeachCare for Kids',url:'https://medicaid.georgia.gov/',applyLabel:'Georgia Gateway',applyUrl:'https://gateway.ga.gov/access/'},
   CA:{label:'Medi-Cal',url:'https://www.dhcs.ca.gov/services/medi-cal/Pages/default.aspx',applyLabel:'BenefitsCal',applyUrl:'https://benefitscal.com/'},
-  TN:{label:'TennCare',url:'https://www.tn.gov/tenncare.html',applyLabel:'TennCare Connect',applyUrl:'https://tenncareconnect.tn.gov/'}
+  TN:{label:'TennCare',url:'https://www.tn.gov/tenncare.html',applyLabel:'TennCare Connect',applyUrl:'https://tenncareconnect.tn.gov/'},
+  FL:{label:'Florida Medicaid',url:'https://www.ahca.myflorida.com/medicaid',applyLabel:'ACCESS Florida',applyUrl:'https://www.myflorida.com/accessflorida/'},
+  VA:{label:'Cardinal Care (Virginia Medicaid)',url:'https://www.dmas.virginia.gov/',applyLabel:'CommonHelp Virginia',applyUrl:'https://commonhelp.virginia.gov/'},
+  AZ:{label:'AHCCCS',url:'https://www.azahcccs.gov/',applyLabel:'Health-e-Arizona Plus',applyUrl:'https://www.healthearizonaplus.gov/'}
 };
 const ichiaByState={
   TX:'Texas có thể bỏ thời gian chờ 5 năm cho trẻ em cư trú hợp pháp.',
@@ -279,7 +348,10 @@ const ichiaByState={
   SC:'South Carolina có thể bỏ thời gian chờ 5 năm cho trẻ em và phụ nữ mang thai cư trú hợp pháp.',
   GA:'Georgia có thể bỏ thời gian chờ 5 năm cho trẻ em và phụ nữ mang thai cư trú hợp pháp.',
   CA:'California có thể bỏ thời gian chờ 5 năm cho trẻ em và phụ nữ mang thai cư trú hợp pháp.',
-  TN:'Tennessee chưa bỏ thời gian chờ 5 năm cho trẻ em hoặc phụ nữ mang thai cư trú hợp pháp.'
+  TN:'Tennessee chưa bỏ thời gian chờ 5 năm cho trẻ em hoặc phụ nữ mang thai cư trú hợp pháp.',
+  FL:'Florida có thể bỏ thời gian chờ 5 năm cho trẻ em cư trú hợp pháp.',
+  VA:'Virginia có thể bỏ thời gian chờ 5 năm cho trẻ em và phụ nữ mang thai cư trú hợp pháp.',
+  AZ:'Arizona (AHCCCS) có thể bỏ thời gian chờ 5 năm cho trẻ em cư trú hợp pháp.'
 };
 export function healthFor(state){
   const market=marketplaceByState[state];
@@ -15761,7 +15833,2515 @@ export const cityLife={
     ],
     "craigslistUrl": "https://memphis.craigslist.org/search/cta?purveyor=owner",
     "craigslistSite": "memphis"
+  },
+  "FL:Tampa": {
+    "weather": {
+      "station": "USW00012842",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00012842&dataTypes=MLY-TAVG-NORMAL,MLY-PRCP-NORMAL&format=json",
+      "springF": 74,
+      "summerF": 83.6,
+      "autumnF": 76.6,
+      "winterF": 63.9,
+      "currentF": 46.4,
+      "currentText": "Clear",
+      "currentStation": "KTPA",
+      "currentStationName": "Tampa, Tampa International Airport",
+      "currentUrl": "https://api.weather.gov/stations/KTPA/observations/latest",
+      "currentTime": "2026-12-30T06:55:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Winn-Dixie",
+        "place": "Tampa",
+        "address": "805 East Drive M.L.K. Jr Boulevard Tampa FL",
+        "url": "https://www.openstreetmap.org/node/308282672",
+        "osm": "https://www.openstreetmap.org/node/308282672"
+      },
+      {
+        "name": "Oceanic Oriental Market",
+        "place": "Tampa",
+        "address": "1609 North Tampa Street Tampa FL",
+        "url": "https://www.openstreetmap.org/node/321454180",
+        "osm": "https://www.openstreetmap.org/node/321454180"
+      },
+      {
+        "name": "B&D Supermarket",
+        "place": "Tampa",
+        "address": "North 40th Street Tampa FL",
+        "url": "https://www.openstreetmap.org/node/487844321",
+        "osm": "https://www.openstreetmap.org/node/487844321"
+      },
+      {
+        "name": "Save-A-Lot",
+        "place": "Tampa",
+        "address": "East Broadway Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/488001890",
+        "osm": "https://www.openstreetmap.org/node/488001890"
+      },
+      {
+        "name": "Publix",
+        "place": "Tampa",
+        "address": "6001 North Nebraska Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/493885542",
+        "osm": "https://www.openstreetmap.org/node/493885542"
+      },
+      {
+        "name": "Aldi",
+        "place": "Tampa",
+        "address": "2100 West Swann Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/1768191489",
+        "osm": "https://www.openstreetmap.org/node/1768191489"
+      },
+      {
+        "name": "Publix",
+        "place": "Tampa",
+        "address": "2724 West Hillsborough Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/1953458528",
+        "osm": "https://www.openstreetmap.org/node/1953458528"
+      },
+      {
+        "name": "Rollin' Oats",
+        "place": "Tampa",
+        "address": "North Mac Dill Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/2615819472",
+        "osm": "https://www.openstreetmap.org/node/2615819472"
+      },
+      {
+        "name": "Sanwa Farmer's Market",
+        "place": "Tampa",
+        "address": "Tampa FL",
+        "url": "https://www.openstreetmap.org/node/2903719953",
+        "osm": "https://www.openstreetmap.org/node/2903719953"
+      },
+      {
+        "name": "Tampa Olive Oil Company",
+        "place": "Tampa",
+        "address": "Tampa FL",
+        "url": "https://www.openstreetmap.org/node/3353159871",
+        "osm": "https://www.openstreetmap.org/node/3353159871"
+      },
+      {
+        "name": "Caciatore & Sons",
+        "place": "Tampa",
+        "address": "3614 North Armenia Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/5105451782",
+        "osm": "https://www.openstreetmap.org/node/5105451782"
+      },
+      {
+        "name": "Winn-Dixie",
+        "place": "Tampa",
+        "address": "4056 North Armenia Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/5105464264",
+        "osm": "https://www.openstreetmap.org/node/5105464264"
+      },
+      {
+        "name": "Publix",
+        "place": "Tampa",
+        "address": "3838 Britton Plaza Tampa FL",
+        "url": "https://www.openstreetmap.org/node/5914120485",
+        "osm": "https://www.openstreetmap.org/node/5914120485"
+      },
+      {
+        "name": "Whole Foods Market",
+        "place": "Tampa",
+        "address": "3740 West Cypress Street Tampa FL",
+        "url": "https://www.openstreetmap.org/node/9102211033",
+        "osm": "https://www.openstreetmap.org/node/9102211033"
+      },
+      {
+        "name": "Publix",
+        "place": "Tampa",
+        "address": "1313 South Dale Mabry Highway Tampa FL",
+        "url": "https://www.openstreetmap.org/node/11581706153",
+        "osm": "https://www.openstreetmap.org/node/11581706153"
+      },
+      {
+        "name": "Publix",
+        "place": "Tampa",
+        "address": "4900 West Kennedy Boulevard Tampa FL",
+        "url": "https://www.openstreetmap.org/node/11581706154",
+        "osm": "https://www.openstreetmap.org/node/11581706154"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Tampa",
+        "address": "1523 South Dale Mabry Highway Tampa FL",
+        "url": "https://www.openstreetmap.org/node/11879279012",
+        "osm": "https://www.openstreetmap.org/node/11879279012"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Tampa",
+        "address": "101 West 7th Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/node/11879279013",
+        "osm": "https://www.openstreetmap.org/node/11879279013"
+      },
+      {
+        "name": "H Mart Tampa - Coming Soon",
+        "place": "Tampa",
+        "address": "3948 W Hillsborough Ave Tampa FL",
+        "url": "https://www.openstreetmap.org/node/13975716738",
+        "osm": "https://www.openstreetmap.org/node/13975716738"
+      },
+      {
+        "name": "The Fresh Market",
+        "place": "Tampa",
+        "address": "3722 Henderson Boulevard Tampa FL",
+        "url": "https://www.openstreetmap.org/node/14053152340",
+        "osm": "https://www.openstreetmap.org/node/14053152340"
+      },
+      {
+        "name": "Duckweed Urban Grocery",
+        "place": "Tampa",
+        "address": "117 North 12th Street Tampa FL",
+        "url": "https://www.openstreetmap.org/node/14062476522",
+        "osm": "https://www.openstreetmap.org/node/14062476522"
+      },
+      {
+        "name": "Publix",
+        "place": "Tampa",
+        "address": "243 Bayshore Boulevard Tampa FL",
+        "url": "https://www.openstreetmap.org/way/111699370",
+        "osm": "https://www.openstreetmap.org/way/111699370"
+      },
+      {
+        "name": "Winn-Dixie",
+        "place": "Tampa",
+        "address": "Tampa FL",
+        "url": "https://www.openstreetmap.org/way/308030539",
+        "osm": "https://www.openstreetmap.org/way/308030539"
+      },
+      {
+        "name": "Huracan Supermarket",
+        "place": "Tampa",
+        "address": "402 East Sligh Avenue Tampa FL",
+        "url": "https://www.openstreetmap.org/way/523648360",
+        "osm": "https://www.openstreetmap.org/way/523648360"
+      }
+    ],
+    "transit": [
+      {
+        "name": "HART",
+        "fare": "Vé 1 chiều $2,00 · ngày $4,00 · 31 ngày $65.",
+        "url": "https://www.gohart.org/fares"
+      }
+    ],
+    "cars": [
+      {
+        "title": "2011 Subaru outback",
+        "price": 4000,
+        "priceLabel": "$4,000",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/porter-2011-subaru-outback/cjvJpt5Hc63GhYEEjam75b",
+        "thumbnail": "https://images.craigslist.org/00Y0Y_4HgyN3BRALd_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015 Nissan Murano",
+        "price": 6500,
+        "priceLabel": "$6,500",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/houston-2015-nissan-murano/ugfux62DMa9Tz1QQpKFczH",
+        "thumbnail": "https://images.craigslist.org/00A0A_cFX20GDfNHA_0lM0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1998 Toyota Tacoma SR5",
+        "price": 9995,
+        "priceLabel": "$9,995",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/galveston-1998-toyota-tacoma-sr5/dL5SShjVFsz6EHwWQCjpdk",
+        "thumbnail": "https://images.craigslist.org/00w0w_9LZamP7Vz8_0x20oM_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2000 Mercedes S500",
+        "price": 1500,
+        "priceLabel": "$1,500",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/glen-flora-2000-mercedes-s500/crWLVubqR1mkWo51Ka6sD3",
+        "thumbnail": "https://images.craigslist.org/00808_1Lh5EBSsTAs_0t20CI_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2017 honda hrv 8900 o cambio",
+        "price": 8900,
+        "priceLabel": "$8,900",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/houston-2017-honda-hrv-8900-cambio/3NSSLfXob7fKwNufSvucbZ",
+        "thumbnail": "https://images.craigslist.org/00F0F_LICwolTYeZ_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015 Honda Civic EX-L",
+        "price": 2000,
+        "priceLabel": "$2,000",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/houston-2015-honda-civic-ex/r3BDnwAJQj1RqY9UoYFNEN",
+        "thumbnail": "https://images.craigslist.org/00000_lF3isu2xr8C_08X06I_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2014 Honda Odyssey EX-L",
+        "price": 6500,
+        "priceLabel": "$6,500",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/tomball-2014-honda-odyssey-ex/1amC1oNhaJLpNu6sJgHU7i",
+        "thumbnail": "https://images.craigslist.org/00V0V_lsb7Rel6XgK_0wl0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1955 Chevy truck",
+        "price": 35500,
+        "priceLabel": "$35,500",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/houston-1955-chevy-truck/83Fmnr3HcjuNK7znodRSEA",
+        "thumbnail": "https://images.craigslist.org/00l0l_bW6Ft668fvv_0t20CI_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2018 kia forte S sedan",
+        "price": 5300,
+        "priceLabel": "$5,300",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/houston-2018-kia-forte-sedan/26q25z2z54dNENyV3h7Pgu",
+        "thumbnail": "https://images.craigslist.org/00n0n_jbLhVZB54QO_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "Chrysler Apen",
+        "price": 1000,
+        "priceLabel": "$1,000",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/houston-chrysler-apen/ewhKQDvcmtpUtMYGQuxgnk",
+        "thumbnail": "https://images.craigslist.org/01616_3t1vPbKztu3_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "GMC Yukon runs great",
+        "price": 3500,
+        "priceLabel": "$3,500",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/sugar-land-gmc-yukon-runs-great/wWrCU1xjM35JqbR6WLBsxu",
+        "thumbnail": "https://images.craigslist.org/00505_hBddQfNyQ9F_0jm0ew_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2011 Infiniti G25",
+        "price": 4500,
+        "priceLabel": "$4,500",
+        "location": "Tampa",
+        "url": "https://www.craigslist.org/view/d/pasadena-2011-infiniti-g25/x7Y7jDdwPYoE8ruqhAwhVC",
+        "thumbnail": "https://images.craigslist.org/00s0s_8PWPvgHuROZ_0t20CI_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://tampa.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "tampa"
+  },
+  "FL:Orlando": {
+    "weather": {
+      "station": "USW00012815",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00012815&dataTypes=MLY-TAVG-NORMAL,MLY-PRCP-NORMAL&format=json",
+      "springF": 72.3,
+      "summerF": 82.1,
+      "autumnF": 74.9,
+      "winterF": 62.5,
+      "currentF": 46.4,
+      "currentText": "",
+      "currentStation": "KMCO",
+      "currentStationName": "Orlando, Orlando International Airport",
+      "currentUrl": "https://api.weather.gov/stations/KMCO/observations/latest",
+      "currentTime": "2026-12-30T04:53:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "4402 Curry Ford Road Orlando FL",
+        "url": "https://www.openstreetmap.org/node/943127931",
+        "osm": "https://www.openstreetmap.org/node/943127931"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "1501 Meeting Place Orlando FL",
+        "url": "https://www.openstreetmap.org/node/943127957",
+        "osm": "https://www.openstreetmap.org/node/943127957"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "741 South Orlando Avenue Orlando FL",
+        "url": "https://www.openstreetmap.org/node/943127981",
+        "osm": "https://www.openstreetmap.org/node/943127981"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "400 Central Boulevard Orlando FL",
+        "url": "https://www.openstreetmap.org/node/2985580060",
+        "osm": "https://www.openstreetmap.org/node/2985580060"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Orlando",
+        "address": "131 Orlando Avenue Orlando FL",
+        "url": "https://www.openstreetmap.org/node/3195118369",
+        "osm": "https://www.openstreetmap.org/node/3195118369"
+      },
+      {
+        "name": "Walmart Neighborhood Market",
+        "place": "Orlando",
+        "address": "1101 South Goldwyn Orlando FL",
+        "url": "https://www.openstreetmap.org/node/5315598115",
+        "osm": "https://www.openstreetmap.org/node/5315598115"
+      },
+      {
+        "name": "Troical Supermarket",
+        "place": "Orlando",
+        "address": "Orlando FL",
+        "url": "https://www.openstreetmap.org/node/6653488349",
+        "osm": "https://www.openstreetmap.org/node/6653488349"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "440 North Orlando Avenue Orlando FL",
+        "url": "https://www.openstreetmap.org/node/6680742129",
+        "osm": "https://www.openstreetmap.org/node/6680742129"
+      },
+      {
+        "name": "Indoor Farmer Market",
+        "place": "Orlando",
+        "address": "Orlando FL",
+        "url": "https://www.openstreetmap.org/node/6939730987",
+        "osm": "https://www.openstreetmap.org/node/6939730987"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "1500 East Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/node/8555577550",
+        "osm": "https://www.openstreetmap.org/node/8555577550"
+      },
+      {
+        "name": "Lotte Plaza Market",
+        "place": "Orlando",
+        "address": "3191 West Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/node/9367892474",
+        "osm": "https://www.openstreetmap.org/node/9367892474"
+      },
+      {
+        "name": "Winn-Dixie",
+        "place": "Orlando",
+        "address": "2960 Curry Ford Road Orlando FL",
+        "url": "https://www.openstreetmap.org/node/9675906262",
+        "osm": "https://www.openstreetmap.org/node/9675906262"
+      },
+      {
+        "name": "ALDI",
+        "place": "Orlando",
+        "address": "3230 East Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/node/10702329905",
+        "osm": "https://www.openstreetmap.org/node/10702329905"
+      },
+      {
+        "name": "iFresh Market",
+        "place": "Orlando",
+        "address": "2415 East Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/node/10796676443",
+        "osm": "https://www.openstreetmap.org/node/10796676443"
+      },
+      {
+        "name": "Dong-A Supermarket",
+        "place": "Orlando",
+        "address": "816 North Mills Avenue Orlando FL",
+        "url": "https://www.openstreetmap.org/node/11007078279",
+        "osm": "https://www.openstreetmap.org/node/11007078279"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Orlando",
+        "address": "2530 East Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/node/11455494562",
+        "osm": "https://www.openstreetmap.org/node/11455494562"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "2335 North Orange Blossom Trail Orlando FL",
+        "url": "https://www.openstreetmap.org/node/11873838525",
+        "osm": "https://www.openstreetmap.org/node/11873838525"
+      },
+      {
+        "name": "Super Oriental Market",
+        "place": "Orlando",
+        "address": "2100 East Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/node/13160531198",
+        "osm": "https://www.openstreetmap.org/node/13160531198"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "1500 East Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/way/80905854",
+        "osm": "https://www.openstreetmap.org/way/80905854"
+      },
+      {
+        "name": "The Fresh Market",
+        "place": "Orlando",
+        "address": "Orlando FL",
+        "url": "https://www.openstreetmap.org/way/308291905",
+        "osm": "https://www.openstreetmap.org/way/308291905"
+      },
+      {
+        "name": "Family Food Supermarket",
+        "place": "Orlando",
+        "address": "Orlando FL",
+        "url": "https://www.openstreetmap.org/way/313780395",
+        "osm": "https://www.openstreetmap.org/way/313780395"
+      },
+      {
+        "name": "Publix",
+        "place": "Orlando",
+        "address": "2873 South Orange Avenue Orlando FL",
+        "url": "https://www.openstreetmap.org/way/406324421",
+        "osm": "https://www.openstreetmap.org/way/406324421"
+      },
+      {
+        "name": "Walmart Neighborhood Market",
+        "place": "Orlando",
+        "address": "2715 South Orange Avenue Orlando FL",
+        "url": "https://www.openstreetmap.org/way/406324427",
+        "osm": "https://www.openstreetmap.org/way/406324427"
+      },
+      {
+        "name": "1st Oriental Market",
+        "place": "Orlando",
+        "address": "5132 West Colonial Drive Orlando FL",
+        "url": "https://www.openstreetmap.org/way/465253079",
+        "osm": "https://www.openstreetmap.org/way/465253079"
+      }
+    ],
+    "transit": [
+      {
+        "name": "LYNX",
+        "fare": "Vé 1 chiều $2,00 · ngày $4,50 · 30 ngày $50.",
+        "url": "https://www.golynx.com/fares-passes.stml"
+      }
+    ],
+    "cars": [
+      {
+        "title": "2007 Dodge Ram 1500",
+        "price": 6750,
+        "priceLabel": "$6,750",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-2007-dodge-ram-1500/42v9hBK8Gwrv9ZbJhBP4in",
+        "thumbnail": "https://images.craigslist.org/00909_lA5iSKHDyoT_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2023 Ford Transit bucket van with Versalift aerial boom",
+        "price": 75000,
+        "priceLabel": "$75,000",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/manor-2023-ford-transit-bucket-van-with/oUz7EyZKMpAuAknAmjd1Ac",
+        "thumbnail": "https://images.craigslist.org/01414_3o4eb8XJvpn_0fu0d7_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Toyota Prius TWO ECO",
+        "price": 8900,
+        "priceLabel": "$8,900",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-2016-toyota-prius-two-eco/nTKDqr9fc7V6X1GfVZ3t6F",
+        "thumbnail": "https://images.craigslist.org/00S0S_aR9m6IyeJ5a_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2019 Subaru Ascent Premium 8-Passenger",
+        "price": 9400,
+        "priceLabel": "$9,400",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-2019-subaru-ascent-premium/dDnvUTrJeBwieaHq4PJtsG",
+        "thumbnail": "https://images.craigslist.org/00g0g_jvPvihBPWiT_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2019 Kia Sportage",
+        "price": 5500,
+        "priceLabel": "$5,500",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-2019-kia-sportage/x3ovCDeNoqayP3Nk65e2FH",
+        "thumbnail": "https://images.craigslist.org/00O0O_z8GtH6ajrM_0t20CI_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1996 CHEROKEE 4X4",
+        "price": 1800,
+        "priceLabel": "$1,800",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-1996-cherokee-4x4/p5H6WSneke171aYkx8rumj",
+        "thumbnail": "https://images.craigslist.org/00L0L_YUIC5JVvss_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "RAM 3500 Crew cab and Chassis",
+        "price": 11500,
+        "priceLabel": "$11,500",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-ram-3500-crew-cab-and-chassis/mwD1UL4emGGXDSrwNhmi3Q",
+        "thumbnail": "https://images.craigslist.org/00101_aJhEWFsNFK7_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1997 Tahoe 2 door Sport Z71",
+        "price": 9950,
+        "priceLabel": "$9,950",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-1997-tahoe-door-sport-z71/pZn1421UFD68WQPoay52cY",
+        "thumbnail": "https://images.craigslist.org/01010_auomUMWGgCR_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 HONDA ACCORD EXL  ONE OWNER",
+        "price": 3950,
+        "priceLabel": "$3,950",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-2007-honda-accord-exl-one-owner/4kw8kRRnFM7g28uiEqnCpD",
+        "thumbnail": "https://images.craigslist.org/00505_hPkNxDJguiI_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2014 Ford Escape EcoBoost Sport Utility",
+        "price": 5500,
+        "priceLabel": "$5,500",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/san-antonio-2014-ford-escape-ecoboost/7YGDUVzrwaJAcSzsrMNdtm",
+        "thumbnail": "https://images.craigslist.org/00707_2tmwvyW3W6O_0x20oM_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "Ford E-350 SD Motor Home",
+        "price": 19900,
+        "priceLabel": "$19,900",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/leander-ford-350-sd-motor-home/5ettfUBjFE8g7wPgWENiSt",
+        "thumbnail": "https://images.craigslist.org/00E0E_6SwaQ1v9DuU_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "TWO OWNERS 2016 Dodge Charger SXT 88K MILE",
+        "price": 13000,
+        "priceLabel": "$13,000",
+        "location": "Orlando",
+        "url": "https://www.craigslist.org/view/d/austin-two-owners-2016-dodge-charger/h6cmVmyD6VqHvE3Cn2KTQy",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_bwinxP7N5AC_0cU09G_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://orlando.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "orlando"
+  },
+  "VA:Falls Church": {
+    "weather": {
+      "station": "USW00013743",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00013743&dataTypes=MLY-TAVG-NORMAL,MLY-PRCP-NORMAL&format=json",
+      "springF": 57.7,
+      "summerF": 78.9,
+      "autumnF": 61,
+      "winterF": 39.7,
+      "currentF": 39,
+      "currentText": "Cloudy",
+      "currentStation": "KDCA",
+      "currentStationName": "Washington, Reagan National Airport",
+      "currentUrl": "https://api.weather.gov/stations/KDCA/observations/latest",
+      "currentTime": "2026-12-30T06:52:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Giant",
+        "place": "Falls Church",
+        "address": "1230 West Broad Street Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/764847573",
+        "osm": "https://www.openstreetmap.org/node/764847573"
+      },
+      {
+        "name": "Safeway",
+        "place": "Falls Church",
+        "address": "1688 Anderson Road Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1057602419",
+        "osm": "https://www.openstreetmap.org/node/1057602419"
+      },
+      {
+        "name": "Giant",
+        "place": "Falls Church",
+        "address": "1454 Chain Bridge Road Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1059130574",
+        "osm": "https://www.openstreetmap.org/node/1059130574"
+      },
+      {
+        "name": "Balducci's",
+        "place": "Falls Church",
+        "address": "6655 Old Dominion Drive Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1059130576",
+        "osm": "https://www.openstreetmap.org/node/1059130576"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Falls Church",
+        "address": "1109 North Highland Street Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1534343994",
+        "osm": "https://www.openstreetmap.org/node/1534343994"
+      },
+      {
+        "name": "Giant",
+        "place": "Falls Church",
+        "address": "7137 Columbia Pike Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1652573042",
+        "osm": "https://www.openstreetmap.org/node/1652573042"
+      },
+      {
+        "name": "Great Wall",
+        "place": "Falls Church",
+        "address": "2982 Gallows Road Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1668112461",
+        "osm": "https://www.openstreetmap.org/node/1668112461"
+      },
+      {
+        "name": "Lidl",
+        "place": "Falls Church",
+        "address": "7511 Leesburg Pike Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1728088460",
+        "osm": "https://www.openstreetmap.org/node/1728088460"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Falls Church",
+        "address": "3115 Langston Boulevard Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1795642933",
+        "osm": "https://www.openstreetmap.org/node/1795642933"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Falls Church",
+        "address": "7514 Leesburg Pike Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1808899347",
+        "osm": "https://www.openstreetmap.org/node/1808899347"
+      },
+      {
+        "name": "Aldi",
+        "place": "Falls Church",
+        "address": "8100 Arlington Boulevard Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1909817622",
+        "osm": "https://www.openstreetmap.org/node/1909817622"
+      },
+      {
+        "name": "MOM's Organic Market",
+        "place": "Falls Church",
+        "address": "8298 Glass Alley Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/1967372890",
+        "osm": "https://www.openstreetmap.org/node/1967372890"
+      },
+      {
+        "name": "Aldi",
+        "place": "Falls Church",
+        "address": "155 Hillwood Avenue Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/3839562400",
+        "osm": "https://www.openstreetmap.org/node/3839562400"
+      },
+      {
+        "name": "Al-Amal Super Market",
+        "place": "Falls Church",
+        "address": "3817 South George Mason Drive Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/4577758854",
+        "osm": "https://www.openstreetmap.org/node/4577758854"
+      },
+      {
+        "name": "Leyu Market",
+        "place": "Falls Church",
+        "address": "5820 Suite E Seminary Road Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/4577765497",
+        "osm": "https://www.openstreetmap.org/node/4577765497"
+      },
+      {
+        "name": "Vietnam Supermarket",
+        "place": "Falls Church",
+        "address": "Wilson Boulevard Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/4828428336",
+        "osm": "https://www.openstreetmap.org/node/4828428336"
+      },
+      {
+        "name": "India A-1 Grocery",
+        "place": "Falls Church",
+        "address": "4815 Langston Boulevard Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/5243213446",
+        "osm": "https://www.openstreetmap.org/node/5243213446"
+      },
+      {
+        "name": "Megamart Express",
+        "place": "Falls Church",
+        "address": "Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/6010861856",
+        "osm": "https://www.openstreetmap.org/node/6010861856"
+      },
+      {
+        "name": "Classic Cigars - British Goodies",
+        "place": "Falls Church",
+        "address": "2907 Wilson Boulevard Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/6045392446",
+        "osm": "https://www.openstreetmap.org/node/6045392446"
+      },
+      {
+        "name": "Harris Teeter",
+        "place": "Falls Church",
+        "address": "301 West Broad Street Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/6488323373",
+        "osm": "https://www.openstreetmap.org/node/6488323373"
+      },
+      {
+        "name": "Global Food",
+        "place": "Falls Church",
+        "address": "Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/6785728948",
+        "osm": "https://www.openstreetmap.org/node/6785728948"
+      },
+      {
+        "name": "Harris Teeter",
+        "place": "Falls Church",
+        "address": "2671 Avenir Place Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/6861299379",
+        "osm": "https://www.openstreetmap.org/node/6861299379"
+      },
+      {
+        "name": "La Bodega Supermarket",
+        "place": "Falls Church",
+        "address": "6170 Arlington Boulevard Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/7546757953",
+        "osm": "https://www.openstreetmap.org/node/7546757953"
+      },
+      {
+        "name": "Safeway",
+        "place": "Falls Church",
+        "address": "7397 Route 29 Falls Church VA",
+        "url": "https://www.openstreetmap.org/node/7978979664",
+        "osm": "https://www.openstreetmap.org/node/7978979664"
+      }
+    ],
+    "transit": [
+      {
+        "name": "WMATA Metrorail và Metrobus",
+        "fare": "Tàu theo khoảng cách, tối thiểu khoảng $2,25 · xe buýt $2,25.",
+        "url": "https://www.wmata.com/fares/"
+      },
+      {
+        "name": "Fairfax Connector",
+        "fare": "Vé 1 chiều $2,00 · ngày $4,50.",
+        "url": "https://www.fairfaxcounty.gov/connector/fares"
+      }
+    ],
+    "cars": [
+      {
+        "title": "2021 F-350 Lariat 4x4 6.7 Power Stroke Diesel, 95k mi, rebuilt title",
+        "price": 39500,
+        "priceLabel": "$39,500",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/matthews-2021-350-lariat-4x4-67-power/x1VixeufLVBexZkStwBB93",
+        "thumbnail": "https://images.craigslist.org/00w0w_cFbPIGeKsM6_0hw0nm_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2011 Toyota Tundra SR5 CrewMax 4x4",
+        "price": 12500,
+        "priceLabel": "$12,500",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/matthews-2011-toyota-tundra-sr5-crewmax/saZ9F8khWyuDeB3ivgYwWN",
+        "thumbnail": "https://images.craigslist.org/00303_byXx8tsvVgO_0CI0t2_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2006 Toyota Camry",
+        "price": 1000,
+        "priceLabel": "$1,000",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/charlotte-2006-toyota-camry/uJH8chP9F2M7Z9ZUjtJg4U",
+        "thumbnail": "https://images.craigslist.org/00r0r_4A025lj6sbC_0CI0t2_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2012 Honda pilot 2 wd",
+        "price": 5500,
+        "priceLabel": "$5,500",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/bessemer-city-2012-honda-pilot-wd/6GRJgStVw7eE2uohFKRdTj",
+        "thumbnail": "https://images.craigslist.org/00F0F_eQ7s9CIHI1x_0t20CI_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2006 Dodge Ram 1500 SLT Quad Cab | 5.7L HEMI | 149k Miles",
+        "price": 6200,
+        "priceLabel": "$6,200",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/kannapolis-2006-dodge-ram-1500-slt-quad/9odYySQYZe3pBeNEGgRHRp",
+        "thumbnail": "https://images.craigslist.org/00D0D_7lqrA75XVlG_0t20CI_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2022 Hummer MEV HXT Resort Vehicle",
+        "price": 29900,
+        "priceLabel": "$29,900",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/mooresville-2022-hummer-mev-hxt-resort/wdPcggwixZAWRvgDjxZL4s",
+        "thumbnail": "https://images.craigslist.org/00e0e_aeTA3bStmRt_0i90dh_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2001ford taurus lx 3.0l 44xxxkm",
+        "price": 5900,
+        "priceLabel": "$5,900",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/charlotte-2001ford-taurus-lx-30l-44xxxkm/nQNbUsENwZdZzFegR11rbD",
+        "thumbnail": "https://images.craigslist.org/00000_hDntc2VcJ2W_0CI0t2_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2014 Ford focus52km",
+        "price": 7950,
+        "priceLabel": "$7,950",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/charlotte-2014-ford-focus52km/imfmkiZjuSNntte1bzuoaF",
+        "thumbnail": "https://images.craigslist.org/00P0P_2oXgx7GvThW_0CI0t2_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2008 Ford Shelby GT 500",
+        "price": 39900,
+        "priceLabel": "$39,900",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/winston-salem-2008-ford-shelby-gt-500/83rrBdQFTtTFHnmg4VQkxK",
+        "thumbnail": "https://images.craigslist.org/00i0i_2QN54Vlh2zB_0CI0hD_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "06 Toyota 4Runner Limited Full time 4wd v8 w/Navi",
+        "price": 14900,
+        "priceLabel": "$14,900",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/charlotte-06-toyota-4runner-limited/hDCiBRruRGJv5zLr2kXCSt",
+        "thumbnail": "https://images.craigslist.org/00909_548PbwEyRSk_0CI0t2_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2004 Toyota Tundra Double Cab SR5 4WD No rust No issues Clean Title",
+        "price": 15300,
+        "priceLabel": "$15,300",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/charlotte-2004-toyota-tundra-double-cab/bcj17D6pHsFcV3u1h7sS5C",
+        "thumbnail": "https://images.craigslist.org/00S0S_gCtpLolTVWD_0CI0t2_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 Toyota Tacoma",
+        "price": 9800,
+        "priceLabel": "$9,800",
+        "location": "Falls Church",
+        "url": "https://www.craigslist.org/view/d/waxhaw-2007-toyota-tacoma/ifzk2A9LH1QZcsc9ZUSi5A",
+        "thumbnail": "https://images.craigslist.org/00e0e_eebEoBHXdF4_0hS0aY_600x450.jpg",
+        "site": "charlotte",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://washingtondc.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "washingtondc"
+  },
+  "VA:Annandale": {
+    "weather": {
+      "station": "USW00013743",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00013743&dataTypes=MLY-TAVG-NORMAL,MLY-PRCP-NORMAL&format=json",
+      "springF": 57.7,
+      "summerF": 78.9,
+      "autumnF": 61,
+      "winterF": 39.7,
+      "currentF": 39,
+      "currentText": "Cloudy",
+      "currentStation": "KDCA",
+      "currentStationName": "Washington, Reagan National Airport",
+      "currentUrl": "https://api.weather.gov/stations/KDCA/observations/latest",
+      "currentTime": "2026-12-30T06:52:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Whole Foods Market",
+        "place": "Annandale",
+        "address": "6426 Springfield Plaza Annandale VA",
+        "url": "https://www.openstreetmap.org/node/621048212",
+        "osm": "https://www.openstreetmap.org/node/621048212"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Annandale",
+        "address": "6394 Springfield Plaza Annandale VA",
+        "url": "https://www.openstreetmap.org/node/621048214",
+        "osm": "https://www.openstreetmap.org/node/621048214"
+      },
+      {
+        "name": "Safeway",
+        "place": "Annandale",
+        "address": "9622 Main Street Annandale VA",
+        "url": "https://www.openstreetmap.org/node/626289378",
+        "osm": "https://www.openstreetmap.org/node/626289378"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Annandale",
+        "address": "9464 Main Street Annandale VA",
+        "url": "https://www.openstreetmap.org/node/906158821",
+        "osm": "https://www.openstreetmap.org/node/906158821"
+      },
+      {
+        "name": "Giant",
+        "place": "Annandale",
+        "address": "8320 Old Keene Mill Road Annandale VA",
+        "url": "https://www.openstreetmap.org/node/929767650",
+        "osm": "https://www.openstreetmap.org/node/929767650"
+      },
+      {
+        "name": "Giant",
+        "place": "Annandale",
+        "address": "7137 Columbia Pike Annandale VA",
+        "url": "https://www.openstreetmap.org/node/1652573042",
+        "osm": "https://www.openstreetmap.org/node/1652573042"
+      },
+      {
+        "name": "Great Wall",
+        "place": "Annandale",
+        "address": "2982 Gallows Road Annandale VA",
+        "url": "https://www.openstreetmap.org/node/1668112461",
+        "osm": "https://www.openstreetmap.org/node/1668112461"
+      },
+      {
+        "name": "Giant",
+        "place": "Annandale",
+        "address": "6200 Little River Turnpike Annandale VA",
+        "url": "https://www.openstreetmap.org/node/1837917921",
+        "osm": "https://www.openstreetmap.org/node/1837917921"
+      },
+      {
+        "name": "Aldi",
+        "place": "Annandale",
+        "address": "8100 Arlington Boulevard Annandale VA",
+        "url": "https://www.openstreetmap.org/node/1909817622",
+        "osm": "https://www.openstreetmap.org/node/1909817622"
+      },
+      {
+        "name": "MOM's Organic Market",
+        "place": "Annandale",
+        "address": "8298 Glass Alley Annandale VA",
+        "url": "https://www.openstreetmap.org/node/1967372890",
+        "osm": "https://www.openstreetmap.org/node/1967372890"
+      },
+      {
+        "name": "Giant",
+        "place": "Annandale",
+        "address": "6426 Springfield Plaza Annandale VA",
+        "url": "https://www.openstreetmap.org/node/2340954797",
+        "osm": "https://www.openstreetmap.org/node/2340954797"
+      },
+      {
+        "name": "Smart Markets",
+        "place": "Annandale",
+        "address": "6417 Loisdale Road Annandale VA",
+        "url": "https://www.openstreetmap.org/node/3200104117",
+        "osm": "https://www.openstreetmap.org/node/3200104117"
+      },
+      {
+        "name": "New Grand Mart",
+        "place": "Annandale",
+        "address": "Annandale VA",
+        "url": "https://www.openstreetmap.org/node/3295724068",
+        "osm": "https://www.openstreetmap.org/node/3295724068"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Annandale",
+        "address": "8402 Old Keene Mill Road Annandale VA",
+        "url": "https://www.openstreetmap.org/node/3359956637",
+        "osm": "https://www.openstreetmap.org/node/3359956637"
+      },
+      {
+        "name": "Aldi",
+        "place": "Annandale",
+        "address": "155 Hillwood Avenue Annandale VA",
+        "url": "https://www.openstreetmap.org/node/3839562400",
+        "osm": "https://www.openstreetmap.org/node/3839562400"
+      },
+      {
+        "name": "Leyu Market",
+        "place": "Annandale",
+        "address": "5820 Suite E Seminary Road Annandale VA",
+        "url": "https://www.openstreetmap.org/node/4577765497",
+        "osm": "https://www.openstreetmap.org/node/4577765497"
+      },
+      {
+        "name": "Nazret Market",
+        "place": "Annandale",
+        "address": "Annandale VA",
+        "url": "https://www.openstreetmap.org/node/4679411750",
+        "osm": "https://www.openstreetmap.org/node/4679411750"
+      },
+      {
+        "name": "Vietnam Supermarket",
+        "place": "Annandale",
+        "address": "Wilson Boulevard Annandale VA",
+        "url": "https://www.openstreetmap.org/node/4828428336",
+        "osm": "https://www.openstreetmap.org/node/4828428336"
+      },
+      {
+        "name": "Harris Teeter",
+        "place": "Annandale",
+        "address": "301 West Broad Street Annandale VA",
+        "url": "https://www.openstreetmap.org/node/6488323373",
+        "osm": "https://www.openstreetmap.org/node/6488323373"
+      },
+      {
+        "name": "Global Food",
+        "place": "Annandale",
+        "address": "Annandale VA",
+        "url": "https://www.openstreetmap.org/node/6785728948",
+        "osm": "https://www.openstreetmap.org/node/6785728948"
+      },
+      {
+        "name": "Harris Teeter",
+        "place": "Annandale",
+        "address": "2671 Avenir Place Annandale VA",
+        "url": "https://www.openstreetmap.org/node/6861299379",
+        "osm": "https://www.openstreetmap.org/node/6861299379"
+      },
+      {
+        "name": "La Bodega Supermarket",
+        "place": "Annandale",
+        "address": "6170 Arlington Boulevard Annandale VA",
+        "url": "https://www.openstreetmap.org/node/7546757953",
+        "osm": "https://www.openstreetmap.org/node/7546757953"
+      },
+      {
+        "name": "La Latina Market",
+        "place": "Annandale",
+        "address": "Annandale VA",
+        "url": "https://www.openstreetmap.org/node/7737725370",
+        "osm": "https://www.openstreetmap.org/node/7737725370"
+      },
+      {
+        "name": "Lidl",
+        "place": "Annandale",
+        "address": "6801 Commerce Street Annandale VA",
+        "url": "https://www.openstreetmap.org/node/7737725371",
+        "osm": "https://www.openstreetmap.org/node/7737725371"
+      }
+    ],
+    "transit": [
+      {
+        "name": "Fairfax Connector",
+        "fare": "Vé 1 chiều $2,00 · ngày $4,50.",
+        "url": "https://www.fairfaxcounty.gov/connector/fares"
+      },
+      {
+        "name": "WMATA Metrobus",
+        "fare": "Vé xe buýt $2,25; tàu Metro gần tại West Falls Church hoặc Dunn Loring.",
+        "url": "https://www.wmata.com/fares/"
+      }
+    ],
+    "cars": [
+      {
+        "title": "1998 Chevrolet Corvette Convertible - Family-Owned for 20 Years",
+        "price": 10000,
+        "priceLabel": "$10,000",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/duluth-1998-chevrolet-corvette/66FPjfLawCwihRHV1CSHYZ",
+        "thumbnail": "https://images.craigslist.org/00i0i_gttCeZnRFdu_0j10eg_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Porsche Macan S AWD, 100K Miles, No Accidents",
+        "price": 15000,
+        "priceLabel": "$15,000",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/alpharetta-2016-porsche-macan-awd-100k/qPdH3Y8q5hexPPDGc9pFay",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_hmFczFbHOdw_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015 Chevy Impala LTZ**Super Clean**Drives Excellent**",
+        "price": 8500,
+        "priceLabel": "$8,500",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/atlanta-2015-chevy-impala-ltzsuper/85aC8PvNQMszGjL8Qtip3U",
+        "thumbnail": "https://images.craigslist.org/00r0r_I9eNFx2M0u_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 GLC 300",
+        "price": 17000,
+        "priceLabel": "$17,000",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/canton-2016-glc-300/hoskLs47ecH3KvcCT4bbtr",
+        "thumbnail": "https://images.craigslist.org/01212_f9tCrEwJ7V5_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Chevy Tahoe LS",
+        "price": 16000,
+        "priceLabel": "$16,000",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/covington-2016-chevy-tahoe-ls/rz91rdEkbqxp75n2DUMUzF",
+        "thumbnail": "https://images.craigslist.org/00Q0Q_ihzlLcXCgnk_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2013 Ford Fusion SE Hybrid - 86K Miles | 2 Keys | Clean GA Title",
+        "price": 8750,
+        "priceLabel": "$8,750",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/atlanta-2013-ford-fusion-se-hybrid-86k/7EJVUKYwziQWf978RLD3CK",
+        "thumbnail": "https://images.craigslist.org/00X0X_lL2bFwcnwsi_0lV0fC_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 super reliable Nissan Ultima",
+        "price": 3400,
+        "priceLabel": "$3,400",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/atlanta-2016-super-reliable-nissan/uSpVXgPqcZr3NmxttkW58X",
+        "thumbnail": "https://images.craigslist.org/00L0L_5eUvbsVAUBH_0CI0lC_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "HONDA RIDGELINE 2009 4x4",
+        "price": 3600,
+        "priceLabel": "$3,600",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/norcross-honda-ridgeline-x4/4gsjPFHWhzW7pmx3J96qMs",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_9zEPNLtHRsi_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2018 Nissan NV 2500",
+        "price": 11900,
+        "priceLabel": "$11,900",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/douglasville-2018-nissan-nv-2500/ozY46TZrq2noZyDBKpqruk",
+        "thumbnail": "https://images.craigslist.org/00h0h_lzsoY0YMxfj_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 Chevrolet Corvette",
+        "price": 17500,
+        "priceLabel": "$17,500",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/atlanta-2007-chevrolet-corvette/1R9FBqr2vnVXEGSLQKCEc5",
+        "thumbnail": "https://images.craigslist.org/00d0d_hbKqV92Bih7_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015  CHRYSLER 200 WITH 131K MILES AND NEW EMISSIONS",
+        "price": 5800,
+        "priceLabel": "$5,800",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/lawrenceville-2015-chrysler-200-with/3vw6v5Rrb75W2xmqf97H1g",
+        "thumbnail": "https://images.craigslist.org/00y0y_c0jEhZ1kWMR_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 LINCOLN TOWN CAR.",
+        "price": 4300,
+        "priceLabel": "$4,300",
+        "location": "Annandale",
+        "url": "https://www.craigslist.org/view/d/orchard-hill-2007-lincoln-town-car/hQWPidWG8esUXFreVWMfGB",
+        "thumbnail": "https://images.craigslist.org/00m0m_1StLkzJzxSy_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://washingtondc.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "washingtondc"
+  },
+  "GA:Duluth": {
+    "weather": {
+      "station": "USW00013874",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00013874&dataTypes=MLY-TAVG-NORMAL&format=json",
+      "springF": 63.3,
+      "summerF": 79.7,
+      "autumnF": 64.6,
+      "winterF": 46.9,
+      "currentF": 26.6,
+      "currentText": "",
+      "currentStation": "KPDK",
+      "currentStationName": "Atlanta, De Kalb-Peachtree Airport",
+      "currentUrl": "https://api.weather.gov/stations/KPDK/observations/latest",
+      "currentTime": "2026-12-26T07:30:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Aldi",
+        "place": "Duluth",
+        "address": "2618 Pleasant Hill Road Duluth GA",
+        "url": "https://stores.aldi.us/ga/duluth/2618-pleasant-hill-road",
+        "osm": "https://www.openstreetmap.org/way/273054747"
+      },
+      {
+        "name": "ALDI",
+        "place": "Duluth",
+        "address": "1165 Peachtree Industrial Boulevard Suwanee GA",
+        "url": "https://stores.aldi.us/ga/suwanee/1165-peachtree-industrial-b",
+        "osm": "https://www.openstreetmap.org/way/940885919"
+      },
+      {
+        "name": "ASSI",
+        "place": "Duluth",
+        "address": "Duluth",
+        "url": "https://www.openstreetmap.org/way/461254807",
+        "osm": "https://www.openstreetmap.org/way/461254807"
+      },
+      {
+        "name": "City Farmers Market",
+        "place": "Duluth",
+        "address": "Duluth",
+        "url": "https://www.openstreetmap.org/way/97225672",
+        "osm": "https://www.openstreetmap.org/way/97225672"
+      },
+      {
+        "name": "Great Wall Supermarket",
+        "place": "Duluth",
+        "address": "2300 Pleasant Hill Road Duluth GA",
+        "url": "https://www.openstreetmap.org/node/10203200026",
+        "osm": "https://www.openstreetmap.org/node/10203200026"
+      },
+      {
+        "name": "Ingles",
+        "place": "Duluth",
+        "address": "Duluth",
+        "url": "https://www.openstreetmap.org/way/264654305",
+        "osm": "https://www.openstreetmap.org/way/264654305"
+      },
+      {
+        "name": "Kroger",
+        "place": "Duluth",
+        "address": "3455 Peachtree Industrial Boulevard Duluth GA",
+        "url": "https://www.kroger.com/stores/grocery/ga/duluth/peachtree-hill/011/00381",
+        "osm": "https://www.openstreetmap.org/node/4527398296"
+      },
+      {
+        "name": "Kroger",
+        "place": "Duluth",
+        "address": "3093 Steve Reynolds Boulevard Duluth GA",
+        "url": "https://www.kroger.com/stores/grocery/ga/duluth/reynolds-crossing/011/00636",
+        "osm": "https://www.openstreetmap.org/node/11617197105"
+      },
+      {
+        "name": "Kroger",
+        "place": "Duluth",
+        "address": "6555 Sugarloaf Parkway Duluth GA",
+        "url": "https://www.kroger.com/stores/grocery/ga/duluth/sugarloaf-parkway/011/00476",
+        "osm": "https://www.openstreetmap.org/way/392361541"
+      },
+      {
+        "name": "Lidl",
+        "place": "Duluth",
+        "address": "5270 Peachtree Parkway Northwest Peachtree Corners GA",
+        "url": "https://www.openstreetmap.org/node/11651005466",
+        "osm": "https://www.openstreetmap.org/node/11651005466"
+      },
+      {
+        "name": "Lidl",
+        "place": "Duluth",
+        "address": "2985 Peachtree Industrial Boulevard Duluth GA",
+        "url": "https://www.lidl.com/stores/US01428",
+        "osm": "https://www.openstreetmap.org/way/1044181583"
+      },
+      {
+        "name": "Mega Mart",
+        "place": "Duluth",
+        "address": "2106 Pleasant Hill Road Duluth GA",
+        "url": "https://www.megamartatl.com/",
+        "osm": "https://www.openstreetmap.org/node/7117819922"
+      },
+      {
+        "name": "Nam Dae Mun Farmers Market",
+        "place": "Duluth",
+        "address": "Duluth",
+        "url": "https://www.openstreetmap.org/way/97225688",
+        "osm": "https://www.openstreetmap.org/way/97225688"
+      },
+      {
+        "name": "Publix",
+        "place": "Duluth",
+        "address": "1000 Peachtree Industrial Boulevard Suwanee GA",
+        "url": "https://www.publix.com/locations/615",
+        "osm": "https://www.openstreetmap.org/node/544238878"
+      },
+      {
+        "name": "Publix",
+        "place": "Duluth",
+        "address": "7780 McGinnis Ferry Road Suwanee GA",
+        "url": "https://www.publix.com/locations/1091",
+        "osm": "https://www.openstreetmap.org/node/707521853"
+      },
+      {
+        "name": "Publix",
+        "place": "Duluth",
+        "address": "3870 Peachtree Industrial Boulevard Duluth GA",
+        "url": "https://www.publix.com/locations/726",
+        "osm": "https://www.openstreetmap.org/node/4119712990"
+      },
+      {
+        "name": "Publix",
+        "place": "Duluth",
+        "address": "5805 State Bridge Road Johns Creek GA",
+        "url": "https://www.publix.com/locations/226",
+        "osm": "https://www.openstreetmap.org/node/4507476378"
+      },
+      {
+        "name": "Publix",
+        "place": "Duluth",
+        "address": "2750 Buford Highway Duluth GA",
+        "url": "https://www.publix.com/locations/585",
+        "osm": "https://www.openstreetmap.org/node/9608637751"
+      },
+      {
+        "name": "Publix",
+        "place": "Duluth",
+        "address": "1625 Pleasant Hill Road Duluth GA",
+        "url": "https://www.publix.com/locations/505",
+        "osm": "https://www.openstreetmap.org/node/11617197104"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Duluth",
+        "address": "5130 Peachtree Parkway Peachtree Corners GA",
+        "url": "https://www.sprouts.com/store/ga/peachtree-corners/peachtree-corners/",
+        "osm": "https://www.openstreetmap.org/way/388242580"
+      },
+      {
+        "name": "Super H Mart",
+        "place": "Duluth",
+        "address": "10820 Abbotts Bridge Road Johns Creek",
+        "url": "https://www.hmart.com/",
+        "osm": "https://www.openstreetmap.org/node/2773021948"
+      },
+      {
+        "name": "Super H Mart",
+        "place": "Duluth",
+        "address": "2550 Pleasant Hill Road Duluth GA",
+        "url": "https://www.openstreetmap.org/way/97225657",
+        "osm": "https://www.openstreetmap.org/way/97225657"
+      },
+      {
+        "name": "The Fresh Market",
+        "place": "Duluth",
+        "address": "1500 Peachtree Industrial Boulevard Suwanee GA",
+        "url": "https://www.openstreetmap.org/way/392482692",
+        "osm": "https://www.openstreetmap.org/way/392482692"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Duluth",
+        "address": "5185 Peachtree Parkway Norcross GA",
+        "url": "https://locations.traderjoes.com/ga/norcross/734/",
+        "osm": "https://www.openstreetmap.org/node/3398186521"
+      },
+      {
+        "name": "Trader Joe's",
+        "place": "Duluth",
+        "address": "Duluth",
+        "url": "https://www.openstreetmap.org/node/14060321749",
+        "osm": "https://www.openstreetmap.org/node/14060321749"
+      },
+      {
+        "name": "Walmart Supercenter",
+        "place": "Duluth",
+        "address": "2635 Pleasant Hill Road Duluth GA",
+        "url": "https://www.walmart.com/store/2154-duluth-ga",
+        "osm": "https://www.openstreetmap.org/way/272203249"
+      },
+      {
+        "name": "Whole Foods Market",
+        "place": "Duluth",
+        "address": "5945 State Bridge Road Duluth GA",
+        "url": "https://www.wholefoodsmarket.com/stores/duluth",
+        "osm": "https://www.openstreetmap.org/node/627616759"
+      },
+      {
+        "name": "Zion Market",
+        "place": "Duluth",
+        "address": "Duluth",
+        "url": "https://www.openstreetmap.org/node/10846802999",
+        "osm": "https://www.openstreetmap.org/node/10846802999"
+      }
+    ],
+    "transit": [
+      {
+        "name": "Ride Gwinnett",
+        "fare": "Một chiều địa phương $2,50 · nửa giá $1,25 · vé tháng $80.",
+        "url": "https://www.gwinnettcounty.gov/government/departments/transportation/gwinnett-county-transit/passes-tickets"
+      },
+      {
+        "name": "MARTA",
+        "fare": "Vé chuẩn $2,50 · giảm giá $1,00 · vé 30 ngày $95. Kết nối từ Gwinnett vào Atlanta.",
+        "url": "https://itsmarta.com/ride/how-to-pay/fares-and-transfers"
+      }
+    ],
+    "cars": [
+      {
+        "title": "1998 Chevrolet Corvette Convertible - Family-Owned for 20 Years",
+        "price": 10000,
+        "priceLabel": "$10,000",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/duluth-1998-chevrolet-corvette/66FPjfLawCwihRHV1CSHYZ",
+        "thumbnail": "https://images.craigslist.org/00i0i_gttCeZnRFdu_0j10eg_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Porsche Macan S AWD, 100K Miles, No Accidents",
+        "price": 15000,
+        "priceLabel": "$15,000",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/alpharetta-2016-porsche-macan-awd-100k/qPdH3Y8q5hexPPDGc9pFay",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_hmFczFbHOdw_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015 Chevy Impala LTZ**Super Clean**Drives Excellent**",
+        "price": 8500,
+        "priceLabel": "$8,500",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/atlanta-2015-chevy-impala-ltzsuper/85aC8PvNQMszGjL8Qtip3U",
+        "thumbnail": "https://images.craigslist.org/00r0r_I9eNFx2M0u_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 GLC 300",
+        "price": 17000,
+        "priceLabel": "$17,000",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/canton-2016-glc-300/hoskLs47ecH3KvcCT4bbtr",
+        "thumbnail": "https://images.craigslist.org/01212_f9tCrEwJ7V5_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Chevy Tahoe LS",
+        "price": 16000,
+        "priceLabel": "$16,000",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/covington-2016-chevy-tahoe-ls/rz91rdEkbqxp75n2DUMUzF",
+        "thumbnail": "https://images.craigslist.org/00Q0Q_ihzlLcXCgnk_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2013 Ford Fusion SE Hybrid - 86K Miles | 2 Keys | Clean GA Title",
+        "price": 8750,
+        "priceLabel": "$8,750",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/atlanta-2013-ford-fusion-se-hybrid-86k/7EJVUKYwziQWf978RLD3CK",
+        "thumbnail": "https://images.craigslist.org/00X0X_lL2bFwcnwsi_0lV0fC_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 super reliable Nissan Ultima",
+        "price": 3400,
+        "priceLabel": "$3,400",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/atlanta-2016-super-reliable-nissan/uSpVXgPqcZr3NmxttkW58X",
+        "thumbnail": "https://images.craigslist.org/00L0L_5eUvbsVAUBH_0CI0lC_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "HONDA RIDGELINE 2009 4x4",
+        "price": 3600,
+        "priceLabel": "$3,600",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/norcross-honda-ridgeline-x4/4gsjPFHWhzW7pmx3J96qMs",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_9zEPNLtHRsi_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2018 Nissan NV 2500",
+        "price": 11900,
+        "priceLabel": "$11,900",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/douglasville-2018-nissan-nv-2500/ozY46TZrq2noZyDBKpqruk",
+        "thumbnail": "https://images.craigslist.org/00h0h_lzsoY0YMxfj_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 Chevrolet Corvette",
+        "price": 17500,
+        "priceLabel": "$17,500",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/atlanta-2007-chevrolet-corvette/1R9FBqr2vnVXEGSLQKCEc5",
+        "thumbnail": "https://images.craigslist.org/00d0d_hbKqV92Bih7_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015  CHRYSLER 200 WITH 131K MILES AND NEW EMISSIONS",
+        "price": 5800,
+        "priceLabel": "$5,800",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/lawrenceville-2015-chrysler-200-with/3vw6v5Rrb75W2xmqf97H1g",
+        "thumbnail": "https://images.craigslist.org/00y0y_c0jEhZ1kWMR_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 LINCOLN TOWN CAR.",
+        "price": 4300,
+        "priceLabel": "$4,300",
+        "location": "Duluth",
+        "url": "https://www.craigslist.org/view/d/orchard-hill-2007-lincoln-town-car/hQWPidWG8esUXFreVWMfGB",
+        "thumbnail": "https://images.craigslist.org/00m0m_1StLkzJzxSy_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://atlanta.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "atlanta"
+  },
+  "GA:Norcross": {
+    "weather": {
+      "station": "USW00013874",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00013874&dataTypes=MLY-TAVG-NORMAL&format=json",
+      "springF": 63.3,
+      "summerF": 79.7,
+      "autumnF": 64.6,
+      "winterF": 46.9,
+      "currentF": 26.6,
+      "currentText": "",
+      "currentStation": "KPDK",
+      "currentStationName": "Atlanta, De Kalb-Peachtree Airport",
+      "currentUrl": "https://api.weather.gov/stations/KPDK/observations/latest",
+      "currentTime": "2026-12-26T07:30:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Al Madina Halal Market and Restaurant",
+        "place": "Norcross",
+        "address": "5345 Jimmy Carter Boulevard Norcross",
+        "url": "http://almadinaatl.com",
+        "osm": "https://www.openstreetmap.org/node/13964144701"
+      },
+      {
+        "name": "ALDI",
+        "place": "Norcross",
+        "address": "6135 Peachtree Parkway Peachtree Corners GA",
+        "url": "https://stores.aldi.us/ga/peachtree-corners/6135-peachtree-pkwyste-302",
+        "osm": "https://www.openstreetmap.org/node/4643857694"
+      },
+      {
+        "name": "Buford Highway Farmers Market",
+        "place": "Norcross",
+        "address": "5600 Buford Highway Doraville GA",
+        "url": "https://www.aofwc.com/",
+        "osm": "https://www.openstreetmap.org/node/2769357278"
+      },
+      {
+        "name": "Carniceria Y Taqueria La Fe",
+        "place": "Norcross",
+        "address": "6071 Buford Highway NE Atlanta GA",
+        "url": "https://www.openstreetmap.org/node/11067794272",
+        "osm": "https://www.openstreetmap.org/node/11067794272"
+      },
+      {
+        "name": "Food Depot",
+        "place": "Norcross",
+        "address": "Norcross",
+        "url": "https://www.openstreetmap.org/node/1444105932",
+        "osm": "https://www.openstreetmap.org/node/1444105932"
+      },
+      {
+        "name": "Food Depot",
+        "place": "Norcross",
+        "address": "Norcross",
+        "url": "https://www.openstreetmap.org/node/3386479038",
+        "osm": "https://www.openstreetmap.org/node/3386479038"
+      },
+      {
+        "name": "Hong Kong Supermarket",
+        "place": "Norcross",
+        "address": "5495 Jimmy Carter Boulevard Norcross GA",
+        "url": "https://www.openstreetmap.org/node/4027055738",
+        "osm": "https://www.openstreetmap.org/node/4027055738"
+      },
+      {
+        "name": "Kroger",
+        "place": "Norcross",
+        "address": "6050 Singleton Road Norcross GA",
+        "url": "https://www.kroger.com/stores/grocery/ga/norcross/singleton-square/011/00389",
+        "osm": "https://www.openstreetmap.org/node/11617197106"
+      },
+      {
+        "name": "Publix",
+        "place": "Norcross",
+        "address": "3200 Holcomb Bridge Road Peachtree Corners GA",
+        "url": "https://www.publix.com/locations/560",
+        "osm": "https://www.openstreetmap.org/node/829655664"
+      },
+      {
+        "name": "Publix",
+        "place": "Norcross",
+        "address": "7736 Spalding Drive Norcross GA",
+        "url": "https://www.publix.com/locations/722",
+        "osm": "https://www.openstreetmap.org/way/238916630"
+      },
+      {
+        "name": "Walmart Neighborhood Market",
+        "place": "Norcross",
+        "address": "5025 Winters Chapel Road Dunwoody GA",
+        "url": "https://www.walmart.com/store/3070-dunwoody-ga",
+        "osm": "https://www.openstreetmap.org/node/5315598929"
+      },
+      {
+        "name": "Walmart Neighborhood Market",
+        "place": "Norcross",
+        "address": "3201 Tucker Norcross Road Tucker GA",
+        "url": "https://www.walmart.com/store/3071-tucker-ga",
+        "osm": "https://www.openstreetmap.org/way/236148333"
+      },
+      {
+        "name": "Walmart Supercenter",
+        "place": "Norcross",
+        "address": "4975 Jimmy Carter Boulevard Norcross GA",
+        "url": "https://www.walmart.com/store/3067-norcross-ga",
+        "osm": "https://www.openstreetmap.org/node/5315598930"
+      }
+    ],
+    "transit": [
+      {
+        "name": "Ride Gwinnett",
+        "fare": "Một chiều địa phương $2,50 · nửa giá $1,25 · vé tháng $80.",
+        "url": "https://www.gwinnettcounty.gov/government/departments/transportation/gwinnett-county-transit/passes-tickets"
+      },
+      {
+        "name": "MARTA",
+        "fare": "Vé chuẩn $2,50 · giảm giá $1,00 · vé 30 ngày $95.",
+        "url": "https://itsmarta.com/ride/how-to-pay/fares-and-transfers"
+      }
+    ],
+    "cars": [
+      {
+        "title": "1998 Chevrolet Corvette Convertible - Family-Owned for 20 Years",
+        "price": 10000,
+        "priceLabel": "$10,000",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/duluth-1998-chevrolet-corvette/66FPjfLawCwihRHV1CSHYZ",
+        "thumbnail": "https://images.craigslist.org/00i0i_gttCeZnRFdu_0j10eg_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Porsche Macan S AWD, 100K Miles, No Accidents",
+        "price": 15000,
+        "priceLabel": "$15,000",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/alpharetta-2016-porsche-macan-awd-100k/qPdH3Y8q5hexPPDGc9pFay",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_hmFczFbHOdw_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015 Chevy Impala LTZ**Super Clean**Drives Excellent**",
+        "price": 8500,
+        "priceLabel": "$8,500",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/atlanta-2015-chevy-impala-ltzsuper/85aC8PvNQMszGjL8Qtip3U",
+        "thumbnail": "https://images.craigslist.org/00r0r_I9eNFx2M0u_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 GLC 300",
+        "price": 17000,
+        "priceLabel": "$17,000",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/canton-2016-glc-300/hoskLs47ecH3KvcCT4bbtr",
+        "thumbnail": "https://images.craigslist.org/01212_f9tCrEwJ7V5_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Chevy Tahoe LS",
+        "price": 16000,
+        "priceLabel": "$16,000",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/covington-2016-chevy-tahoe-ls/rz91rdEkbqxp75n2DUMUzF",
+        "thumbnail": "https://images.craigslist.org/00Q0Q_ihzlLcXCgnk_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2013 Ford Fusion SE Hybrid - 86K Miles | 2 Keys | Clean GA Title",
+        "price": 8750,
+        "priceLabel": "$8,750",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/atlanta-2013-ford-fusion-se-hybrid-86k/7EJVUKYwziQWf978RLD3CK",
+        "thumbnail": "https://images.craigslist.org/00X0X_lL2bFwcnwsi_0lV0fC_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 super reliable Nissan Ultima",
+        "price": 3400,
+        "priceLabel": "$3,400",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/atlanta-2016-super-reliable-nissan/uSpVXgPqcZr3NmxttkW58X",
+        "thumbnail": "https://images.craigslist.org/00L0L_5eUvbsVAUBH_0CI0lC_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "HONDA RIDGELINE 2009 4x4",
+        "price": 3600,
+        "priceLabel": "$3,600",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/norcross-honda-ridgeline-x4/4gsjPFHWhzW7pmx3J96qMs",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_9zEPNLtHRsi_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2018 Nissan NV 2500",
+        "price": 11900,
+        "priceLabel": "$11,900",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/douglasville-2018-nissan-nv-2500/ozY46TZrq2noZyDBKpqruk",
+        "thumbnail": "https://images.craigslist.org/00h0h_lzsoY0YMxfj_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 Chevrolet Corvette",
+        "price": 17500,
+        "priceLabel": "$17,500",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/atlanta-2007-chevrolet-corvette/1R9FBqr2vnVXEGSLQKCEc5",
+        "thumbnail": "https://images.craigslist.org/00d0d_hbKqV92Bih7_0t20CI_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015  CHRYSLER 200 WITH 131K MILES AND NEW EMISSIONS",
+        "price": 5800,
+        "priceLabel": "$5,800",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/lawrenceville-2015-chrysler-200-with/3vw6v5Rrb75W2xmqf97H1g",
+        "thumbnail": "https://images.craigslist.org/00y0y_c0jEhZ1kWMR_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 LINCOLN TOWN CAR.",
+        "price": 4300,
+        "priceLabel": "$4,300",
+        "location": "Norcross",
+        "url": "https://www.craigslist.org/view/d/orchard-hill-2007-lincoln-town-car/hQWPidWG8esUXFreVWMfGB",
+        "thumbnail": "https://images.craigslist.org/00m0m_1StLkzJzxSy_0CI0t2_600x450.jpg",
+        "site": "atlanta",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://atlanta.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "atlanta"
+  },
+  "AZ:Phoenix": {
+    "weather": {
+      "station": "USW00023183",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00023183&dataTypes=MLY-TAVG-NORMAL,MLY-PRCP-NORMAL&format=json",
+      "springF": 73.8,
+      "summerF": 93.8,
+      "autumnF": 77.2,
+      "winterF": 57.5,
+      "currentF": 52,
+      "currentText": "Mostly Clear",
+      "currentStation": "KPHX",
+      "currentStationName": "Phoenix, Phoenix Sky Harbor International Airport",
+      "currentUrl": "https://api.weather.gov/stations/KPHX/observations/latest",
+      "currentTime": "2026-12-30T06:51:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Safeway",
+        "place": "Phoenix",
+        "address": "520 West Osborn Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/158170307",
+        "osm": "https://www.openstreetmap.org/node/158170307"
+      },
+      {
+        "name": "Food City",
+        "place": "Phoenix",
+        "address": "2709 West Van Buren Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/1659740781",
+        "osm": "https://www.openstreetmap.org/node/1659740781"
+      },
+      {
+        "name": "AJ's Fine Foods",
+        "place": "Phoenix",
+        "address": "5017 North Central Avenue Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/4015696484",
+        "osm": "https://www.openstreetmap.org/node/4015696484"
+      },
+      {
+        "name": "EL Super",
+        "place": "Phoenix",
+        "address": "3130 East Thomas Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/4452509037",
+        "osm": "https://www.openstreetmap.org/node/4452509037"
+      },
+      {
+        "name": "Fry's Food and Drug",
+        "place": "Phoenix",
+        "address": "4724 North 20th Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/4581672289",
+        "osm": "https://www.openstreetmap.org/node/4581672289"
+      },
+      {
+        "name": "Whole Foods Market",
+        "place": "Phoenix",
+        "address": "4701 North 20th Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/6169469090",
+        "osm": "https://www.openstreetmap.org/node/6169469090"
+      },
+      {
+        "name": "Fry's Food and Drug",
+        "place": "Phoenix",
+        "address": "100 East Jefferson Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/7188831200",
+        "osm": "https://www.openstreetmap.org/node/7188831200"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Phoenix",
+        "address": "3320 North 7th Avenue Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/8200517547",
+        "osm": "https://www.openstreetmap.org/node/8200517547"
+      },
+      {
+        "name": "Mi Tienda Latina",
+        "place": "Phoenix",
+        "address": "1811 North 24th Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/11739664400",
+        "osm": "https://www.openstreetmap.org/node/11739664400"
+      },
+      {
+        "name": "Los Altos Ranch Market",
+        "place": "Phoenix",
+        "address": "1602 East Roosevelt Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/node/13578365500",
+        "osm": "https://www.openstreetmap.org/node/13578365500"
+      },
+      {
+        "name": "Yenat Enjera Ethiopian Market & Grocery",
+        "place": "Phoenix",
+        "address": "1530 East McDowell Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/125118982",
+        "osm": "https://www.openstreetmap.org/way/125118982"
+      },
+      {
+        "name": "Safeway",
+        "place": "Phoenix",
+        "address": "340 East McDowell Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/128149943",
+        "osm": "https://www.openstreetmap.org/way/128149943"
+      },
+      {
+        "name": "Fry's Food and Drug",
+        "place": "Phoenix",
+        "address": "3036 East Thomas Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/128414393",
+        "osm": "https://www.openstreetmap.org/way/128414393"
+      },
+      {
+        "name": "Food City",
+        "place": "Phoenix",
+        "address": "2124 East McDowell Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/128575032",
+        "osm": "https://www.openstreetmap.org/way/128575032"
+      },
+      {
+        "name": "Natural Grocers",
+        "place": "Phoenix",
+        "address": "655 West Indian School Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/153061652",
+        "osm": "https://www.openstreetmap.org/way/153061652"
+      },
+      {
+        "name": "Fry's Food and Drug",
+        "place": "Phoenix",
+        "address": "744 West Camelback Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/204035093",
+        "osm": "https://www.openstreetmap.org/way/204035093"
+      },
+      {
+        "name": "Safeway",
+        "place": "Phoenix",
+        "address": "6202 South 16th Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/232206217",
+        "osm": "https://www.openstreetmap.org/way/232206217"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Phoenix",
+        "address": "2824 East Indian School Road Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/618289608",
+        "osm": "https://www.openstreetmap.org/way/618289608"
+      },
+      {
+        "name": "Inter Produce",
+        "place": "Phoenix",
+        "address": "1341 North 29th Drive Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/945244932",
+        "osm": "https://www.openstreetmap.org/way/945244932"
+      },
+      {
+        "name": "South Central Mercado",
+        "place": "Phoenix",
+        "address": "410 East Southern Avenue Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/988702784",
+        "osm": "https://www.openstreetmap.org/way/988702784"
+      },
+      {
+        "name": "Los Altos Ranch Market",
+        "place": "Phoenix",
+        "address": "5833 South Central Avenue Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/988702804",
+        "osm": "https://www.openstreetmap.org/way/988702804"
+      },
+      {
+        "name": "America's Produce",
+        "place": "Phoenix",
+        "address": "550 North 35th Avenue Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/1005018128",
+        "osm": "https://www.openstreetmap.org/way/1005018128"
+      },
+      {
+        "name": "Food City",
+        "place": "Phoenix",
+        "address": "845 West Southern Avenue Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/1088016545",
+        "osm": "https://www.openstreetmap.org/way/1088016545"
+      },
+      {
+        "name": "Food City",
+        "place": "Phoenix",
+        "address": "3442 West Van Buren Street Phoenix AZ",
+        "url": "https://www.openstreetmap.org/way/1227032046",
+        "osm": "https://www.openstreetmap.org/way/1227032046"
+      }
+    ],
+    "transit": [
+      {
+        "name": "Valley Metro",
+        "fare": "Vé 1 chiều $2,00 · ngày $4,00 · 31 ngày $64.",
+        "url": "https://www.valleymetro.org/fares"
+      }
+    ],
+    "cars": [
+      {
+        "title": "2011 Subaru outback",
+        "price": 4000,
+        "priceLabel": "$4,000",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/porter-2011-subaru-outback/cjvJpt5Hc63GhYEEjam75b",
+        "thumbnail": "https://images.craigslist.org/00Y0Y_4HgyN3BRALd_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015 Nissan Murano",
+        "price": 6500,
+        "priceLabel": "$6,500",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/houston-2015-nissan-murano/ugfux62DMa9Tz1QQpKFczH",
+        "thumbnail": "https://images.craigslist.org/00A0A_cFX20GDfNHA_0lM0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1998 Toyota Tacoma SR5",
+        "price": 9995,
+        "priceLabel": "$9,995",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/galveston-1998-toyota-tacoma-sr5/dL5SShjVFsz6EHwWQCjpdk",
+        "thumbnail": "https://images.craigslist.org/00w0w_9LZamP7Vz8_0x20oM_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2000 Mercedes S500",
+        "price": 1500,
+        "priceLabel": "$1,500",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/glen-flora-2000-mercedes-s500/crWLVubqR1mkWo51Ka6sD3",
+        "thumbnail": "https://images.craigslist.org/00808_1Lh5EBSsTAs_0t20CI_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2017 honda hrv 8900 o cambio",
+        "price": 8900,
+        "priceLabel": "$8,900",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/houston-2017-honda-hrv-8900-cambio/3NSSLfXob7fKwNufSvucbZ",
+        "thumbnail": "https://images.craigslist.org/00F0F_LICwolTYeZ_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2015 Honda Civic EX-L",
+        "price": 2000,
+        "priceLabel": "$2,000",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/houston-2015-honda-civic-ex/r3BDnwAJQj1RqY9UoYFNEN",
+        "thumbnail": "https://images.craigslist.org/00000_lF3isu2xr8C_08X06I_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2014 Honda Odyssey EX-L",
+        "price": 6500,
+        "priceLabel": "$6,500",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/tomball-2014-honda-odyssey-ex/1amC1oNhaJLpNu6sJgHU7i",
+        "thumbnail": "https://images.craigslist.org/00V0V_lsb7Rel6XgK_0wl0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1955 Chevy truck",
+        "price": 35500,
+        "priceLabel": "$35,500",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/houston-1955-chevy-truck/83Fmnr3HcjuNK7znodRSEA",
+        "thumbnail": "https://images.craigslist.org/00l0l_bW6Ft668fvv_0t20CI_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2018 kia forte S sedan",
+        "price": 5300,
+        "priceLabel": "$5,300",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/houston-2018-kia-forte-sedan/26q25z2z54dNENyV3h7Pgu",
+        "thumbnail": "https://images.craigslist.org/00n0n_jbLhVZB54QO_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "Chrysler Apen",
+        "price": 1000,
+        "priceLabel": "$1,000",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/houston-chrysler-apen/ewhKQDvcmtpUtMYGQuxgnk",
+        "thumbnail": "https://images.craigslist.org/01616_3t1vPbKztu3_0CI0t2_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "GMC Yukon runs great",
+        "price": 3500,
+        "priceLabel": "$3,500",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/sugar-land-gmc-yukon-runs-great/wWrCU1xjM35JqbR6WLBsxu",
+        "thumbnail": "https://images.craigslist.org/00505_hBddQfNyQ9F_0jm0ew_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2011 Infiniti G25",
+        "price": 4500,
+        "priceLabel": "$4,500",
+        "location": "Phoenix",
+        "url": "https://www.craigslist.org/view/d/pasadena-2011-infiniti-g25/x7Y7jDdwPYoE8ruqhAwhVC",
+        "thumbnail": "https://images.craigslist.org/00s0s_8PWPvgHuROZ_0t20CI_600x450.jpg",
+        "site": "houston",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://phoenix.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "phoenix"
+  },
+  "AZ:Chandler": {
+    "weather": {
+      "station": "USW00023183",
+      "normalsUrl": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00023183&dataTypes=MLY-TAVG-NORMAL,MLY-PRCP-NORMAL&format=json",
+      "springF": 73.8,
+      "summerF": 93.8,
+      "autumnF": 77.2,
+      "winterF": 57.5,
+      "currentF": 52,
+      "currentText": "Mostly Clear",
+      "currentStation": "KPHX",
+      "currentStationName": "Phoenix, Phoenix Sky Harbor International Airport",
+      "currentUrl": "https://api.weather.gov/stations/KPHX/observations/latest",
+      "currentTime": "2026-12-30T06:51:00+00:00"
+    },
+    "groceries": [
+      {
+        "name": "Fry's Food and Drug",
+        "place": "Chandler",
+        "address": "1950 West Ray Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/1934233955",
+        "osm": "https://www.openstreetmap.org/node/1934233955"
+      },
+      {
+        "name": "I-Mart",
+        "place": "Chandler",
+        "address": "1250 North Alma School Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/5050157881",
+        "osm": "https://www.openstreetmap.org/node/5050157881"
+      },
+      {
+        "name": "4 Buona Vita",
+        "place": "Chandler",
+        "address": "3480 North San Marcos Place Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/7729119032",
+        "osm": "https://www.openstreetmap.org/node/7729119032"
+      },
+      {
+        "name": "El Rancho Market",
+        "place": "Chandler",
+        "address": "1076 North Arizona Avenue Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/7733003312",
+        "osm": "https://www.openstreetmap.org/node/7733003312"
+      },
+      {
+        "name": "Amigos Mercado",
+        "place": "Chandler",
+        "address": "777 North Arizona Avenue Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/7734757285",
+        "osm": "https://www.openstreetmap.org/node/7734757285"
+      },
+      {
+        "name": "Zam Zam World Foods",
+        "place": "Chandler",
+        "address": "30 West Galveston Street Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/7735116285",
+        "osm": "https://www.openstreetmap.org/node/7735116285"
+      },
+      {
+        "name": "Del Sol Mercado y Carniceria",
+        "place": "Chandler",
+        "address": "101 West Frye Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/7738970632",
+        "osm": "https://www.openstreetmap.org/node/7738970632"
+      },
+      {
+        "name": "Payless Market",
+        "place": "Chandler",
+        "address": "405 North Arizona Avenue Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/7742199510",
+        "osm": "https://www.openstreetmap.org/node/7742199510"
+      },
+      {
+        "name": "Walmart Neighborhood Market",
+        "place": "Chandler",
+        "address": "1900 East Chandler Boulevard Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/9407559821",
+        "osm": "https://www.openstreetmap.org/node/9407559821"
+      },
+      {
+        "name": "Fry's Food and Drug",
+        "place": "Chandler",
+        "address": "855 West Warner Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/10819606217",
+        "osm": "https://www.openstreetmap.org/node/10819606217"
+      },
+      {
+        "name": "Whole Foods Market",
+        "place": "Chandler",
+        "address": "2955 West Ray Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/11336333312",
+        "osm": "https://www.openstreetmap.org/node/11336333312"
+      },
+      {
+        "name": "Walmart Supercenter",
+        "place": "Chandler",
+        "address": "2750 East Germann Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/12714206362",
+        "osm": "https://www.openstreetmap.org/node/12714206362"
+      },
+      {
+        "name": "Fry's Food and Drug",
+        "place": "Chandler",
+        "address": "87 East Williams Field Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/13013811812",
+        "osm": "https://www.openstreetmap.org/node/13013811812"
+      },
+      {
+        "name": "Walmart Supercenter",
+        "place": "Chandler",
+        "address": "800 West Warner Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/13125197649",
+        "osm": "https://www.openstreetmap.org/node/13125197649"
+      },
+      {
+        "name": "Albertsons",
+        "place": "Chandler",
+        "address": "3145 South Alma School Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/13515485466",
+        "osm": "https://www.openstreetmap.org/node/13515485466"
+      },
+      {
+        "name": "Aldi",
+        "place": "Chandler",
+        "address": "1221 North Arizona Avenue Chandler AZ",
+        "url": "https://www.openstreetmap.org/node/14385643401",
+        "osm": "https://www.openstreetmap.org/node/14385643401"
+      },
+      {
+        "name": "Albertsons",
+        "place": "Chandler",
+        "address": "4060 West Ray Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/28715516",
+        "osm": "https://www.openstreetmap.org/way/28715516"
+      },
+      {
+        "name": "Schwan Food Co",
+        "place": "Chandler",
+        "address": "1316 West San Pedro Street Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/306448562",
+        "osm": "https://www.openstreetmap.org/way/306448562"
+      },
+      {
+        "name": "Safeway",
+        "place": "Chandler",
+        "address": "1225 West Guadalupe Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/438899721",
+        "osm": "https://www.openstreetmap.org/way/438899721"
+      },
+      {
+        "name": "Lee Lee Oriental Supermarket",
+        "place": "Chandler",
+        "address": "2025 North Dobson Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/492675028",
+        "osm": "https://www.openstreetmap.org/way/492675028"
+      },
+      {
+        "name": "Chinese Gourmet",
+        "place": "Chandler",
+        "address": "2386 North Alma School Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/517242362",
+        "osm": "https://www.openstreetmap.org/way/517242362"
+      },
+      {
+        "name": "99 Ranch Market",
+        "place": "Chandler",
+        "address": "1920 West Chandler Boulevard Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/519006852",
+        "osm": "https://www.openstreetmap.org/way/519006852"
+      },
+      {
+        "name": "Sprouts Farmers Market",
+        "place": "Chandler",
+        "address": "2855 South Alma School Road Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/519274665",
+        "osm": "https://www.openstreetmap.org/way/519274665"
+      },
+      {
+        "name": "Walmart Supercenter",
+        "place": "Chandler",
+        "address": "1175 South Arizona Avenue Chandler AZ",
+        "url": "https://www.openstreetmap.org/way/544011168",
+        "osm": "https://www.openstreetmap.org/way/544011168"
+      }
+    ],
+    "transit": [
+      {
+        "name": "Valley Metro",
+        "fare": "Vé 1 chiều $2,00 · ngày $4,00 · 31 ngày $64. Chandler có bus và streetcar khu vực.",
+        "url": "https://www.valleymetro.org/fares"
+      }
+    ],
+    "cars": [
+      {
+        "title": "2007 Dodge Ram 1500",
+        "price": 6750,
+        "priceLabel": "$6,750",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-2007-dodge-ram-1500/42v9hBK8Gwrv9ZbJhBP4in",
+        "thumbnail": "https://images.craigslist.org/00909_lA5iSKHDyoT_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2023 Ford Transit bucket van with Versalift aerial boom",
+        "price": 75000,
+        "priceLabel": "$75,000",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/manor-2023-ford-transit-bucket-van-with/oUz7EyZKMpAuAknAmjd1Ac",
+        "thumbnail": "https://images.craigslist.org/01414_3o4eb8XJvpn_0fu0d7_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2016 Toyota Prius TWO ECO",
+        "price": 8900,
+        "priceLabel": "$8,900",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-2016-toyota-prius-two-eco/nTKDqr9fc7V6X1GfVZ3t6F",
+        "thumbnail": "https://images.craigslist.org/00S0S_aR9m6IyeJ5a_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2019 Subaru Ascent Premium 8-Passenger",
+        "price": 9400,
+        "priceLabel": "$9,400",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-2019-subaru-ascent-premium/dDnvUTrJeBwieaHq4PJtsG",
+        "thumbnail": "https://images.craigslist.org/00g0g_jvPvihBPWiT_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2019 Kia Sportage",
+        "price": 5500,
+        "priceLabel": "$5,500",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-2019-kia-sportage/x3ovCDeNoqayP3Nk65e2FH",
+        "thumbnail": "https://images.craigslist.org/00O0O_z8GtH6ajrM_0t20CI_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1996 CHEROKEE 4X4",
+        "price": 1800,
+        "priceLabel": "$1,800",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-1996-cherokee-4x4/p5H6WSneke171aYkx8rumj",
+        "thumbnail": "https://images.craigslist.org/00L0L_YUIC5JVvss_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "RAM 3500 Crew cab and Chassis",
+        "price": 11500,
+        "priceLabel": "$11,500",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-ram-3500-crew-cab-and-chassis/mwD1UL4emGGXDSrwNhmi3Q",
+        "thumbnail": "https://images.craigslist.org/00101_aJhEWFsNFK7_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "1997 Tahoe 2 door Sport Z71",
+        "price": 9950,
+        "priceLabel": "$9,950",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-1997-tahoe-door-sport-z71/pZn1421UFD68WQPoay52cY",
+        "thumbnail": "https://images.craigslist.org/01010_auomUMWGgCR_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2007 HONDA ACCORD EXL  ONE OWNER",
+        "price": 3950,
+        "priceLabel": "$3,950",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-2007-honda-accord-exl-one-owner/4kw8kRRnFM7g28uiEqnCpD",
+        "thumbnail": "https://images.craigslist.org/00505_hPkNxDJguiI_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "2014 Ford Escape EcoBoost Sport Utility",
+        "price": 5500,
+        "priceLabel": "$5,500",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/san-antonio-2014-ford-escape-ecoboost/7YGDUVzrwaJAcSzsrMNdtm",
+        "thumbnail": "https://images.craigslist.org/00707_2tmwvyW3W6O_0x20oM_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "Ford E-350 SD Motor Home",
+        "price": 19900,
+        "priceLabel": "$19,900",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/leander-ford-350-sd-motor-home/5ettfUBjFE8g7wPgWENiSt",
+        "thumbnail": "https://images.craigslist.org/00E0E_6SwaQ1v9DuU_0CI0t2_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      },
+      {
+        "title": "TWO OWNERS 2016 Dodge Charger SXT 88K MILE",
+        "price": 13000,
+        "priceLabel": "$13,000",
+        "location": "Chandler",
+        "url": "https://www.craigslist.org/view/d/austin-two-owners-2016-dodge-charger/h6cmVmyD6VqHvE3Cn2KTQy",
+        "thumbnail": "https://images.craigslist.org/00Z0Z_bwinxP7N5AC_0cU09G_600x450.jpg",
+        "site": "austin",
+        "source": "Craigslist"
+      }
+    ],
+    "craigslistUrl": "https://phoenix.craigslist.org/search/cta?purveyor=owner",
+    "craigslistSite": "phoenix"
   }
+
 };
 export function lifeFor(state,city){return cityLife[state+':'+city]||null}
 export function electricFor(state){return electricBills[state]||null}
