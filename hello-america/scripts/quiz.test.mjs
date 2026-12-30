@@ -21,12 +21,12 @@ test('fallback quiz questions stay reflective and multiple choice',()=>{
  assert.equal(question.source,'fallback');
  assert.ok(question.prompt.split(/\s+/).length<=18);
  assert.ok(question.options.every(option=>option.split(/\s+/).length<=7));
- assert.match(QUIZ_SYSTEM_PROMPT,/Bạn là Mây/);
+ assert.match(QUIZ_SYSTEM_PROMPT,/Bạn là Mít/);
  assert.match(QUIZ_SYSTEM_PROMPT,/PREPARATION/);
  assert.match(QUIZ_SYSTEM_PROMPT,/"question"/);
 });
 
-test('MiniMax JSON uses the Mây question and option objects',()=>{
+test('MiniMax JSON uses the Mít question and option objects',()=>{
  const parsed=parseQuestion(JSON.stringify({
   type:'preparation',
   dimension:'next_step',
@@ -44,14 +44,14 @@ test('MiniMax JSON uses the Mây question and option objects',()=>{
  assert.equal(parsed.dimension,'next_step');
 });
 
-test('Mây asks only after a few pages and only at a pause',()=>{
- assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'section:TX:Houston:english',pagesSinceAsk:4,questionReady:true}),false);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'section:TX:Houston:living',pagesSinceAsk:2,questionReady:true}),false);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'city:TX:Houston',pagesSinceAsk:1,questionReady:true}),false);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'city:TX:Houston',pagesSinceAsk:2,questionReady:true}),true);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'quiz',pagesSinceAsk:4,questionReady:true}),false);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:3,askedOnce:true,lastAskAt:Date.now()-1000,questionReady:true}),false);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:3,askedOnce:true,lastAskAt:Date.now()-91000,questionReady:true}),true);
+test('Mít asks after a content page, including topic changes',()=>{
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'section:TX:Houston:english',pagesSinceAsk:1}),true);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'section:TX:Houston:living',pagesSinceAsk:1}),true);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'city:TX:Houston',pagesSinceAsk:0}),false);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'city:TX:Houston',pagesSinceAsk:1}),true);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'quiz',pagesSinceAsk:4}),false);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:2,askedOnce:true,lastAskAt:Date.now()-1000}),false);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:2,askedOnce:true,lastAskAt:Date.now()-46000}),true);
 });
 
 test('missing MiniMax key uses a fallback question',async()=>{

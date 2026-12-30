@@ -1,7 +1,8 @@
 import {CONSENT_VERSION,METRIC_DEFINITION_VERSION,TRACKING_CONFIG_VERSION} from './config.js';
-import {summarizeWorkspace} from './metrics.js';
+import {localDate,summarizeWorkspace} from './metrics.js';
 import {blankWorkspace,ingestOn,registerClockOn,setConsentOn} from './log.js';
 import {listFamilyUsers,rest} from '../accounts/supabase.js';
+import {quizCountsByUser} from '../quiz/table-store.js';
 
 function userIdFromWorkspace(workspace_id){
  const value=String(workspace_id||'');
@@ -146,12 +147,15 @@ export async function loadConsent(workspace_id){
 
 export async function portfolio({period}={}){
  const families=await listFamilyUsers();
- const rows=await rest('journey_analytics_workspaces?select=*');
+ const [rows,quizCounts]=await Promise.all([
+  rest('journey_analytics_workspaces?select=*'),
+  quizCountsByUser()
+ ]);
  const byId=new Map((Array.isArray(rows)?rows:[]).map(row=>[row.workspace_id,fromRow(row,row.workspace_id)]));
  const accountRows=families.map(user=>{
   const ws=byId.get(user.workspace_id)||blankWorkspace(user.workspace_id);
   const summary=summarizeWorkspace(ws,{period:period||'7'});
-  return {id:user.id,name:user.name,email:user.email,role:user.role,workspace_id:user.workspace_id,consent:!!ws.consent,summary,quiz_count:0};
+  return {id:user.id,name:user.name,email:user.email,role:user.role,workspace_id:user.workspace_id,consent:!!ws.consent,summary,quiz_count:quizCounts.get(user.id)||0};
  });
  const consented=accountRows.filter(row=>row.consent);
  const withOutcome=accountRows.filter(row=>row.summary?.coverage?.consent==='granted'&&(row.summary?.family?.progress_outcomes||0)>0);
@@ -165,4 +169,77 @@ export async function portfolio({period}={}){
   fmwp_rate:consented.length?Math.round(1000*withOutcome.length/consented.length)/10:null,
   accounts:accountRows
  };
+}
+
+function dailyRow(ws,date,summary){
+ const family=summary.family||{};
+ const coverage=summary.coverage||{};
+ return {
+  workspace_id:ws.workspace_id,
+  user_id:userIdFromWorkspace(ws.workspace_id),
+  date,
+  consent:!!ws.consent,
+  coverage,
+  family,
+  funnel:summary.funnel||null,
+  visible_minutes:family.visible_minutes,
+  active_minutes:family.active_minutes,
+  active_proportion:family.active_proportion,
+  active_days:family.active_days,
+  engaged_sessions:family.engaged_sessions,
+  meaningful_resources:family.meaningful_resources,
+  topics_explored:family.topics_explored,
+  cities_explored:family.cities_explored,
+  cities_compared:family.cities_compared,
+  saved_resources:family.saved_resources,
+  progress_outcomes:family.progress_outcomes,
+  search_count:family.search_count,
+  search_empty_rate:family.search_empty_rate,
+  events:coverage.events||0,
+  gaps:coverage.gaps||0,
+  rejected:coverage.rejected||0,
+  duplicates:coverage.duplicates||0,
+  calculated_at:summary.calculated_at||new Date().toISOString()
+ };
+}
+
+export async function daily({workspace_id}){
+ if(!workspace_id)return [];
+ try{
+  const query=new URLSearchParams({workspace_id:'eq.'+workspace_id,select:'*',order:'date.asc'});
+  const rows=await rest('journey_analytics_daily?'+query);
+  return Array.isArray(rows)?rows:[];
+ }catch(err){
+  if(err.status===404||err.status===400)return [];
+  throw err;
+ }
+}
+
+export async function refreshSnapshots(){
+ const families=await listFamilyUsers();
+ const today=localDate(new Date().toISOString());
+ const accounts=[];
+ for(const user of families){
+  const ws=await load(user.workspace_id);
+  await snapshot(ws);
+  const dates=new Set((ws.events||[]).map(event=>localDate(event.occurred_at||event.received_at||'')).filter(Boolean));
+  dates.add(today);
+  const rows=[...dates].sort().map(date=>dailyRow(ws,date,summarizeWorkspace(ws,{day:date})));
+  if(rows.length){
+   await rest('journey_analytics_daily?on_conflict=workspace_id,date',{
+    method:'POST',
+    prefer:'resolution=merge-duplicates,return=minimal',
+    body:rows
+   });
+  }
+  accounts.push({
+   id:user.id,
+   name:user.name,
+   workspace_id:ws.workspace_id,
+   consent:!!ws.consent,
+   days:rows.length,
+   events:(ws.events||[]).length
+  });
+ }
+ return {calculated_at:new Date().toISOString(),timezone:'America/Chicago',accounts};
 }

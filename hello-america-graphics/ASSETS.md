@@ -3,7 +3,7 @@
 The manifest contains 114 PNG files divided into 10 directories. The standalone graphics ZIP contains the same asset tree as the web app.
 
 - **brand/** — 4 original wordmarks cropped from the concept images.
-- **characters/** — six transparent Mây poses, plus original avatar and mentor mascot references.
+- **characters/** — six transparent Mít poses, plus original avatar and mentor mascot references.
 - **icons/** — twenty clean transparent icon sprites, four additional reference badge exports and exact reference icons.
 - **scenes/** — clean adventure town, explorer hero, reading room, manufacturing floor, river town; original map, hero, banners and companion art.
 - **states/** — text-free TX, NC, SC, GA, CA, TN illustrations and exact state crops.

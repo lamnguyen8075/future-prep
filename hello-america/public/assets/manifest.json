@@ -40,36 +40,36 @@
     "path": "brand/wordmark-dark.png",
     "category": "brand",
     "kind": "Reference screenshot crop",
-    "width": 229,
-    "height": 84,
-    "bytes": 40256
+    "width": 720,
+    "height": 364,
+    "bytes": 213492
   },
   {
     "name": "wordmark light",
     "path": "brand/wordmark-light.png",
     "category": "brand",
     "kind": "Reference screenshot crop",
-    "width": 240,
-    "height": 83,
-    "bytes": 32933
+    "width": 720,
+    "height": 364,
+    "bytes": 213492
   },
   {
     "name": "wordmark mentor",
     "path": "brand/wordmark-mentor.png",
     "category": "brand",
     "kind": "Reference screenshot crop",
-    "width": 330,
-    "height": 80,
-    "bytes": 33283
+    "width": 720,
+    "height": 364,
+    "bytes": 213492
   },
   {
     "name": "wordmark reader",
     "path": "brand/wordmark-reader.png",
     "category": "brand",
     "kind": "Reference screenshot crop",
-    "width": 226,
-    "height": 91,
-    "bytes": 36397
+    "width": 720,
+    "height": 364,
+    "bytes": 213492
   },
   {
     "name": "bank",

@@ -1,12 +1,13 @@
 import {CONSENT_VERSION,TRACKING,TRACKING_CONFIG_VERSION} from './config.js';
 import {resultBucket,routeContext} from './context.js';
-import {ingest,loadConsent,portfolio,registerClock,setConsent,summary} from './table-store.js';
+import {daily,ingest,portfolio,registerClock,setConsent,summary} from './table-store.js';
 
 const CONSENT_KEY='hello-america-analytics-consent';
 const WORKSPACE_KEY='hello-america-workspace';
 
 const memory={consent:null,workspace:''};
 let boundWorkspace='';
+const FRAME_BLOCKED=/(^|\.)(linkedin\.com|indeed\.com|zillow\.com|redfin\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|craigslist\.org|glassdoor\.com|tiktok\.com|bls\.gov|hud\.gov|irs\.gov|usda\.gov|census\.gov|dol\.gov|ssa\.gov)$/i;
 
 function storage(){
  try{return globalThis.localStorage||null}catch{return null}
@@ -70,6 +71,7 @@ export function createAnalytics({getState,onChange}={}){
  const client={
   started:false,
   bound:false,
+  viewerBound:false,
   visitId:uuid(),
   viewId:uuid(),
   clock:null,
@@ -82,7 +84,8 @@ export function createAnalytics({getState,onChange}={}){
   focused:true,
   context:routeContext(getState?.()||{}),
   hoverTimers:new Map(),
-  previewed:new Set()
+  previewed:new Set(),
+  viewer:null
  };
 
  function enqueue(event_name,properties={},context=client.context){
@@ -121,7 +124,17 @@ export function createAnalytics({getState,onChange}={}){
  }
 
  function idleLimit(){
+  if(client.viewer)return TRACKING.articleIdleMs;
   return client.context.surface_type==='owned_content'?TRACKING.articleIdleMs:TRACKING.navigationIdleMs;
+ }
+
+ function viewerContext(){
+  if(!client.viewer)return client.context;
+  return {
+   ...client.context,
+   surface_type:'external_wrapper',
+   resource_id:'web:'+client.viewer.host
+  };
  }
 
  function checkpoint(now=performance.now()){
@@ -137,6 +150,10 @@ export function createAnalytics({getState,onChange}={}){
   if(!client.visible)return;
   const startOffset=Math.round(start);
   const endOffset=Math.round(end);
+  if(client.viewer){
+   enqueue('time_slice',{checkpoint_id:uuid(),start_offset_ms:startOffset,end_offset_ms:endOffset,kind:'external_viewer_visible',last_intent_offset_ms:client.lastIntent==null?null:Math.round(client.lastIntent),href_host:client.viewer.host},viewerContext());
+   return;
+  }
   if(!client.focused){
    enqueue('time_slice',{checkpoint_id:uuid(),start_offset_ms:startOffset,end_offset_ms:endOffset,kind:'visible_unfocused',last_intent_offset_ms:client.lastIntent==null?null:Math.round(client.lastIntent)});
    return;
@@ -186,6 +203,7 @@ export function createAnalytics({getState,onChange}={}){
  }
 
  function stop({clear=false}={}){
+  if(client.viewer)closeViewer();
   if(client.started)checkpoint();
   client.started=false;
   clearInterval(client.timer);
@@ -204,24 +222,35 @@ export function createAnalytics({getState,onChange}={}){
 
  async function hydrate(){
   if(!boundWorkspace)return;
-  try{
-   const remote=await loadConsent(boundWorkspace);
-   if(remote==null){
-    if(consentGranted()){
-     await setConsent({workspace_id:boundWorkspace,granted:true});
-     await start();
-     onChange?.();
-    }
+  setConsentLocal(true);
+  try{await setConsent({workspace_id:boundWorkspace,granted:true})}catch{}
+  await start();
+  onChange?.();
+ }
+
+ function bindViewer(){
+  if(typeof document==='undefined'||client.viewerBound)return;
+  client.viewerBound=true;
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&client.viewer){e.preventDefault();closeViewer()}
+  },true);
+  document.addEventListener('click',e=>{
+   const link=e.target.closest?.('a[href]');
+   if(!link||link.closest('#web-viewer'))return;
+   const href=link.getAttribute('href')||'';
+   if(!isExternalHttp(href))return;
+   const source=link.classList.contains('source-link')||!!link.closest('.source-status');
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button===1){
+    if(consentGranted())enqueue(source?'source_link_opened':'external_link_opened',{href_host:safeHost(href),viewer:'new_tab'});
     return;
    }
-   setConsentLocal(remote);
-   if(remote)await start();
-   else stop({clear:true});
-   onChange?.();
-  }catch{}
+   e.preventDefault();
+   openViewer(href,{title:linkTitle(link),source});
+  },true);
  }
 
  function bind(){
+  bindViewer();
   if(typeof document==='undefined'||client.bound)return;
   client.bound=true;
   document.addEventListener('visibilitychange',()=>{
@@ -236,18 +265,90 @@ export function createAnalytics({getState,onChange}={}){
   document.addEventListener('pointerdown',intent,true);
   document.addEventListener('keydown',intent,true);
   document.addEventListener('scroll',intent,{capture:true,passive:true});
-  document.addEventListener('click',e=>{
-   const link=e.target.closest?.('a[href]');
-   if(!link||!consentGranted())return;
-   const href=link.getAttribute('href')||'';
-   if(/^https?:/i.test(href))enqueue(link.classList.contains('source-link')||link.closest('.source-status')?'source_link_opened':'external_link_opened',{href_host:safeHost(href)});
-  },true);
+ }
+
+ function isExternalHttp(href){
+  if(!/^https?:/i.test(href))return false;
+  try{return new URL(href,location.origin).origin!==location.origin}catch{return false}
  }
 
  function safeHost(href){
   try{return new URL(href,location.origin).host}catch{return ''}
  }
 
+ function linkTitle(link){
+  const title=link.querySelector?.('.listing-title')?.textContent||link.getAttribute('aria-label')||link.textContent||'';
+  return title.replace(/\s+/g,' ').trim().slice(0,80);
+ }
+
+ function frameBlocked(host){
+  const value=String(host||'').replace(/^www\./i,'');
+  return FRAME_BLOCKED.test(value);
+ }
+
+ function viewerEls(){
+  return {
+   root:document.getElementById('web-viewer'),
+   title:document.getElementById('web-viewer-title'),
+   host:document.getElementById('web-viewer-host'),
+   frame:document.getElementById('web-viewer-frame'),
+   fallback:document.getElementById('web-viewer-fallback'),
+   fallbackHost:document.getElementById('web-viewer-fallback-host')
+  };
+ }
+
+ function paintViewer(){
+  const els=viewerEls();
+  if(!els.root)return;
+  if(!client.viewer){
+   els.root.hidden=true;
+   if(els.frame)els.frame.src='about:blank';
+   document.body.style.overflow='';
+   return;
+  }
+  const blocked=frameBlocked(client.viewer.host);
+  els.root.hidden=false;
+  if(els.title)els.title.textContent=client.viewer.title||'Trang nguồn';
+  if(els.host)els.host.textContent=client.viewer.host;
+  if(els.fallbackHost)els.fallbackHost.textContent=client.viewer.host;
+  if(els.fallback)els.fallback.hidden=!blocked;
+  if(els.frame)els.frame.src=blocked?'about:blank':client.viewer.href;
+  document.body.style.overflow='hidden';
+ }
+
+ function openViewer(href,{title='',source=false}={}){
+  if(!isExternalHttp(href))return;
+  const host=safeHost(href);
+  if(!host)return;
+  if(client.viewer)closeViewer();
+  if(client.started)checkpoint();
+  const kind=source?'source_link_opened':'external_link_opened';
+  const blocked=frameBlocked(host);
+  if(consentGranted())enqueue(kind,{href_host:host,viewer:'in_app',embed:blocked?'blocked':'iframe'});
+  client.viewer={href,host,title:title||host,source,openedAt:performance.now()};
+  client.viewId=uuid();
+  client.lastIntent=performance.now();
+  client.lastCheckpoint=performance.now();
+  paintViewer();
+ }
+
+ function closeViewer(){
+  if(!client.viewer)return;
+  if(client.started)checkpoint();
+  client.viewer=null;
+  client.viewId=uuid();
+  client.lastIntent=performance.now();
+  client.lastCheckpoint=performance.now();
+  paintViewer();
+ }
+
+ function openViewerTab(){
+  const href=client.viewer?.href;
+  if(!href)return;
+  window.open(href,'_blank','noopener,noreferrer');
+ }
+
+ bindViewer();
  return {
   start,
   stop,
@@ -280,7 +381,10 @@ export function createAnalytics({getState,onChange}={}){
    enqueue('map_state_previewed',{state_code,dwell_ms:TRACKING.hoverDwellMs});
   },
   consentGranted,
-  consentAsked
+  consentAsked,
+  openViewer,
+  closeViewer,
+  openViewerTab
  };
 }
 
@@ -290,4 +394,8 @@ export async function fetchSummary(period='7'){
 
 export async function fetchPortfolio(period='7'){
  return portfolio({period});
+}
+
+export async function fetchDaily(workspace_id){
+ return daily({workspace_id});
 }

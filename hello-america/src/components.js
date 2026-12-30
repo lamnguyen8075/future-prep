@@ -68,8 +68,8 @@ export const pageHead=(title,desc='',actions='')=>'<header class="page-heading">
 export const crumb=(text)=>'<div class="breadcrumb"><button class="text-button" data-nav="home">Hành trình</button><span aria-hidden="true">›</span><span>'+esc(text)+'</span></div>';
 export const tile=(title,desc,action,graphic,theme='sage',image=false)=>'<button class="card tile '+theme+'" data-action="'+attr(action)+'"><div class="tile-art">'+(image?pic(graphic,'','cover'):icon(graphic,'large'))+'</div><div class="tile-content"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>'+arrow+'</div></button>';
 export const postcard=(title,desc,src,action,selected=false)=>'<button class="postcard '+(selected?'selected':'')+'" data-action="'+attr(action)+'" aria-pressed="'+selected+'">'+pic(src,'','cover')+'<div class="postcard-label"><div><strong>'+esc(title)+'</strong>'+(desc?'<small>'+esc(desc)+'</small>':'')+'</div>'+arrow+'</div></button>';
-export const mascot=(pose='wave',cls='')=>pic(artwork[pose]||artwork.wave,'Mây, bạn đồng hành','mascot '+cls);
-export const companion=(text,action='nav:home',label='Khám phá tiếp',pose='wave')=>card('<div class="companion-portrait">'+mascot(pose)+'</div><h2>Mây cùng bạn!</h2><p>'+esc(text)+'</p>'+button(label,action),'companion');
+export const mascot=(pose='wave',cls='')=>pic(artwork[pose]||artwork.wave,'Mít, bạn đồng hành','mascot '+cls);
+export const companion=(text,action='nav:home',label='Khám phá tiếp',pose='wave')=>card('<div class="companion-portrait">'+mascot(pose)+'</div><h2>Mít cùng bạn!</h2><p>'+esc(text)+'</p>'+button(label,action),'companion');
 export const sourceStatus=(sources=[],date='')=>{
  if(!sources.length)return '<div class="source-status"><p>Nguồn đang chờ bổ sung.</p></div>';
  return '<details class="source-status"><summary>Nguồn tham khảo · '+esc(date)+'</summary><p>Mở từng nguồn để đọc bản gốc.</p><ul class="source-list">'+sources.map(s=>'<li><a href="'+attr(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>').join('')+'</ul></details>';

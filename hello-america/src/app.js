@@ -14,10 +14,12 @@ import {jobsFor,jobSources,jobLevel,jobSearchLinks,retrieved as jobRetrieved} fr
 import {careerLevels} from './career-paths.js';
 import {englishFor,onlinePrograms,englishSources,retrieved as englishRetrieved} from './city-english.js';
 import {storeLogo,cartIcon} from './store-logos.js';
-import {createAnalytics,consentAsked,consentGranted,fetchPortfolio,bindWorkspace} from './analytics/client.js';
+import {createAnalytics,fetchDaily,fetchPortfolio,bindWorkspace} from './analytics/client.js';
 import {formatMetric} from './analytics/metrics.js';
+import {REPORT_TZ} from './analytics/config.js';
 import {currentUser,loadSession,login,register,logout} from './accounts/client.js';
 import {QUIZ_LEARN_ROUTES,quizShouldAsk} from './quiz/pace.mjs';
+import {localHistory,nextLocalQuestion,saveLocalAnswer} from './quiz/table-store.js';
 import {renderComponent,bindUI} from './ui-kit/components.js';
 import './map/hello-america-map.js';
 
@@ -70,6 +72,7 @@ let quizPagesSinceAsk=0,quizLastAskAt=0,quizAskedOnce=false;
 const quizLearnRoutes=QUIZ_LEARN_ROUTES;
 const quizPaceStore='hello-america-quiz-pace';
 let memberQuiz=[],memberQuizFor='',memberQuizLoading=false;
+let memberDaily=[],memberDailyFor='',memberDailyLoading=false;
 const schoolSources=[
  {label:'NCES Common Core of Data 2024–25',url:'https://nces.ed.gov/ccd/files.asp'},
  {label:'IPEDS Directory and Institutional Characteristics 2024',url:'https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx'},
@@ -96,18 +99,14 @@ function showSidePanel(){
  return state.cityChosen&&locationRoutes.has(state.route);
 }
 const profileName=()=>currentUser()?.name||'Đăng nhập';
-const topbar=()=>'<header class="topbar">'+(showSidePanel()?'<button class="menu-toggle" data-action="menu" aria-label="Mở menu">☰</button>':'<button class="brand-inline" data-nav="home" aria-label="Hello America!">'+pic(artwork.logo,'Hello America!')+'</button>')+'<div class="search"><span class="search-mark" aria-hidden="true"></span><input id="search-input" aria-label="Tìm chủ đề hay thành phố" placeholder="Tìm thành phố, trường học, chủ đề…" autocomplete="off"><div id="search-results" class="search-results" hidden></div></div><button class="profile" data-action="profile">'+pic(artwork.avatar,'','avatar')+'<span>'+esc(profileName())+'</span><span aria-hidden="true">⌄</span></button></header>';
+const topbar=()=>'<header class="topbar">'+(showSidePanel()?'<button class="menu-toggle" data-action="menu" aria-label="Mở menu">☰</button>':'<button class="brand-inline" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button>')+'<div class="search"><span class="search-mark" aria-hidden="true"></span><input id="search-input" aria-label="Tìm chủ đề hay thành phố" placeholder="Tìm thành phố, trường học, chủ đề…" autocomplete="off"><div id="search-results" class="search-results" hidden></div></div><button class="profile" data-action="profile">'+pic(artwork.avatar,'','avatar')+'<span>'+esc(profileName())+'</span><span aria-hidden="true">⌄</span></button></header>';
 function nav(){
  if(!showSidePanel())return '';
  const active=['city','compare','section','school','housing','cars'].includes(state.route)?'city':state.route==='resource'?(state.cityChosen?'city':'home'):state.route==='states'?'home':state.route;
  const list=appNav();
- return '<aside id="sidebar" class="sidebar"><button class="brand" data-nav="home" aria-label="Hello America!">'+pic(artwork.logo,'Hello America!')+'</button><nav aria-label="Điều hướng chính">'+list.map(([id,ic,n])=>'<button class="nav-link '+(active===id?'active':'')+'" data-nav="'+id+'" '+(active===id?'aria-current="page"':'')+'>'+icon(ic)+'<span>'+esc(n)+'</span></button>').join('')+'</nav><div class="sidebar-tools"><button data-nav="assets">'+icon('backpack')+' Thư viện đồ họa</button></div></aside>';
+ return '<aside id="sidebar" class="sidebar"><button class="brand" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button><nav aria-label="Điều hướng chính">'+list.map(([id,ic,n])=>'<button class="nav-link '+(active===id?'active':'')+'" data-nav="'+id+'" '+(active===id?'aria-current="page"':'')+'>'+icon(ic)+'<span>'+esc(n)+'</span></button>').join('')+'</nav><div class="sidebar-tools"><button data-nav="assets">'+icon('backpack')+' Thư viện đồ họa</button></div></aside>';
 }
-function consentBanner(){
- if(currentUser()?.role!=='family'||consentAsked())return '';
- return '<div class="consent-banner" role="dialog" aria-labelledby="consent-title"><div><h2 id="consent-title">Theo dõi cách dùng ứng dụng?</h2><p>Nếu bạn đồng ý, ứng dụng ghi thời gian xem trang và chủ đề đã mở vào tài khoản gia đình. Không lưu nội dung tìm kiếm, câu trả lời riêng hay vị trí GPS. Bạn có thể tắt bất cứ lúc nào.</p></div><div class="button-row">'+button('Đồng ý theo dõi','consent-yes','primary')+button('Không theo dõi','consent-no','secondary')+'</div></div>';
-}
-function shell(content){return '<div class="app'+(showSidePanel()?'':' no-sidebar')+'">'+nav()+topbar()+'<main id="main" class="main" tabindex="-1">'+consentBanner()+content+'<footer class="app-footer">Hello America! · Bản mẫu. Tài khoản dùng để đăng nhập và theo dõi mức dùng khi gia đình đồng ý.</footer></main></div>';}
+function shell(content){return '<div class="app'+(showSidePanel()?'':' no-sidebar')+'">'+nav()+topbar()+'<main id="main" class="main" tabindex="-1">'+content+'<footer class="app-footer">Mít du ký · Bản mẫu. Tài khoản dùng để đăng nhập và ghi mức dùng.</footer></main></div>';}
 const note='Số liệu thành phố lấy từ Census ACS 2024 và NOAA. Trường học lấy từ NCES CCD, IPEDS và College Scorecard. Bài chủ đề tóm tắt từ trang chính phủ, kèm đường dẫn nguồn.';
 const railLayout=(body)=>'<div class="flow">'+body+'</div>';
 function sectionLabel(id){
@@ -218,15 +217,20 @@ function chapterIcon(id){
 function chapterArt(id){
  return {living:'housing',english:'english-library',education:'school',career:'factory',finance:'bank'}[id]||'fountain';
 }
-function homeRoadmap(){
+function homeSteps(){
  const started=state.journeyStarted||state.learned.size>0;
  const stopsDone=state.cityChosen&&cityProgress().done===cityProgress().total;
- return kit('journey-roadmap',{id:'home-road',title:'Hành trình chuẩn bị',steps:[
-  {id:'map',title:'Khám phá bản đồ',icon:'map',status:started?'done':'current'},
-  {id:'city',title:'Chọn thành phố',icon:'home',status:state.cityChosen?'done':started?'current':'next'},
-  {id:'stops',title:'Đi năm trạm',icon:'trail',status:stopsDone?'done':state.cityChosen?'current':'next'},
-  {id:'learn',title:'Xem kiến thức',icon:'seedling',status:stopsDone?'current':'next'}
- ]});
+ const steps=[
+  {id:'map',title:'Khám phá bản đồ',status:started?'done':'current'},
+  {id:'city',title:'Chọn thành phố',status:state.cityChosen?'done':started?'current':'next'},
+  {id:'stops',title:'Đi năm trạm',status:stopsDone?'done':state.cityChosen?'current':'next'},
+  {id:'learn',title:'Xem kiến thức',status:stopsDone?'current':'next'}
+ ];
+ return '<ol class="home-steps" aria-label="Các bước cần làm">'+steps.map((s,i)=>'<li><button type="button" class="home-step '+s.status+'" data-action="home-step:'+s.id+'" '+(s.status==='current'?'aria-current="step"':'')+'><span class="home-step-num">'+(s.status==='done'?'✓':String(i+1))+'</span><strong>'+esc(s.title)+'</strong></button></li>').join('')+'</ol>';
+}
+function knowledgeChip(){
+ const n=knowledgeCount();
+ return '<div class="knowledge-chip"><strong>'+n+' đã học</strong>'+progress(Math.min(n,12),12)+'</div>';
 }
 function cityRoadmap(){
  const next=nextStop();
@@ -248,8 +252,8 @@ function cityJourney(){
 function home(){
  const selected=state.mapState?` selected-state="${attr(state.mapState)}"`:'';
  const started=state.journeyStarted||state.learned.size>0;
- const start=card('<div class="journey-start">'+mascot(started?'map':'wave')+'<div><h2>'+(started?'Hành trình đang mở':'Bắt đầu chuẩn bị')+'</h2><p>'+(started?'Chọn một thành phố trên bản đồ. Mỗi trạm chỉ đưa vài điều cần biết trước khi sang Mỹ.':'Gia đình chưa cần biết hết chương trình ở Mỹ. Bắt đầu từ bản đồ, rồi lần lượt xem cuộc sống, tiếng Anh, học tập, nghề nghiệp và chi phí.')+'</p>'+(started?knowledgeMeter():button('Bắt đầu hành trình','start-journey'))+'</div></div>');
- return pageHead('Chuẩn bị sang Mỹ','Chọn một thành phố để xem vài điều cần biết trước khi đi. Không cần đọc hết mọi chương trình ngay.')+kit('illustrated-hero',{id:'hero-home',title:'Một hành trình mới cùng Mây',description:'Đi từng trạm như một chuyến khám phá. Mỗi nơi chỉ giữ vài điều cần biết trước khi sang Mỹ.',imageFolder:'scenes',image:'explorer-hero',cta:started?'Mở bản đồ':'Bắt đầu hành trình',theme:'sage'})+start+homeRoadmap()+'<hello-america-map'+selected+'></hello-america-map>';
+ const start=card('<div class="journey-start">'+mascot(started?'map':'wave')+homeSteps()+knowledgeChip()+'</div>','journey-card');
+ return pageHead('Chuẩn bị sang Mỹ','Chọn một thành phố trên bản đồ.')+'<div class="home-hero">'+kit('illustrated-hero',{id:'hero-home',title:'Một hành trình mới cùng Mít',description:'Mỗi nơi chỉ giữ vài điều cần biết trước khi sang Mỹ.',imageFolder:'scenes',image:'explorer-hero',cta:'Mở bản đồ',theme:'sage'})+'</div>'+start+'<hello-america-map'+selected+'></hello-america-map>';
 }
 function cityPage(){
  const s=stateByCode(state.selectedState), c=state.selectedCity, fact=cityFact(s.code,c), counts=schoolCounts(s.code,c);
@@ -735,7 +739,7 @@ function resourcePage(){
  if(!item.question){q=empty('Bài này không có câu hỏi khám phá.')}
  else if(state.answerStatus){q=empty(state.answerStatus==='skip'?'Bạn đã bỏ qua câu hỏi.':state.answerStatus==='private'?'Đã giữ câu trả lời riêng trong phiên mẫu.':'Đã chia sẻ câu trả lời trong phiên mẫu nội bộ; không gửi qua mạng.')+button('Thử lại','reset-question','secondary')}
  else{q='<div class="question-text">Bạn có cân nhắc làm ca đêm không?</div><div class="options" role="group" aria-label="Lựa chọn của bạn">'+questionOptions.map((o,i)=>'<button class="option '+o.color+(state.choice===i?' chosen':'')+'" aria-pressed="'+(state.choice===i)+'" data-action="choice:'+i+'">'+icon(o.icon)+'<span>'+esc(o.label)+'</span>'+(state.choice===i?'<span class="selected-mark">✓</span>':'')+'</button>').join('')+'</div><div class="button-row">'+button('Lưu riêng','answer:private','primary',state.choice===null?'disabled':'')+button('Chia sẻ','answer:share','secondary',state.choice===null?'disabled':'')+button('Bỏ qua','answer:skip','ghost')+'</div><p class="caption center">Câu hỏi không bắt buộc.</p>'}
- const side=card('<div class="question-illustration">'+pic(artwork.reader,'Mây ngồi đọc và ghi chép','cover')+'<div class="question-bubble">Bạn nghĩ sao?</div></div>'+q,'question-card');
+ const side=card('<div class="question-illustration">'+pic(artwork.reader,'Mít ngồi đọc và ghi chép','cover')+'<div class="question-bubble">Bạn nghĩ sao?</div></div>'+q,'question-card');
  const chapter=chapters.find(x=>x.id===item.chapter);
  return (state.cityChosen?cityCrumb(item.title):pageNav(item.title))+'<div class="flow">'+article+side+'</div>';
 }
@@ -745,13 +749,13 @@ function comparePage(){
  const table=picks.length?'<div class="table-scroll"><table><thead><tr><th>Tiêu chí</th>'+picks.map(p=>{const f=cityFact(p.state,p.name);return '<th>'+esc(p.name)+'<br><small>'+esc(stateByCode(p.state).name)+'</small></th>'}).join('')+'</tr></thead><tbody>'+rows.map(n=>'<tr><th>'+n+'</th>'+picks.map(p=>{const f=cityFact(p.state,p.name);const c=schoolCounts(p.state,p.name);let v=f?f.compare[n]:'Đang cập nhật';if(n==='High school'&&c)v=c.high+' trường trung học';if(n==='Đại học'&&c)v=c.university+' đại học · '+c.community+' cao đẳng';return '<td>'+esc(v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'+sourceStatus([{label:'U.S. Census Bureau ACS 2024 5-year',url:'https://www.census.gov/programs-surveys/acs'},...schoolSources],cityRetrieved):empty('Bạn chưa chọn thành phố. Mở hồ sơ một thành phố rồi thêm vào so sánh.');
  const postcards=picks.length>=2?kit('compare-postcards',{id:'compare-city',left:{title:picks[0].name,folder:'states',image:String(picks[0].state||'tx').toLowerCase(),tag:'Đang tìm hiểu'},right:{title:picks[1].name,folder:'states',image:String(picks[1].state||'nc').toLowerCase(),tag:'Đang tìm hiểu'},description:'So sánh nhà ở, việc làm và trường học trước khi chọn nơi đến.'}):'';
  const kitTable=picks.length?kit('comparison-table',{title:'So sánh lựa chọn',columns:picks.map(p=>p.name),rows:rows.map(n=>[n,...picks.map(p=>{const f=cityFact(p.state,p.name);const c=schoolCounts(p.state,p.name);let v=f?f.compare[n]:'Đang cập nhật';if(n==='High school'&&c)v=c.high+' trường trung học';if(n==='Đại học'&&c)v=c.university+' đại học · '+c.community+' cao đẳng';return v})]),note:'Số liệu từ hồ sơ thành phố đã có nguồn. Mở từng thành phố để đọc chi tiết.'}):'';
- return pageNav('So sánh')+pageHead('So sánh thành phố','Vài số chính để so sánh trước khi chọn nơi đến.',button('Chọn địa điểm','nav:home','secondary'))+railLayout(postcards+kitTable+card(table),kit('companion-note',{id:'compare-may',pose:'thinking',title:'Mây cùng bạn!',message:'Không cần quyết định ngay. Hãy so sánh nhà ở, việc làm và trường học.',theme:'lilac',cta:'Chọn thành phố'}));
+ return pageNav('So sánh')+pageHead('So sánh thành phố','Vài số chính để so sánh trước khi chọn nơi đến.',button('Chọn địa điểm','nav:home','secondary'))+railLayout(postcards+kitTable+card(table),kit('companion-note',{id:'compare-may',pose:'thinking',title:'Mít cùng bạn!',message:'Không cần quyết định ngay. Hãy so sánh nhà ở, việc làm và trường học.',theme:'lilac',cta:'Chọn thành phố'}));
 }
 function backpack(){
  const saved=[...state.saved.values()];
  const citiesSaved=saved.filter(item=>item.kind==='city');
  const body=saved.length?card(saved.map(s=>'<div class="saved-row">'+icon(s.kind==='city'?'map':'books')+'<div><span class="listing-title">'+esc(s.name)+'</span><p>'+esc(s.kind==='city'?'Thành phố · '+stateByCode(s.state).name:s.kind==='school'?'Trường học · '+s.city:'Tài liệu có nguồn')+'</p></div>'+button('Mở',s.kind==='city'?'city:'+s.state+':'+s.name:s.kind==='school'?'school:'+s.state+':'+s.city+':'+s.level+':'+s.id:'topic:'+s.name,'secondary')+button('Bỏ lưu','unsave:'+s.key,'ghost')+'</div>').join(''))+(citiesSaved.length?kit('shortlist-tray',{id:'pack-cities',title:'Thành phố đã lưu',items:citiesSaved.map(item=>({id:item.state+':'+item.name,name:item.name,folder:'states',image:String(item.state||'tx').toLowerCase()}))}):''):kit('empty-state',{id:'empty-saves',title:'Hành trang còn trống',message:'Hãy lưu thành phố hoặc tài liệu hữu ích để xem lại sau.',pose:'map',cta:'Về bản đồ'});
- return pageNav('Hành trang')+pageHead('Hành trang của bạn','Những tài liệu và thành phố bạn muốn xem lại.')+railLayout(body,kit('companion-note',{id:'pack-may',pose:'wave',title:'Mây cùng bạn!',message:'Hộ chiếu và hành trang giúp bạn lưu lại những điều hữu ích.',theme:'sage',cta:'Về bản đồ'}));
+ return pageNav('Hành trang')+pageHead('Hành trang của bạn','Những tài liệu và thành phố bạn muốn xem lại.')+railLayout(body,kit('companion-note',{id:'pack-may',pose:'wave',title:'Mít cùng bạn!',message:'Hộ chiếu và hành trang giúp bạn lưu lại những điều hữu ích.',theme:'sage',cta:'Về bản đồ'}));
 }
 function quizLearner(){
  const user=currentUser();
@@ -761,7 +765,7 @@ function quizLogList(items){
  return items.length?items.map(item=>'<div class="goal-row"><div><h3>'+esc(item.prompt)+'</h3><p>'+esc(item.answer?item.answer.choice_label:'Chưa trả lời')+'</p></div></div>').join(''):empty('Chưa có câu hỏi nào được lưu.');
 }
 function quizDialogHtml(){
- const may='<div class="ha-ui"><aside class="ha-companion-note ha-tone-honey quiz-may">'+mascot('thinking')+'<div><h2 id="quiz-dialog-title">Mây hỏi một chút</h2><p>Chọn điều gần với bạn nhất.</p></div></aside></div>';
+ const may='<div class="ha-ui"><aside class="ha-companion-note ha-tone-honey quiz-may">'+mascot('thinking')+'<div><h2 id="quiz-dialog-title">Mít hỏi một chút</h2><p>Chọn điều gần với bạn nhất.</p></div></aside></div>';
  if(!quizQuestion)return may+'<p class="auth-error">'+esc(quizError||'Chưa tạo được câu hỏi.')+'</p><div class="button-row">'+button('Thử lại','quiz-next','primary',quizBusy?'disabled':'')+'</div>';
  return may+'<div class="question-text">'+esc(quizQuestion.prompt)+'</div><div class="options" role="group" aria-label="Lựa chọn của bạn">'+quizQuestion.options.map((label,i)=>'<button class="option '+(quizChoice===i?'chosen':'')+'" aria-pressed="'+(quizChoice===i)+'" data-action="quiz-choice:'+i+'" '+(quizBusy?'disabled':'')+'><span>'+esc(label)+'</span>'+(quizChoice===i?'<span class="selected-mark">✓</span>':'')+'</button>').join('')+'</div>'+(quizError?'<p class="auth-error">'+esc(quizError)+'</p>':'')+(quizBusy?'<p class="caption">Đang lưu câu trả lời…</p>':'');
 }
@@ -816,7 +820,7 @@ function assetGallery(){
 function metricValue(value,suffix=''){return formatMetric(value,suffix)}
 function coverageLabel(coverage){
  if(!coverage)return 'Chưa đủ dữ liệu';
- if(coverage.consent==='off'||coverage.status==='consent_off')return 'Chưa đồng ý theo dõi';
+ if(coverage.consent==='off'||coverage.status==='consent_off')return 'Chưa có dữ liệu';
  if(coverage.status==='no_data')return 'Chưa đủ dữ liệu';
  if(coverage.gaps)return 'Đã ghi nhận · có khoảng đo bị thiếu';
  return 'Đã ghi nhận';
@@ -832,78 +836,195 @@ function selectedAccount(){
  const rows=monitorCache.accounts||[];
  return rows.find(row=>row.id===monitorAccount)||null;
 }
-function dashNum(value,suffix=''){
+function round2(n){
+ return Math.round(Number(n)*100)/100;
+}
+function shareOf(part,whole){
+ if(part==null||!whole)return null;
+ return Math.round(1000*part/whole)/10;
+}
+function idleMinutes(family){
+ if(family?.visible_minutes==null||family?.active_minutes==null)return null;
+ return round2(Math.max(0,family.visible_minutes-family.active_minutes));
+}
+function stackedDayChart(days){
+ if(!days?.length)return empty('Chưa đủ dữ liệu');
+ const rows=days.map(d=>{
+  const visible=d.visible_minutes||0;
+  const active=d.active_minutes||0;
+  const external=d.external_minutes||0;
+  return {date:d.date,visible,active,external,idle:round2(Math.max(0,visible-active)),pct:shareOf(active,visible)};
+ });
+ if(!rows.some(d=>d.visible>0||d.active>0))return empty('Chưa đủ dữ liệu');
+ let cumV=0,cumA=0;
+ const series=rows.map(d=>{
+  cumV=round2(cumV+d.visible);
+  cumA=round2(cumA+d.active);
+  return {...d,cum_visible:cumV,cum_active:cumA};
+ });
+ const max=Math.max(...series.map(d=>d.visible),0.1);
+ const padL=40,padR=10,padT=12,padB=34;
+ const w=Math.max(640,series.length*52+padL+padR),h=228;
+ const innerW=w-padL-padR,innerH=h-padT-padB;
+ const slot=innerW/series.length;
+ const step=series.length>20?7:series.length>10?2:1;
+ const axis=[0,1,2,3,4].map(i=>{
+  const t=max*i/4;
+  const y=padT+innerH-(t/max)*innerH;
+  return '<line x1="'+padL+'" y1="'+y+'" x2="'+(w-padR)+'" y2="'+y+'" stroke="#eee7db"/><text class="dash-axis" x="'+(padL-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(String(round2(t)))+'</text>';
+ }).join('');
+ const bars=series.map((d,i)=>{
+  const x=padL+i*slot;
+  const bw=Math.max(8,slot*0.62);
+  const bx=x+(slot-bw)/2;
+  const idleH=(d.idle/max)*innerH;
+  const actH=(d.active/max)*innerH;
+  const show=i===0||i===series.length-1||i%step===0;
+  const title=d.date+' · visible '+d.visible+' · active '+d.active+' · idle '+d.idle+' · '+(d.pct==null?'—':d.pct+'%');
+  return '<g><title>'+esc(title)+'</title><rect x="'+bx+'" y="'+(padT+innerH-idleH-actH)+'" width="'+bw+'" height="'+idleH+'" fill="#c5d7b4"/><rect x="'+bx+'" y="'+(padT+innerH-actH)+'" width="'+bw+'" height="'+actH+'" rx="2" fill="#2b745e"/>'+(show?'<text class="dash-axis" x="'+(x+slot/2)+'" y="'+(h-8)+'" text-anchor="middle">'+esc(d.date.slice(5).replace('-','/'))+'</text>':'')+'</g>';
+ }).join('');
+ const table='<div class="table-scroll dash-day-table"><table><thead><tr><th>date</th><th>visible_minutes</th><th>active_minutes</th><th>idle_minutes</th><th>external_minutes</th><th>active_proportion</th><th>cum_visible</th><th>cum_active</th></tr></thead><tbody>'+series.map(d=>'<tr><td>'+esc(d.date)+'</td><td>'+esc(String(d.visible))+'</td><td>'+esc(String(d.active))+'</td><td>'+esc(String(d.idle))+'</td><td>'+esc(String(d.external))+'</td><td>'+esc(d.pct==null?'—':d.pct+'%')+'</td><td>'+esc(String(d.cum_visible))+'</td><td>'+esc(String(d.cum_active))+'</td></tr>').join('')+'</tbody></table></div>';
+ return '<div class="dash-chart-scroll"><svg class="dash-bars dash-stack" style="min-width:'+w+'px" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Phút hiện trên app và phút chủ động theo ngày">'+axis+bars+'</svg></div><div class="dash-legend-row"><span><i class="dash-swatch active"></i>active_minutes</span><span><i class="dash-swatch visible"></i>idle = visible − active</span></div>'+table;
+}
+function dailyGrainTable(rows){
+ const list=Array.isArray(rows)?rows:[];
+ if(!list.length)return empty(memberDailyLoading?'Đang tải daily grain…':'Chưa có daily grain. Scheduler ghi một hàng mỗi 24 giờ.');
+ const fmt=v=>v==null||v===''?'—':String(v);
+ const latest=list[list.length-1]?.calculated_at;
+ const note=latest?'snapshot '+latest:'';
+ const table='<div class="table-scroll dash-day-table"><table><thead><tr><th>date</th><th>visible_minutes</th><th>active_minutes</th><th>active_proportion</th><th>engaged_sessions</th><th>meaningful_resources</th><th>topics_explored</th><th>cities_explored</th><th>progress_outcomes</th><th>search_count</th><th>events</th></tr></thead><tbody>'+
+  list.map(row=>{
+   const family=row.family||{};
+   const vis=row.visible_minutes??family.visible_minutes;
+   const act=row.active_minutes??family.active_minutes;
+   const pct=row.active_proportion??family.active_proportion;
+   return '<tr><td>'+esc(String(row.date||'').slice(0,10))+'</td><td>'+esc(fmt(vis))+'</td><td>'+esc(fmt(act))+'</td><td>'+esc(pct==null?'—':pct+'%')+'</td><td>'+esc(fmt(row.engaged_sessions??family.engaged_sessions))+'</td><td>'+esc(fmt(row.meaningful_resources??family.meaningful_resources))+'</td><td>'+esc(fmt(row.topics_explored??family.topics_explored))+'</td><td>'+esc(fmt(row.cities_explored??family.cities_explored))+'</td><td>'+esc(fmt(row.progress_outcomes??family.progress_outcomes))+'</td><td>'+esc(fmt(row.search_count??family.search_count))+'</td><td>'+esc(fmt(row.events??row.coverage?.events))+'</td></tr>';
+  }).join('')+'</tbody></table></div>';
+ return (note?'<p class="dash-status-text">'+esc(note)+'</p>':'')+table;
+}
+function fmt(value,suffix=''){
  if(value==null)return '—';
  return String(value)+suffix;
 }
-function donutChart(pct,label){
- const r=42,c=2*Math.PI*r;
- const known=pct!=null;
- const p=known?Math.max(0,Math.min(100,Number(pct)||0)):0;
- const dash=c*p/100;
- return '<div class="dash-donut-wrap"><svg class="dash-donut" viewBox="0 0 120 120" role="img" aria-label="'+attr(label)+'"><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="#e7e0d2" stroke-width="14"/><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="#2b745e" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+dash+' '+c+'" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle">'+(known?esc(String(pct))+'%':'—')+'</text><text class="dash-donut-sub" x="60" y="76" text-anchor="middle">'+esc(label)+'</text></svg></div>';
+function compositionBar(family){
+ const visible=Number(family?.visible_minutes)||0;
+ const active=Number(family?.active_minutes)||0;
+ const idle=Math.max(0,visible-active);
+ if(!visible&&!active)return empty('Chưa đủ dữ liệu');
+ const a=shareOf(active,visible)||0;
+ const q=shareOf(idle,visible)||0;
+ return '<div class="dash-comp" role="img" aria-label="active vs idle trong visible_minutes"><div class="dash-comp-bar"><span style="width:'+a+'%"></span><i style="width:'+q+'%"></i></div><div class="dash-comp-legend"><span>active '+esc(fmt(round2(active),' min'))+' · '+esc(fmt(family?.active_proportion,'%'))+'</span><span>idle '+esc(fmt(round2(idle),' min'))+' · '+esc(fmt(q,'%'))+'</span><span>visible '+esc(fmt(round2(visible),' min'))+'</span></div></div>';
 }
-function topicDonut(topics){
- if(!topics?.length)return empty('Chưa đủ dữ liệu');
- const colors=['#2b745e','#d4a017','#8b6bb5','#3d8fb5','#d4845a'];
- const total=topics.reduce((n,t)=>n+(t.minutes||0),0)||1;
- const r=42,c=2*Math.PI*r;
- let offset=0;
- const rings=topics.map((t,i)=>{
-  const share=(t.minutes||0)/total;
-  const dash=c*share;
-  const ring='<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="14" stroke-dasharray="'+dash+' '+(c-dash)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 60 60)"/>';
-  offset+=dash;
-  return ring;
+function weekdayBars(days){
+ if(!days?.length)return empty('Chưa đủ dữ liệu');
+ const names=['CN','T2','T3','T4','T5','T6','T7'];
+ const buckets=names.map(name=>({name,visible:0,active:0,n:0}));
+ for(const d of days){
+  const i=new Date(d.date+'T12:00:00').getDay();
+  buckets[i].visible+=d.visible_minutes||0;
+  buckets[i].active+=d.active_minutes||0;
+  buckets[i].n+=1;
+ }
+ const max=Math.max(...buckets.map(b=>b.visible),0.1);
+ const w=420,h=160,padL=28,padB=24,padT=8,innerH=h-padT-padB,slot=(w-padL-8)/7;
+ const bars=buckets.map((b,i)=>{
+  const x=padL+i*slot;
+  const visH=(b.visible/max)*innerH;
+  const actH=(b.active/max)*innerH;
+  return '<g><title>'+esc(b.name+' visible '+round2(b.visible)+' active '+round2(b.active)+' n='+b.n)+'</title><rect x="'+(x+6)+'" y="'+(padT+innerH-visH)+'" width="'+Math.max(8,slot*0.28)+'" height="'+visH+'" fill="#b7c4b6"/><rect x="'+(x+8+slot*0.28)+'" y="'+(padT+innerH-actH)+'" width="'+Math.max(8,slot*0.28)+'" height="'+actH+'" fill="#2b745e"/><text class="dash-axis" x="'+(x+slot/2)+'" y="'+(h-6)+'" text-anchor="middle">'+esc(b.name)+'</text></g>';
  }).join('');
- return '<div class="dash-split"><svg class="dash-donut" viewBox="0 0 120 120" role="img" aria-label="Thời gian theo chủ đề"><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="#e7e0d2" stroke-width="14"/>'+rings+'<text x="60" y="64" text-anchor="middle">'+esc(String(Math.round(total*100)/100))+'</text></svg><ul class="dash-legend">'+topics.map((t,i)=>'<li><span class="dash-swatch" style="background:'+colors[i%colors.length]+'"></span><span>'+esc(t.name)+'</span><strong>'+esc(metricValue(t.minutes,' phút'))+'</strong></li>').join('')+'</ul></div>';
-}
-function dayChart(days){
- if(!days?.length||!days.some(d=>(d.visible_minutes||0)>0||(d.active_minutes||0)>0))return empty('Chưa đủ dữ liệu');
- const max=Math.max(...days.flatMap(d=>[d.visible_minutes||0,d.active_minutes||0]),0.1);
- const w=Math.max(560,days.length*72),h=188,pad=28,base=h-36;
- const slot=(w-pad*2)/days.length;
- const step=days.length>16?5:days.length>8?2:1;
- const bars=days.map((d,i)=>{
-  const x=pad+i*slot;
-  const vh=((d.visible_minutes||0)/max)*(base-16);
-  const ah=((d.active_minutes||0)/max)*(base-16);
-  const label=d.date.slice(5).replace('-','/');
-  const show=i===0||i===days.length-1||i%step===0;
-  return '<rect x="'+(x+6)+'" y="'+(base-vh)+'" width="'+Math.max(10,slot*0.32)+'" height="'+vh+'" rx="3" fill="#c5d7b4"/><rect x="'+(x+8+slot*0.32)+'" y="'+(base-ah)+'" width="'+Math.max(10,slot*0.32)+'" height="'+ah+'" rx="3" fill="#2b745e"/>'+(show?'<text class="dash-axis" x="'+(x+slot/2)+'" y="'+(h-10)+'" text-anchor="middle">'+esc(label)+'</text>':'');
- }).join('');
- return '<div class="dash-chart-scroll"><svg class="dash-bars" style="min-width:'+w+'px" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Thời gian theo ngày"><line x1="'+pad+'" y1="'+base+'" x2="'+(w-pad)+'" y2="'+base+'" stroke="#d7d0c1"/>'+bars+'</svg></div><div class="dash-legend-row"><span><i class="dash-swatch visible"></i>Hiện trên app</span><span><i class="dash-swatch active"></i>Chủ động</span></div>';
+ return '<svg class="dash-week" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Phút theo thứ">'+bars+'<line x1="'+padL+'" y1="'+(padT+innerH)+'" x2="'+(w-8)+'" y2="'+(padT+innerH)+'" stroke="#d7d0c1"/></svg><div class="dash-legend-row"><span><i class="dash-swatch visible"></i>visible</span><span><i class="dash-swatch active"></i>active</span></div>';
 }
 function funnelViz(funnel){
- const steps=[['Đã vào',funnel?.visited],['Ngày hoạt động',funnel?.active],['Tài liệu',funnel?.meaningful],['Tiến triển',funnel?.outcome]];
- if(steps.every(([,val])=>val==null))return empty('Chưa đủ dữ liệu');
- return '<div class="dash-funnel">'+steps.map(([label,val],i)=>'<div class="dash-funnel-step" style="width:'+(100-i*14)+'%"><strong>'+esc(dashNum(val))+'</strong><span>'+esc(label)+'</span></div>').join('')+'</div>';
+ const steps=[['visited','Đã vào app',funnel?.visited],['active','Có ngày hoạt động',funnel?.active],['meaningful','Tài liệu có ý nghĩa',funnel?.meaningful],['outcome','Có tiến triển',funnel?.outcome]];
+ if(steps.every(([, ,val])=>val==null))return empty('Chưa đủ dữ liệu');
+ return '<div class="dash-funnel">'+steps.map(([id,label,val],i)=>{
+  const prev=i?steps[i-1][2]:null;
+  const rate=i===0||val==null||prev==null?null:!prev?0:Math.round(100*Number(val)/Number(prev));
+  const width=100-i*16;
+  return '<div class="dash-funnel-row"><div class="dash-funnel-bar" style="width:'+width+'%"><code>'+esc(id)+'</code><strong>'+esc(val==null?'—':String(val))+'</strong><span>'+esc(label)+'</span></div>'+(i?'<small>conv '+esc(rate==null?'—':rate+'%')+'</small>':'')+'</div>';
+ }).join('')+'</div>';
 }
-function hBars(rows,suffix=''){
+function rankBars(rows,suffix=''){
  if(!rows?.length)return empty('Chưa đủ dữ liệu');
- const max=Math.max(...rows.map(r=>r.value||0),0.1);
- return '<div class="dash-hbars">'+rows.map(r=>'<div class="dash-hbar"><span>'+esc(r.label)+'</span><div class="chart-track"><span class="sage" style="width:'+Math.max(4,(r.value||0)/max*100)+'%"></span></div><strong>'+esc(metricValue(r.value,suffix))+'</strong></div>').join('')+'</div>';
+ const total=rows.reduce((n,r)=>n+(Number(r.value)||0),0);
+ const max=Math.max(...rows.map(r=>Number(r.value)||0),0.1);
+ return '<div class="dash-hbars">'+rows.map(r=>{
+  const value=Number(r.value)||0;
+  const share=shareOf(value,total);
+  return '<div class="dash-hbar"><span>'+esc(r.label)+'</span><div class="chart-track"><span style="width:'+Math.max(value?3:0,value/max*100)+'%"></span></div><strong>'+esc(fmt(r.value,suffix))+'</strong><small>'+esc(share==null?'—':share+'%')+'</small></div>';
+ }).join('')+'</div>';
 }
 function pillarBars(pillars){
  if(!pillars?.length)return empty('Chưa đủ dữ liệu');
  const max=Math.max(...pillars.flatMap(p=>[p.explored||0,p.prepared||0]),1);
- return '<div class="dash-pillars">'+pillars.map(p=>'<div class="dash-pillar"><h3>'+esc(p.name)+'</h3><div class="dash-pillar-bars"><span>Tìm hiểu</span><div class="chart-track"><span class="sage" style="width:'+Math.max(p.explored?6:0,(p.explored||0)/max*100)+'%"></span></div><strong>'+esc(metricValue(p.explored))+'</strong><span>Kết quả</span><div class="chart-track"><span class="honey" style="width:'+Math.max(p.prepared?6:0,(p.prepared||0)/max*100)+'%"></span></div><strong>'+esc(metricValue(p.prepared))+'</strong></div></div>').join('')+'</div>';
+ const h=188,padL=8,padB=36,padT=8,w=560,innerH=h-padT-padB,slot=(w-padL)/pillars.length;
+ const bars=pillars.map((p,i)=>{
+  const x=padL+i*slot;
+  const eH=((p.explored||0)/max)*innerH;
+  const rH=((p.prepared||0)/max)*innerH;
+  const bw=Math.max(8,slot*0.22);
+  return '<g><title>'+esc(p.name+' explored '+(p.explored??'null')+' prepared '+(p.prepared??'null'))+'</title><rect x="'+(x+slot*0.22)+'" y="'+(padT+innerH-eH)+'" width="'+bw+'" height="'+eH+'" fill="#2b745e"/><rect x="'+(x+slot*0.48)+'" y="'+(padT+innerH-rH)+'" width="'+bw+'" height="'+rH+'" fill="#7a8b84"/><text class="dash-axis" x="'+(x+slot/2)+'" y="'+(h-16)+'" text-anchor="middle">'+esc(String(p.id))+'</text></g>';
+ }).join('');
+ return '<svg class="dash-pillar-svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="explored vs prepared theo trụ cột">'+bars+'<line x1="'+padL+'" y1="'+(padT+innerH)+'" x2="'+w+'" y2="'+(padT+innerH)+'" stroke="#d7d0c1"/></svg><div class="dash-legend-row"><span><i class="dash-swatch active"></i>explored</span><span><i class="dash-swatch muted"></i>prepared</span></div><table class="dash-plain"><thead><tr><th>pillar</th><th>explored</th><th>prepared</th><th>next</th></tr></thead><tbody>'+pillars.map(p=>'<tr><td>'+esc(String(p.id)+'. '+p.name)+'</td><td>'+esc(fmt(p.explored))+'</td><td>'+esc(fmt(p.prepared))+'</td><td>'+esc(p.next||'')+'</td></tr>').join('')+'</tbody></table>';
 }
-function placeChips(summary){
+function placeTable(summary){
  const cityName=id=>String(id).includes(':')?String(id).split(':').slice(1).join(':'):id;
- const groups=[['Tiểu bang',summary?.places?.states||[]],['Thành phố',(summary?.places?.cities||[]).map(cityName)],['So sánh',(summary?.places?.compared||[]).map(cityName)]];
+ const groups=[['states',summary?.places?.states||[]],['cities_explored',(summary?.places?.cities||[]).map(cityName)],['cities_compared',(summary?.places?.compared||[]).map(cityName)]];
  if(groups.every(([,items])=>!items.length))return empty('Chưa đủ dữ liệu');
- return groups.map(([label,items])=>'<div class="dash-chip-group"><h3>'+esc(label)+'</h3><div class="dash-chips">'+(items.length?items.map(item=>'<span class="dash-chip">'+esc(item)+'</span>').join(''):'<span class="dash-chip muted">Chưa đủ dữ liệu</span>')+'</div></div>').join('');
+ return '<table class="dash-plain"><thead><tr><th>set</th><th>n</th><th>values</th></tr></thead><tbody>'+groups.map(([label,items])=>'<tr><td><code>'+esc(label)+'</code></td><td>'+items.length+'</td><td>'+esc(items.length?items.join(', '):'∅')+'</td></tr>').join('')+'</tbody></table>';
 }
-function outcomeTimeline(outcomes){
- if(!outcomes?.length)return empty('Chưa đủ dữ liệu');
- return '<ol class="dash-timeline">'+outcomes.map(o=>'<li><strong>'+esc(o.label)+'</strong><span>'+esc(o.at?new Date(o.at).toLocaleString('vi-VN'):'')+'</span></li>').join('')+'</ol>';
+function outcomePanel(outcomes,tz=REPORT_TZ){
+ const kinds=[['save','Đã lưu'],['compare','So sánh'],['learn','Đã mở trang']];
+ const counts=Object.fromEntries(kinds.map(([id])=>[id,0]));
+ for(const o of outcomes||[])if(counts[o.kind]!=null)counts[o.kind]+=1;
+ const max=Math.max(...Object.values(counts),1);
+ const bars='<div class="dash-hbars">'+kinds.map(([id,label])=>'<div class="dash-hbar"><span>'+esc(id)+'</span><div class="chart-track"><span style="width:'+Math.max(counts[id]?3:0,counts[id]/max*100)+'%"></span></div><strong>'+esc(String(counts[id]))+'</strong><small>'+esc(label)+'</small></div>').join('')+'</div>';
+ if(!outcomes?.length)return bars+empty('Chưa có progress_outcomes trong kỳ.');
+ return bars+'<table class="dash-plain"><thead><tr><th>at</th><th>kind</th><th>object</th><th>label</th></tr></thead><tbody>'+outcomes.map(o=>'<tr><td>'+esc(o.at?new Date(o.at).toLocaleString('vi-VN',{timeZone:tz}):'')+'</td><td><code>'+esc(o.kind)+'</code></td><td><code>'+esc(o.object||'')+'</code></td><td>'+esc(o.label)+'</td></tr>').join('')+'</tbody></table>';
 }
-function topicChart(topics){
- return topicDonut(topics);
+function metricCatalog(summary,account){
+ const family=summary?.family||{};
+ const coverage=summary?.coverage||{};
+ const idle=idleMinutes(family);
+ const rows=[
+  ['coverage.status',coverage.status,''],
+  ['coverage.consent',coverage.consent,''],
+  ['coverage.events',coverage.events,'events'],
+  ['coverage.gaps',coverage.gaps,'events'],
+  ['coverage.rejected',coverage.rejected,''],
+  ['coverage.duplicates',coverage.duplicates,''],
+  ['enough',summary?.enough,'bool'],
+  ['family.visible_minutes',family.visible_minutes,'min'],
+  ['family.active_minutes',family.active_minutes,'min'],
+  ['family.idle_minutes',idle,'min · visible − active'],
+  ['family.active_proportion',family.active_proportion,'%'],
+  ['family.active_days',family.active_days,'days'],
+  ['family.engaged_sessions',family.engaged_sessions,'sessions'],
+  ['family.meaningful_resources',family.meaningful_resources,'resources'],
+  ['family.topics_explored',family.topics_explored,'topics'],
+  ['family.cities_explored',family.cities_explored,'cities'],
+  ['family.cities_compared',family.cities_compared,'cities'],
+  ['family.saved_resources',family.saved_resources,'resources'],
+  ['family.progress_outcomes',family.progress_outcomes,'outcomes'],
+  ['family.search_count',family.search_count,'searches'],
+  ['family.search_empty_rate',family.search_empty_rate,'%'],
+  ['family.external_opens',family.external_opens,'opens'],
+  ['family.external_hosts',family.external_hosts,'hosts'],
+  ['family.external_minutes',family.external_minutes,'min'],
+  ['portfolio.fmwp',summary?.portfolio?.fmwp,''],
+  ['portfolio.fmwp_rate',summary?.portfolio?.fmwp_rate,'%'],
+  ['quiz_count',account?.quiz_count??0,'answers'],
+  ['window',summary?.window?.label||summary?.period,''],
+  ['timezone',summary?.timezone,''],
+  ['metric_definition_version',summary?.metric_definition_version,''],
+  ['tracking_config_version',summary?.tracking_config_version,''],
+  ['calculated_at',summary?.calculated_at,'']
+ ];
+ return '<div class="table-scroll"><table class="dash-metric-table"><thead><tr><th>metric</th><th>value</th><th>unit / note</th></tr></thead><tbody>'+rows.map(([k,v,note])=>'<tr><td><code>'+esc(k)+'</code></td><td>'+esc(v==null?'null':String(v))+'</td><td>'+esc(note)+'</td></tr>').join('')+'</tbody></table></div>';
 }
-function kpiTile(label,value,tone){
- return '<div class="dash-kpi '+tone+'"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+function scoreTable(title,rows){
+ return '<table class="dash-score"><caption>'+esc(title)+'</caption><tbody>'+rows.map(([k,v,u])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v==null?'—':String(v))+'</td><td>'+esc(u||'')+'</td></tr>').join('')+'</tbody></table>';
 }
 function memberQuizCard(account){
  const items=memberQuizFor===account?.id?memberQuiz:[];
@@ -925,23 +1046,65 @@ function monitorPage(){
   const list=accountRows.length?'<div class="dash-accounts">'+accountRows.map(row=>{
    const mins=row.summary?.family?.active_minutes;
    const width=mins==null?0:Math.max(6,mins/maxActive*100);
-   return '<button class="dash-account" data-action="monitor-account:'+row.id+'"><div><h3>'+esc(row.name)+'</h3><p>'+esc(row.email||'')+'</p><p>'+esc(row.consent?'Đã đồng ý':'Chưa đồng ý')+' · '+esc(metricValue(mins,' phút'))+' · '+esc(String(row.quiz_count||0))+' câu hỏi</p><div class="chart-track"><span class="sage" style="width:'+width+'%"></span></div></div></button>';
+   return '<button class="dash-account" data-action="monitor-account:'+row.id+'"><div><h3>'+esc(row.name)+'</h3><p>'+esc(row.email||'')+'</p><p>'+esc(metricValue(mins,' phút'))+' · '+esc(String(row.quiz_count||0))+' câu hỏi</p><div class="chart-track"><span style="width:'+width+'%"></span></div></div></button>';
   }).join('')+'</div>':empty(monitorLoading?'Đang tải thành viên…':'Chưa có tài khoản gia đình.');
-  const cohort='<div class="dash-kpis">'+kpiTile('Tài khoản',metricValue(data?.enrolled),'sage')+kpiTile('Đã đồng ý',metricValue(data?.consented),'honey')+kpiTile('Có tiến triển',metricValue(data?.fmwp),'lilac')+kpiTile('Tỷ lệ tiến triển',data?.fmwp_rate==null?'Chưa đủ dữ liệu':data.fmwp_rate+'%','sky')+'</div>';
+  const cohort=card(scoreTable('cohort',[
+   ['enrolled',data?.enrolled,'accounts'],
+   ['observed',data?.observed,'accounts'],
+   ['fmwp',data?.fmwp,'accounts'],
+   ['fmwp_rate',data?.fmwp_rate==null?null:data.fmwp_rate+'%','']
+  ]));
   return pageHead('Phân tích','Chọn một thành viên để xem mức dùng, rồi câu hỏi và câu trả lời. Không xếp hạng gia đình.')+cohort+card('<div class="dash-card-head"><h2>Thành viên</h2><p>Không xếp hạng gia đình</p></div>'+list);
  }
- const toolbar=card('<div class="dash-toolbar"><div><span class="dash-status '+(coverage?.status==='observed'?'ok':coverage?.consent==='off'?'off':'wait')+'">'+esc(coverageLabel(coverage))+'</span><p>'+esc(summary?.window?.label||(monitorPeriod==='all'?'Từ đầu':monitorPeriod+' ngày gần nhất'))+'</p></div>'+periodBar+consentBar+'</div>');
- const kpis='<div class="dash-hero">'+donutChart(family?.active_proportion,'Chủ động')+'<div class="dash-kpis four">'+kpiTile('Hiện trên app',metricValue(family?.visible_minutes,' phút'),'sage')+kpiTile('Thời gian chủ động',metricValue(family?.active_minutes,' phút'),'honey')+kpiTile('Ngày hoạt động',metricValue(family?.active_days),'lilac')+kpiTile('Kết quả tiến triển',metricValue(family?.progress_outcomes),'peach')+'</div></div>';
- const extras='<div class="dash-kpis">'+kpiTile('Phiên gắn kết',metricValue(family?.engaged_sessions),'sage')+kpiTile('Tài liệu đã tìm hiểu',metricValue(family?.meaningful_resources),'honey')+kpiTile('Chủ đề đã mở',metricValue(family?.topics_explored),'sky')+kpiTile('Thành phố đã tìm hiểu',metricValue(family?.cities_explored),'lilac')+kpiTile('Đã lưu',metricValue(family?.saved_resources),'peach')+kpiTile('Tìm kiếm trống',family?.search_empty_rate==null?'Chưa đủ dữ liệu':family.search_empty_rate+'%','sage')+'</div>';
- const days=card('<div class="dash-card-head"><h2>Thời gian theo ngày</h2></div>'+dayChart(summary?.days));
- const funnelCard=card('<div class="dash-card-head"><h2>Phễu sử dụng</h2></div>'+funnelViz(summary?.funnel));
- const topics=card('<div class="dash-card-head"><h2>Chủ đề</h2></div>'+topicDonut(summary?.topics));
- const pillars=card('<div class="dash-card-head"><h2>Năm trụ cột</h2></div>'+pillarBars(summary?.pillars));
- const places=card('<div class="dash-card-head"><h2>Nơi đã mở</h2></div>'+placeChips(summary));
- const outcomes=card('<div class="dash-card-head"><h2>Tiến triển</h2></div>'+outcomeTimeline(summary?.outcomes));
+ const idle=idleMinutes(family);
+ const fmwp=(coverage?.consent==='granted'&&(family?.progress_outcomes||0)>0)?1:0;
+ const windowNote=[summary?.window?.label||(monitorPeriod==='all'?'Từ đầu':monitorPeriod+' ngày gần nhất'),summary?.timezone||REPORT_TZ,'v'+(summary?.metric_definition_version||1)].join(' · ');
+ const toolbar=card('<div class="dash-toolbar"><div><p class="dash-status-text">'+esc(coverageLabel(coverage))+' · '+esc(windowNote)+'</p></div>'+periodBar+consentBar+'</div>');
+ const scores=card('<div class="dash-scores">'+
+  scoreTable('coverage',[
+   ['status',coverage?.status,''],
+   ['events',coverage?.events,''],
+   ['gaps',coverage?.gaps,''],
+   ['rejected',coverage?.rejected,''],
+   ['duplicates',coverage?.duplicates,''],
+   ['enough',summary?.enough,''],
+   ['fmwp',fmwp,'']
+  ])+
+  scoreTable('time',[
+   ['visible_minutes',family?.visible_minutes,'min'],
+   ['active_minutes',family?.active_minutes,'min'],
+   ['idle_minutes',idle,'min'],
+   ['active_proportion',family?.active_proportion==null?null:family.active_proportion+'%',''],
+   ['active_days',family?.active_days,'days'],
+   ['engaged_sessions',family?.engaged_sessions,'']
+  ])+
+  scoreTable('exploration',[
+   ['meaningful_resources',family?.meaningful_resources,''],
+   ['topics_explored',family?.topics_explored,''],
+   ['cities_explored',family?.cities_explored,''],
+   ['cities_compared',family?.cities_compared,''],
+   ['saved_resources',family?.saved_resources,''],
+   ['progress_outcomes',family?.progress_outcomes,''],
+   ['search_count',family?.search_count,''],
+   ['search_empty_rate',family?.search_empty_rate==null?null:family.search_empty_rate+'%',''],
+   ['external_opens',family?.external_opens,''],
+   ['external_hosts',family?.external_hosts,''],
+   ['external_minutes',family?.external_minutes,'min'],
+   ['quiz_count',account.quiz_count||0,'']
+  ])+
+ '</div>'+compositionBar(family));
+ const days=card('<div class="dash-card-head"><h2>Thời gian theo ngày</h2><p>stacked bars: active_minutes + idle_minutes (= visible − active), kèm cumulative</p></div>'+stackedDayChart(summary?.days));
+ const grain=card('<div class="dash-card-head"><h2>Daily grain</h2><p>scheduler 24h · America/Chicago · một hàng / ngày</p></div>'+dailyGrainTable(memberDailyFor===account.id?memberDaily:[]));
+ const week=card('<div class="dash-card-head"><h2>Theo thứ</h2><p>Tổng visible vs active trong kỳ</p></div>'+weekdayBars(summary?.days));
+ const funnelCard=card('<div class="dash-card-head"><h2>Phễu 0/1</h2><p>visited → active → meaningful → outcome</p></div>'+funnelViz(summary?.funnel));
+ const topics=card('<div class="dash-card-head"><h2>Chủ đề</h2><p>active_minutes theo topic_id</p></div>'+rankBars((summary?.topics||[]).map(t=>({label:(t.id||'')+' · '+t.name,value:t.minutes})),' phút'));
+ const pillars=card('<div class="dash-card-head"><h2>Năm trụ cột</h2><p>explored vs prepared</p></div>'+pillarBars(summary?.pillars));
+ const places=card('<div class="dash-card-head"><h2>Nơi đã mở</h2><p>states · cities_explored · cities_compared</p></div>'+placeTable(summary));
+ const outcomes=card('<div class="dash-card-head"><h2>progress_outcomes</h2><p>kind: save · compare · learn</p></div>'+outcomePanel(summary?.outcomes,summary?.timezone));
  const routeNames={home:'Bản đồ',city:'Thành phố',section:'Chủ đề',housing:'Nhà ở',cars:'Xe',school:'Trường',resource:'Bài đọc',compare:'So sánh',journey:'Kiến thức',backpack:'Hành trang',quiz:'Câu hỏi'};
- const routes=card('<div class="dash-card-head"><h2>Trang đã mở</h2></div>'+hBars((summary?.routes||[]).map(r=>({label:routeNames[r.id]||r.id,value:r.count}))));
- return pageNav(account.name)+pageHead('Phân tích · '+account.name,esc(account.email||'')+' · mức dùng, rồi câu hỏi và câu trả lời của thành viên này.')+toolbar+kpis+extras+days+grid(funnelCard+topics,2,'mentor-grid')+grid(pillars+places,2,'mentor-grid')+grid(outcomes+routes,2,'mentor-grid')+memberQuizCard(account);
+ const routes=card('<div class="dash-card-head"><h2>route_viewed</h2><p>count và share</p></div>'+rankBars((summary?.routes||[]).map(r=>({label:(r.id||'')+' · '+(routeNames[r.id]||r.id),value:r.count}))));
+ const catalog=card('<div class="dash-card-head"><h2>Bảng metric</h2><p>Mọi field family / coverage / portfolio</p></div>'+metricCatalog(summary,account));
+ return pageNav(account.name)+pageHead('Phân tích · '+account.name,esc(account.email||'')+' · workspace '+esc(account.workspace_id||''))+toolbar+scores+days+grain+grid(week+funnelCard,2,'mentor-grid')+grid(topics+routes,2,'mentor-grid')+grid(pillars+places,2,'mentor-grid')+outcomes+catalog+memberQuizCard(account);
 }
 function authErrorText(code){
  if(code==='name')return 'Cần tên gia đình.';
@@ -955,12 +1118,12 @@ function authErrorText(code){
 function loginPage(){
  if(currentUser())return accountPage();
  const registerMode=authMode==='register';
- return pageHead(registerMode?'Tạo tài khoản':'Đăng nhập','Gia đình đăng nhập để gắn số liệu theo dõi với tài khoản. Admin đăng nhập để dùng ứng dụng và mở tab Phân tích.')+card('<form class="auth-form" data-auth-form="'+(registerMode?'register':'login')+'">'+(registerMode?'<label>Tên gia đình<input id="auth-name" name="name" autocomplete="name" required></label>':'')+'<label>Email<input id="auth-email" name="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="'+(registerMode?'new-password':'current-password')+'" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row">'+button(registerMode?'Tạo tài khoản':'Đăng nhập',registerMode?'auth-register':'auth-login','primary','type="button"')+button(registerMode?'Đã có tài khoản':'Tạo tài khoản',registerMode?'auth-mode:login':'auth-mode:register','secondary','type="button"')+'</div></form>');
+ return pageHead(registerMode?'Tạo tài khoản':'Đăng nhập','Gia đình đăng nhập để gắn nhật ký dùng ứng dụng với tài khoản. Admin đăng nhập để dùng ứng dụng và mở tab Phân tích.')+card('<form class="auth-form" data-auth-form="'+(registerMode?'register':'login')+'">'+(registerMode?'<label>Tên gia đình<input id="auth-name" name="name" autocomplete="name" required></label>':'')+'<label>Email<input id="auth-email" name="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="'+(registerMode?'new-password':'current-password')+'" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row">'+button(registerMode?'Tạo tài khoản':'Đăng nhập',registerMode?'auth-register':'auth-login','primary','type="button"')+button(registerMode?'Đã có tài khoản':'Tạo tài khoản',registerMode?'auth-mode:login':'auth-mode:register','secondary','type="button"')+'</div></form>');
 }
 function accountPage(){
  const user=currentUser();
  if(!user)return loginPage();
- return pageHead('Tài khoản',isAdminUser()?'Tài khoản admin dùng ứng dụng như gia đình, thêm tab Phân tích.':'Tài khoản gia đình gắn với số liệu theo dõi khi bạn đồng ý.')+card('<div class="goal-row">'+mascot('avatar')+'<div><h3>'+esc(user.name)+'</h3><p>'+esc(user.email)+'</p><p>'+esc(isAdminUser()?'Admin':'Gia đình')+'</p></div></div><p>'+(user.role==='family'?(consentGranted()?'Theo dõi đang bật cho tài khoản này.':'Theo dõi đang tắt. Bạn có thể đồng ý trên banner.'):'Admin không tính vào số liệu học của gia đình.')+'</p><div class="button-row">'+(isAdminUser()?button('Phân tích','nav:monitor','primary'):'')+button('Đăng xuất','auth-logout','secondary')+'</div>');
+ return pageHead('Tài khoản',isAdminUser()?'Tài khoản admin dùng ứng dụng như gia đình, thêm tab Phân tích.':'Tài khoản gia đình gắn với nhật ký dùng ứng dụng.')+card('<div class="goal-row">'+mascot('avatar')+'<div><h3>'+esc(user.name)+'</h3><p>'+esc(user.email)+'</p><p>'+esc(isAdminUser()?'Admin':'Gia đình')+'</p></div></div><p>'+(user.role==='family'?'Mức dùng được ghi cho tài khoản này.':'Admin không tính vào số liệu học của gia đình.')+'</p><div class="button-row">'+(isAdminUser()?button('Phân tích','nav:monitor','primary'):'')+button('Đăng xuất','auth-logout','secondary')+'</div>');
 }
 function view(){
  if(state.route==='home'||state.route==='states')return home();
@@ -1002,7 +1165,7 @@ function bindMap(){
 export function render(){byId('app').innerHTML=shell(view());bindMap();document.querySelectorAll?.('.dash-chart-scroll').forEach(el=>{el.scrollLeft=el.scrollWidth});if(quizBlocking)renderQuizDialog()}
 function navigate(route){
  if(quizBlocking&&!quizAllowNav)return;
- if(!quizAllowNav&&quizShouldAsk({learner:quizLearner()&&quizGate,fromRoute:state.route,dest:route,pagesSinceAsk:quizPagesSinceAsk,lastAskAt:quizLastAskAt,askedOnce:quizAskedOnce,questionReady:!!quizQuestion})&&String(route)!==hashFor()&&String(route)!==state.route){
+ if(!quizAllowNav&&quizShouldAsk({learner:quizLearner()&&quizGate,fromRoute:state.route,dest:route,pagesSinceAsk:quizPagesSinceAsk,lastAskAt:quizLastAskAt,askedOnce:quizAskedOnce})&&String(route)!==hashFor()&&String(route)!==state.route){
   quizPendingRoute=route;
   openQuizPopup();
   return;
@@ -1030,7 +1193,7 @@ function navigate(route){
   saveQuizPace();
   prefetchQuiz();
  }
- if(state.route==='monitor'){loadMonitor();if(monitorAccount)loadMemberQuiz()}
+ if(state.route==='monitor'){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}
  if(state.route==='quiz')loadQuiz();
 }
 function toast(text){clearTimeout(timer);let t=byId('toast');t.textContent=text;t.classList.add('visible');timer=setTimeout(()=>t.classList.remove('visible'),2600);}
@@ -1053,17 +1216,25 @@ function action(a){
  if(name==='save-resource'){const title=state.articleTitle;state.saved.set('resource:'+title,{key:'resource:'+title,kind:'resource',name:title});analytics.save('resource:'+title,true);toast('Đã lưu tài liệu trong phiên mẫu.');return}
  if(name==='unsave'){state.saved.delete(value);analytics.save(value,false);render();return}
  if(name==='toggle-compare'){let idx=state.comparison.findIndex(x=>x.state===state.selectedState&&x.name===state.selectedCity);if(idx>=0)state.comparison.splice(idx,1);else if(state.comparison.length<3)state.comparison.push({name:state.selectedCity,state:state.selectedState});else toast('Chọn tối đa 3 thành phố.');analytics.compare(state.comparison.map(c=>c.state+':'+c.name));render();return}
- if(name==='consent-yes'){analytics.grant(true);return}
- if(name==='consent-no'){analytics.grant(false);return}
  if(name==='monitor-period'){monitorPeriod=value||'7';loadMonitor();return}
- if(name==='monitor-refresh'){loadMonitor();return}
- if(name==='monitor-account'){monitorAccount=value;memberQuiz=[];memberQuizFor='';navigate('monitor');loadMemberQuiz();return}
- if(name==='monitor-back'){monitorAccount='';memberQuiz=[];memberQuizFor='';navigate('monitor');return}
+ if(name==='monitor-refresh'){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}return}
+ if(name==='monitor-account'){monitorAccount=value;memberQuiz=[];memberQuizFor='';memberDaily=[];memberDailyFor='';navigate('monitor');loadMemberQuiz();loadMemberDaily();return}
+ if(name==='monitor-back'){monitorAccount='';memberQuiz=[];memberQuizFor='';memberDaily=[];memberDailyFor='';navigate('monitor');return}
+ if(name==='viewer-close'){analytics.closeViewer();return}
+ if(name==='viewer-newtab'){analytics.openViewerTab();return}
  if(name==='auth-mode'){authMode=value==='register'?'register':'login';authError='';render();return}
  if(name==='auth-login'){submitAuth('login');return}
  if(name==='auth-register'){submitAuth('register');return}
  if(name==='auth-logout'){submitLogout();return}
  if(name==='start-journey'){state.journeyStarted=true;saveJourney();render();toast('Hành trình đã bắt đầu. Chọn một thành phố trên bản đồ.');return}
+ if(name==='home-step'){
+  const map=()=>document.querySelector?.('hello-america-map')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(value==='map'){if(!state.journeyStarted){state.journeyStarted=true;saveJourney();render();toast('Hành trình đã bắt đầu. Chọn một thành phố trên bản đồ.');}map();return}
+  if(value==='city'){if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else map();return}
+  if(value==='stops'){const next=nextStop();if(next)navigate(next.action);else if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else map();return}
+  if(value==='learn'){navigate('journey');return}
+  return;
+ }
  if(name==='mission'){let i=Number(value);state.completed.has(i)?state.completed.delete(i):state.completed.add(i);render();return}
  if(name==='choice'){state.choice=Number(value);render();return}
  if(name==='quiz-choice'){quizChoice=Number(value);if(quizBlocking)renderQuizDialog();else render();saveQuizAnswer();return}
@@ -1083,12 +1254,6 @@ function kitAction(kind,detail){
  const actionName=detail.action,value=String(detail.value||'');
  if(actionName==='roadmap-step'){
   const [road,step]=value.split(':');
-  if(road==='home-road'){
-   if(step==='map'){navigate('home');return}
-   if(step==='city'){if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else navigate('home');return}
-   if(step==='stops'){const next=nextStop();if(next)navigate(next.action);else if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else navigate('home');return}
-   if(step==='learn'){navigate('journey');return}
-  }
   if(road==='city-stops'&&chapters.some(ch=>ch.id===step)&&state.cityChosen){navigate('section:'+state.selectedState+':'+state.selectedCity+':'+step);return}
  }
  if(actionName==='open'){
@@ -1117,7 +1282,7 @@ function kitAction(kind,detail){
   render();
  }
 }
-document.addEventListener('click',e=>{const searchBtn=e.target.closest('.search-results [data-action]');if(searchBtn)analytics.searchSelect(searchBtn.dataset.action);const b=e.target.closest('[data-nav],[data-action]');if(b){if(b.dataset.nav){const dest=b.dataset.nav;if(['career','education','living','english','finance'].includes(dest)){needCity(dest);return}if(dest==='states'){navigate('home');return}if(dest==='city'){if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else navigate('home');return}if(dest==='monitor'){monitorAccount='';memberQuiz=[];memberQuizFor=''}if(dest==='resource')state.articleTitle='Công việc trong nhà máy';navigate(dest)}else action(b.dataset.action)}else if(!e.target.closest('.search')){const el=byId('search-results');if(el)el.hidden=true}});
+document.addEventListener('click',e=>{const searchBtn=e.target.closest('.search-results [data-action]');if(searchBtn)analytics.searchSelect(searchBtn.dataset.action);const b=e.target.closest('[data-nav],[data-action]');if(b){if(b.dataset.nav){const dest=b.dataset.nav;if(['career','education','living','english','finance'].includes(dest)){needCity(dest);return}if(dest==='states'){navigate('home');return}if(dest==='city'){if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else navigate('home');return}if(dest==='monitor'){monitorAccount='';memberQuiz=[];memberQuizFor='';memberDaily=[];memberDailyFor=''}if(dest==='resource')state.articleTitle='Công việc trong nhà máy';navigate(dest)}else action(b.dataset.action)}else if(!e.target.closest('.search')){const el=byId('search-results');if(el)el.hidden=true}});
 document.addEventListener('change',e=>{if(e.target.id==='state-select'){state.selectedState=e.target.value;render()}});
 document.addEventListener('submit',e=>{
  const form=e.target.closest?.('[data-auth-form]');
@@ -1188,6 +1353,7 @@ async function loadQuiz(){
   const data=await fetch('/api/quiz/history',{credentials:'same-origin'}).then(r=>r.ok?r.json():{items:[]});
   quizHistory=data.items||[];
  }catch{quizHistory=[]}
+ if(!quizHistory.length&&currentUser()?.id)quizHistory=await localHistory({user_id:currentUser().id});
  quizLoaded=true;
  if(state.route==='quiz')render();
 }
@@ -1200,7 +1366,18 @@ async function loadMemberQuiz(){
   memberQuiz=data.items||[];
   memberQuizFor=monitorAccount;
  }catch{memberQuiz=[];memberQuizFor=monitorAccount}
+ if(!memberQuiz.length)memberQuiz=await localHistory({user_id:monitorAccount});
  memberQuizLoading=false;
+ if(state.route==='monitor')render();
+}
+async function loadMemberDaily(){
+ if(!isAdminUser()||!monitorAccount){memberDaily=[];memberDailyFor='';return}
+ if(memberDailyLoading)return;
+ memberDailyLoading=true;
+ const workspace_id=selectedAccount()?.workspace_id||('journey:'+monitorAccount);
+ try{memberDaily=await fetchDaily(workspace_id);memberDailyFor=monitorAccount}
+ catch{memberDaily=[];memberDailyFor=monitorAccount}
+ memberDailyLoading=false;
  if(state.route==='monitor')render();
 }
 function saveQuizPace(){
@@ -1215,14 +1392,20 @@ function loadQuizPace(){
   quizAskedOnce=!!data.askedOnce;
  }catch{}
 }
+function quizContext(){
+ return {city:state.cityChosen?state.selectedCity:'',state:state.cityChosen?state.selectedState:'',route:state.route,section:state.section,learned:[...state.learned].slice(0,12),document:quizDocumentText()};
+}
 async function prefetchQuiz(){
- if(!quizLearner()||quizQuestion||quizBusy||quizPrefetching||quizPagesSinceAsk<2)return;
+ if(!quizLearner()||quizQuestion||quizBusy||quizPrefetching)return;
  quizPrefetching=true;
  try{
-  const response=await fetch('/api/quiz/next',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({city:state.cityChosen?state.selectedCity:'',state:state.cityChosen?state.selectedState:'',route:state.route,section:state.section,learned:[...state.learned].slice(0,12),document:quizDocumentText()})});
+  const response=await fetch('/api/quiz/next',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(quizContext())});
   const data=await response.json().catch(()=>({}));
   if(response.ok&&data.question)quizQuestion=data.question;
- }catch{}
+  else quizQuestion=await nextLocalQuestion({user:currentUser(),context:quizContext(),history:quizHistory});
+ }catch{
+  quizQuestion=await nextLocalQuestion({user:currentUser(),context:quizContext(),history:quizHistory});
+ }
  quizPrefetching=false;
 }
 async function openQuizPopup(){
@@ -1247,38 +1430,53 @@ async function nextQuiz(){
  if(!quizLearner()){navigate('login');return}
  quizBusy=true;quizError='';quizChoice=null;if(quizBlocking)renderQuizDialog();else render();
  try{
-  const response=await fetch('/api/quiz/next',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({city:state.cityChosen?state.selectedCity:'',state:state.cityChosen?state.selectedState:'',route:state.route,section:state.section,learned:[...state.learned].slice(0,12),document:quizDocumentText()})});
+  const response=await fetch('/api/quiz/next',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(quizContext())});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||'quiz');
-  quizQuestion=data.question;
+  if(response.ok&&data.question)quizQuestion=data.question;
+  else quizQuestion=await nextLocalQuestion({user:currentUser(),context:quizContext(),history:quizHistory});
   quizLoaded=false;
   await loadQuiz();
- }catch{quizError='Chưa tạo được câu hỏi. Thử lại.';quizQuestion=null}
+ }catch{
+  quizQuestion=await nextLocalQuestion({user:currentUser(),context:quizContext(),history:quizHistory});
+ }
+ if(!quizQuestion)quizError='Chưa tạo được câu hỏi. Thử lại.';
  quizBusy=false;
  if(quizBlocking)renderQuizDialog();else render();
 }
 async function saveQuizAnswer(){
  if(quizBusy||!quizQuestion||quizChoice===null)return;
  quizBusy=true;quizError='';if(quizBlocking)renderQuizDialog();else render();
+ let saved=false;
  try{
   const response=await fetch('/api/quiz/answer',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({question_id:quizQuestion.id,choice_index:quizChoice})});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||'answer');
-  quizQuestion=null;quizChoice=null;quizLoaded=false;
-  await loadQuiz();
-  if(quizBlocking){
-   const next=quizPendingRoute;
-   quizBlocking=false;quizPendingRoute='';quizGate=false;
-   quizPagesSinceAsk=0;quizLastAskAt=Date.now();quizAskedOnce=true;saveQuizPace();
-   hideQuizDialog();
-   quizBusy=false;
-   if(next){quizAllowNav=true;navigate(next)}
-   else render();
-   return;
-  }
- }catch{quizError='Chưa lưu được câu trả lời.'}
+  saved=response.ok&&!data.error;
+ }catch{saved=false}
+ if(!saved){
+  const local=await saveLocalAnswer({user:currentUser(),question:quizQuestion,choice_index:quizChoice});
+  saved=!local.error;
+ }
+ if(!saved){
+  quizError='Chưa lưu được câu trả lời.';
+  quizBusy=false;
+  if(quizBlocking)renderQuizDialog();else render();
+  return;
+ }
+ quizQuestion=null;quizChoice=null;quizLoaded=false;
+ await loadQuiz();
+ if(quizBlocking){
+  const next=quizPendingRoute;
+  quizBlocking=false;quizPendingRoute='';quizGate=true;
+  quizPagesSinceAsk=0;quizLastAskAt=Date.now();quizAskedOnce=true;saveQuizPace();
+  hideQuizDialog();
+  quizBusy=false;
+  prefetchQuiz();
+  if(next){quizAllowNav=true;navigate(next)}
+  else render();
+  return;
+ }
  quizBusy=false;
- if(quizBlocking)renderQuizDialog();else render();
+ render();
 }
 function syncRoleToRoute(){
  state.role=isAdminUser()?'admin':'family';
@@ -1318,13 +1516,13 @@ loadSession().then(async user=>{
  await applyUser(user);
  render();
  if(quizLearnRoutes.has(state.route)&&quizLearner()){quizGate=true;if(!quizPagesSinceAsk){quizPagesSinceAsk=1;saveQuizPace()}prefetchQuiz()}
- if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount)loadMemberQuiz()}
+ if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}
  if(state.route==='quiz')loadQuiz();
 });
-if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount)loadMemberQuiz()}
+if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}
 if(state.route==='quiz')loadQuiz();
 if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){
- window.addEventListener('hashchange',()=>{if(quizBlocking){const next='#'+encodeURIComponent(hashFor());if(location.hash!==next)history.replaceState(null,'',next);return}applyHash();render();window.scrollTo({top:0,behavior:'instant'});const main=byId('main');if(main)main.focus({preventScroll:true});analytics.setContext(state);if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount)loadMemberQuiz()}if(state.route==='quiz')loadQuiz();});
+ window.addEventListener('hashchange',()=>{if(quizBlocking){const next='#'+encodeURIComponent(hashFor());if(location.hash!==next)history.replaceState(null,'',next);return}applyHash();render();window.scrollTo({top:0,behavior:'instant'});const main=byId('main');if(main)main.focus({preventScroll:true});analytics.setContext(state);if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}if(state.route==='quiz')loadQuiz();});
 }
 if(typeof document!=='undefined'){
  const quizDialog=byId('quiz-dialog');

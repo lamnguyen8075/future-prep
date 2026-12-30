@@ -1,4 +1,4 @@
-# Journey — Hello America!
+# Journey — Mít du ký
 
 Progress tracker for the Vietnamese-first family guide prototype. Update the status column as each screen or content item moves forward.
 
@@ -57,7 +57,7 @@ npm run build
 | Knowledge garden | `#journey` | Partial | Garden, timeline, and page count for the journey; progress stays for the browser session |
 | Admin analytics | `#monitor` | Partial | Admin-only member list; click a member to see usage charts, then that member’s questions and answers |
 | Sign in | `#login` | Done | Family and admin accounts; session cookie; profile button opens the account |
-| Journey questions | `#quiz` | Partial | Log of saved questions and answers; Mây asks a short question only at a pause after a few pages |
+| Journey questions | `#quiz` | Partial | Log of saved questions and answers; Mít asks a short question only at a pause after a few pages |
 | Graphics library | `#assets` | Done | Filter, preview, and download local assets |
 
 ## Topic content
@@ -145,7 +145,7 @@ Geography is labeled on each profile: ACS place for single cities, metro/CSA for
 | Accounts and consent | Partial | Family and admin sign-in; optional analytics consent; tracking stays off until the signed-in family agrees |
 | Persistence | Partial | MongoDB keeps users, sessions, profiles with metrics, analytics events, and quiz questions/answers; journey knowledge still stays in the browser session |
 | Admin analytics | Partial | `#monitor` lists family members, then shows that member’s consented usage and saved quiz questions and answers |
-| MiniMax | Partial | Server loads `MINIMAX_API_KEY` from `.env`; `/api/ai/status` reports only whether the key is configured; Mây asks from the viewed page at a calm pause, and `#quiz` keeps the answer log |
+| MiniMax | Partial | Server loads `MINIMAX_API_KEY` from `.env`; `/api/ai/status` reports only whether the key is configured; Mít asks from the viewed page at a calm pause, and `#quiz` keeps the answer log |
 | External resource viewer | Not started | Needs a normal-link fallback if a site blocks iframes |
 
 ## How to update this file
@@ -204,8 +204,8 @@ Geography is labeled on each profile: ACS place for single cities, metro/CSA for
 | 2026-12-28 | Family accounts | Added Tien, Tuan Le, and Lan Le family accounts, each tied to its own analytics workspace |
 | 2026-12-28 | Admin analytics | Replaced the mentor portal with an admin account that keeps family tabs and opens member usage plus quiz answers |
 | 2026-12-28 | Journey quiz popup | MiniMax questions now appear in a required popup, and `#quiz` is only the saved question and answer log |
-| 2026-12-28 | Mây quiz prompt | MiniMax now uses the Mây preparation and reflection prompt, reads the viewed page, and the Tuan family account was added |
-| 2026-12-28 | Gentle quiz pauses | Mây now asks only after a few pages, at a pause such as returning to the city, with a softer one-tap card |
+| 2026-12-28 | Mít quiz prompt | MiniMax now uses the Mít preparation and reflection prompt, reads the viewed page, and the Tuan family account was added |
+| 2026-12-28 | Gentle quiz pauses | Mít now asks only after a few pages, at a pause such as returning to the city, with a softer one-tap card |
 | 2026-12-28 | Journey UI kit | Home, city, stations, backpack, and knowledge now use the illustrated kit so the prep path feels like a guided game without scores or rankings |
 | 2026-12-28 | Career lists | Each Easy, Medium, and Hard group now holds about 20 city posts and scrolls up and down |
 | 2026-12-28 | Living commute and rentals | Car posts now scroll on the living page; commute uses separate public, vehicle, fee, and posting boxes; rental lists show at least 10 city posts in a scroller when public 2-bedroom posts under $2,000 exist |

@@ -1,4 +1,4 @@
-# Hello America! — illustrated web app starter
+# Mít du ký — illustrated web app starter
 
 A Vietnamese-first, desktop-oriented web app design system and runnable prototype for a family planning its move to the United States. The four concept screens share one design system while remaining separate views. All artwork is supplied locally, with no network-dependent images, CDNs, secret keys, or build dependencies.
 
@@ -31,7 +31,7 @@ Deploy the contents of `dist/` to a static host at its root URL. The repository 
 - **Topic reader** — sourced article, optional manufacturing question, keep private, share or skip. No correctness score.
 - **Backpack & future garden** — save resources and cities, complete personal goals and review progress in the current session.
 - **Admin analytics** — admin sign-in keeps the family tabs and adds Phân tích. The analytics tab lists members; opening a member shows usage, then that member’s questions and answers.
-- **Journey questions** — MiniMax, as Mây, asks one short question from the viewed page after a few stops, and only when the family pauses. `#quiz` lists saved questions and answers.
+- **Journey questions** — MiniMax, as Mít, asks one short question from the viewed page after a few stops, and only when the family pauses. `#quiz` lists saved questions and answers.
 - **Graphics library** — click “Thư viện đồ họa” in the sidebar to preview, filter and download individual assets.
 
 This is a **frontend starter, not a production immigration-information platform**. City and topic copy is summarized from official sources retrieved on 2026-12-26 and still needs local review before real-world use. The homepage map uses Natural Earth Admin 1 boundaries via the QGIS world map; city markers are approximate representative points, not address-level geocodes. See `src/map/SOURCES.md`. The app has no authenticated accounts, database, API key integration, real telemetry, production progress persistence, external iframe viewing, or live quiz generation. Shared/private responses exist only in the current browser session's in-memory state; refreshing resets them. A future backend must enforce permission and consent, especially for teenagers. External providers can prevent iframe embedding; the future resource viewer should support a normal link fallback.
@@ -51,8 +51,8 @@ hello-america/
     assets.js           Stable artwork path mappings
     map/                Interactive SVG map, geometry, and Natural Earth source notes
   public/assets/
-    brand/              Original wordmark variations
-    characters/         Mây transparent pose exports and reference crops
+    brand/              Mít du ký wordmark (otter, map, compass)
+    characters/         Mít transparent pose exports and reference crops
     icons/              Navigation, jobs, goals, quiz, mentor graphics
     scenes/             Landscape and full-width artwork, map illustration
     buildings/          Individual town landmark scene cutouts

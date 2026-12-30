@@ -23,6 +23,31 @@ test('consent off returns unavailable metrics rather than zero effort',()=>{
  assert.equal(summary.enough,false);
 });
 
+test('external viewer slices count as exploration time',()=>{
+ const ws={consent:true,events:[
+  {event_name:'route_viewed',occurred_at:'2026-12-28T18:00:00.000Z',view_id:'v1',context:{route_id:'section',topic_id:'jobs',resource_id:'section:TX:Houston:career'}},
+  {event_name:'external_link_opened',occurred_at:'2026-12-28T18:00:10.000Z',view_id:'v1',properties:{href_host:'www.bls.gov',viewer:'in_app'}},
+  {event_name:'time_slice',occurred_at:'2026-12-28T18:00:25.000Z',started_at:'2026-12-28T18:00:10.000Z',ended_at:'2026-12-28T18:00:25.000Z',view_id:'v2',properties:{kind:'external_viewer_visible',start_offset_ms:0,end_offset_ms:15000},context:{resource_id:'web:www.bls.gov',topic_id:'jobs',surface_type:'external_wrapper'}}
+ ]};
+ const summary=summarizeWorkspace(ws,{period:'all',now:Date.parse('2026-12-28T18:01:00.000Z')});
+ assert.equal(summary.family.external_opens,1);
+ assert.equal(summary.family.external_hosts,1);
+ assert.ok(summary.family.external_minutes>0);
+ assert.equal(summary.days.find(d=>d.date==='2026-12-28')?.external_minutes>0,true);
+});
+
+test('calendar day grain keeps Chicago date bounds',()=>{
+ const ws={consent:true,events:[
+  {event_name:'route_viewed',occurred_at:'2026-12-28T06:10:00.000Z'},
+  {event_name:'route_viewed',occurred_at:'2026-12-29T06:10:00.000Z'}
+ ]};
+ const day=summarizeWorkspace(ws,{day:'2026-12-28',now:Date.parse('2026-12-29T18:00:00Z')});
+ assert.equal(day.period,'2026-12-28');
+ assert.equal(day.coverage.events,1);
+ assert.equal(day.window.fromKey,'2026-12-28');
+ assert.equal(day.funnel.visited,1);
+});
+
 test('mentor and monitor routes stay out of family study context',()=>{
  assert.equal(routeContext({route:'monitor'}).excluded,true);
  assert.equal(routeContext({route:'mentor'}).excluded,true);

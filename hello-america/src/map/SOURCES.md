@@ -5,4 +5,4 @@
 - Natural Earth public-domain map data terms: https://www.naturalearthdata.com/about/terms-of-use/
 - Coordinates for shortlisted cities and metro clusters are approximate representative points, not address-level geocodes.
 - The six-state, 22-city/metro shortlist is the previously agreed Hello America starting catalog, not a verified livability ranking. Unhighlighted states are simply outside this initial research scope. No claims about jobs, costs, schools or immigration eligibility are made here.
-- State postcard art, the four Texas city illustrations, and the Mây mascot are reused from the earlier Hello America graphics kit. Other city cards use explicitly labeled state illustrations rather than pretending to depict a specific city.
+- State postcard art, the four Texas city illustrations, and the Mít mascot are reused from the earlier Hello America graphics kit. Other city cards use explicitly labeled state illustrations rather than pretending to depict a specific city.

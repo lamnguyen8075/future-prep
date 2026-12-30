@@ -337,5 +337,5 @@ export function createServer(base=root,{liveReload=false,dataDir=path.join(base,
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  loadEnv(path.join(root,'.env'));
- createServer(root,{liveReload:true}).listen(port,host,()=>console.log('Hello America! running at http://'+host+':'+port));
+ createServer(root,{liveReload:true}).listen(port,host,()=>console.log('Mít du ký running at http://'+host+':'+port));
 }

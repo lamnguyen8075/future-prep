@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "Hello America UI Kit",
+  "title": "Mít du ký UI Kit",
   "componentCount": 49,
   "categories": [
     "Foundation",
@@ -475,12 +475,12 @@
     {
       "id": "companion-note",
       "group": "Learn",
-      "name": "Mây companion note",
+      "name": "Mít companion note",
       "summary": "Friendly contextual guidance, with any of the original mascot poses.",
       "defaults": {
         "id": "may-tip",
         "pose": "thinking",
-        "title": "Mây nhắc bạn",
+        "title": "Mít nhắc bạn",
         "message": "Bạn không cần chọn ngay. Hãy ghi lại những điều quan trọng nhất cho gia đình.",
         "theme": "honey",
         "cta": "Ghi lại suy nghĩ"
@@ -490,7 +490,7 @@
     {
       "id": "faq-accordion",
       "group": "Learn",
-      "name": "Ask Mây accordion",
+      "name": "Ask Mít accordion",
       "summary": "Expandable practical questions with native details/summary.",
       "defaults": {
         "title": "Câu hỏi thường gặp",

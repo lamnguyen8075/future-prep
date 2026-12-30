@@ -1,7 +1,7 @@
-# Design system — Hello America!
+# Design system — Mít du ký
 
 ## Principles
-A warm watercolor travel-storybook, adult-friendly rather than a childish school game. The recurring companion Mây is a brown otter wearing a teal scarf and yellow travel bag. The art depicts places, activities and choices; the interface remains real selectable text and controls. All views share a cream paper background, forest-green navigation, readable dark text, illustrated iconography and rounded cards.
+A warm watercolor travel-storybook, adult-friendly rather than a childish school game. The recurring companion Mít is a brown otter wearing a teal scarf and yellow travel bag. The art depicts places, activities and choices; the interface remains real selectable text and controls. All views share a cream paper background, forest-green navigation, readable dark text, illustrated iconography and rounded cards.
 
 ## Foundation
 
@@ -36,7 +36,7 @@ Use system font fallbacks with Vietnamese glyph support. Headings use heavier we
 - Artwork: semantic image path helpers; transparent illustrated icons; rectangular scenes.
 - Topic tiles: visual, title and descriptive subtitle.
 - Postcards: artwork separated from HTML city/state labels. Selected state has a green outline.
-- Companion card: interchangeable Mây pose and simple contextual next action.
+- Companion card: interchangeable Mít pose and simple contextual next action.
 - Reader: heading, English keyword, original art, structured topic rows, verification note.
 - Discovery moment: separate illustration and optional question. Choices use art + real HTML text. Private/share/skip are explicit; no implicit sharing.
 - Progress: no leaderboard and no score. Goals are individually selectable.

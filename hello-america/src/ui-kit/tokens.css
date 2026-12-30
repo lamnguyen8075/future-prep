@@ -1,4 +1,4 @@
-/* Hello America original design language. Scoped: override these on a .ha-ui container. */
+/* Mít du ký original design language. Scoped: override these on a .ha-ui container. */
 .ha-ui {
  --ha-forest:#18483e; --ha-deep:#103c34; --ha-leaf:#2b745e; --ha-cream:#faf5eb; --ha-paper:#fffaf2;
  --ha-ink:#203b37; --ha-muted:#60736a; --ha-line:#d7d0c1; --ha-sage:#e4efd6; --ha-honey:#fff0c7;

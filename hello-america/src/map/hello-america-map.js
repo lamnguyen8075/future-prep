@@ -104,7 +104,7 @@ class HelloAmericaMap extends HTMLElement{
  }
  updateDetail(){
   const target=this.$('.detail-content'),s=stateDetail(this.selected);
-  if(!s){target.innerHTML=`<div class="empty-state"><img src="${img('characters','may-map')}" alt="Mây đang xem bản đồ"/><h3>Cùng Mây khám phá!</h3><p>Chọn một tiểu bang trên bản đồ để xem danh sách các thành phố.</p></div>`;return;}
+  if(!s){target.innerHTML=`<div class="empty-state"><img src="${img('characters','may-map')}" alt="Mít đang xem bản đồ"/><h3>Cùng Mít khám phá!</h3><p>Chọn một tiểu bang trên bản đồ để xem danh sách các thành phố.</p></div>`;return;}
   if(!s.cities.length){target.innerHTML=`<div class="empty-state"><div class="empty-icon">${typeIcon}</div><h3>${esc(s.name)}</h3><p>Tiểu bang này chưa có trong danh sách nghiên cứu của gia đình.</p><button class="outline-button" data-clear type="button">Xem các tiểu bang gợi ý</button></div>`;target.querySelector('[data-clear]').addEventListener('click',()=>this.selectState(null));return;}
   const stateShot=statePhotos[s.code];
   const art=stateShot?.src||img('states',s.art);

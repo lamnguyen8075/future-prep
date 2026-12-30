@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17483b">
-  <meta name="description" content="Hello America! — Hành trình khám phá cuộc sống mới">
-  <title>Hello America! · Hành trình mới</title>
+  <meta name="description" content="Mít du ký — Hành trình khám phá cuộc sống mới">
+  <title>Mít du ký · Hành trình mới</title>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/src/styles.css">
   <link rel="stylesheet" href="/src/ui-kit/components.css">
@@ -15,6 +15,24 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="preview" class="asset-dialog"><form method="dialog"><button class="button secondary">Đóng ×</button></form><div id="preview-content"></div></dialog>
   <dialog id="quiz-dialog" class="quiz-dialog" aria-labelledby="quiz-dialog-title"><div id="quiz-dialog-content"></div></dialog>
+  <div id="web-viewer" class="web-viewer" hidden>
+    <div class="web-viewer-chrome">
+      <button type="button" class="button secondary" data-action="viewer-close">Đóng</button>
+      <div class="web-viewer-addr">
+        <strong id="web-viewer-title">Trang nguồn</strong>
+        <span id="web-viewer-host"></span>
+      </div>
+      <button type="button" class="button primary" data-action="viewer-newtab">Mở tab mới</button>
+    </div>
+    <div class="web-viewer-stage">
+      <iframe id="web-viewer-frame" title="Trang nguồn" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      <div id="web-viewer-fallback" class="web-viewer-fallback" hidden>
+        <p>Trang này không cho xem trong ứng dụng.</p>
+        <p class="meta" id="web-viewer-fallback-host"></p>
+        <button type="button" class="button primary" data-action="viewer-newtab">Mở trang</button>
+      </div>
+    </div>
+  </div>
   <script type="module" src="/src/app.js"></script>
 </body>
 </html>

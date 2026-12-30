@@ -24,6 +24,12 @@ export function windowBounds(period='7',now=Date.now(),tz=REPORT_TZ){
  return {from:startOfLocalDay(fromKey,tz),to:now+1,label:days+' ngày gần nhất',partial:true,fromKey,today};
 }
 
+export function calendarDayBounds(day,tz=REPORT_TZ){
+ const from=startOfLocalDay(day,tz);
+ const to=startOfLocalDay(nextDay(day),tz);
+ return {from,to,label:day,partial:false,fromKey:day,today:day};
+}
+
 function startOfLocalDay(day,tz){
  const guess=Date.parse(day+'T00:00:00Z');
  for(let offset=-14;offset<=14;offset++){
@@ -48,10 +54,10 @@ function minutes(ms){
  return Math.round(ms/600)/100;
 }
 
-export function summarizeWorkspace(workspace,{period='7',now=Date.now(),tz=REPORT_TZ}={}){
- const bounds=windowBounds(period,now,tz);
+export function summarizeWorkspace(workspace,{period='7',now=Date.now(),tz=REPORT_TZ,day=null}={}){
+ const bounds=day?calendarDayBounds(day,tz):windowBounds(period,now,tz);
  const consent=!!workspace?.consent;
- const events=(workspace?.events||[]).filter(e=>period==='all'||inWindow(e.occurred_at||e.received_at,bounds.from,bounds.to));
+ const events=(workspace?.events||[]).filter(e=>(!day&&period==='all')||inWindow(e.occurred_at||e.received_at,bounds.from,bounds.to));
  const coverage={
   consent:consent?'granted':'off',
   events:events.length,
@@ -61,13 +67,17 @@ export function summarizeWorkspace(workspace,{period='7',now=Date.now(),tz=REPOR
   status:!consent?'consent_off':events.length?'observed':'no_data'
  };
  if(!consent){
-  return emptySummary(period,bounds,coverage,tz,now);
+  return emptySummary(day||period,bounds,coverage,tz,now);
  }
  const slices=events.filter(e=>e.event_name==='time_slice'&&e.properties);
  const visible=slices.filter(s=>['active_estimate','visible_quiet','visible_unfocused'].includes(s.properties.kind)).map(s=>({start:Date.parse(s.started_at),end:Date.parse(s.ended_at)}));
  const active=slices.filter(s=>s.properties.kind==='active_estimate').map(s=>({start:Date.parse(s.started_at),end:Date.parse(s.ended_at)}));
+ const external=slices.filter(s=>s.properties.kind==='external_viewer_visible').map(s=>({start:Date.parse(s.started_at),end:Date.parse(s.ended_at)}));
  const visibleMs=unionMs(visible);
  const activeMs=unionMs(active);
+ const externalMs=unionMs(external);
+ const externalOpens=events.filter(e=>e.event_name==='source_link_opened'||e.event_name==='external_link_opened');
+ const externalHosts=new Set(externalOpens.map(e=>e.properties?.href_host).filter(Boolean));
  const dayActive=new Map();
  for(const slice of slices.filter(s=>s.properties.kind==='active_estimate')){
   const day=localDate(slice.started_at,tz);
@@ -101,7 +111,7 @@ export function summarizeWorkspace(workspace,{period='7',now=Date.now(),tz=REPOR
   tracking_config_version:workspace?.config_version||1,
   calculated_at:new Date(now).toISOString(),
   timezone:tz,
-  period,
+  period:day||period,
   window:bounds,
   coverage,
   enough,
@@ -118,7 +128,10 @@ export function summarizeWorkspace(workspace,{period='7',now=Date.now(),tz=REPOR
    saved_resources:enough?new Set(saved.map(e=>e.context?.resource_id||e.properties?.resource_id)).size:null,
    progress_outcomes:enough?outcomes.length:null,
    search_count:searches.length,
-   search_empty_rate:searches.length?ratio(emptySearch,searches.length):null
+   search_empty_rate:searches.length?ratio(emptySearch,searches.length):null,
+   external_opens:enough?externalOpens.length:null,
+   external_hosts:enough?externalHosts.size:null,
+   external_minutes:enough?minutes(externalMs):null
   },
   portfolio:{
    enrolled:1,
@@ -149,7 +162,8 @@ function emptySummary(period,bounds,coverage,tz,now){
   family:{
    visible_minutes:null,active_minutes:null,active_proportion:null,active_days:null,engaged_sessions:null,
    meaningful_resources:null,topics_explored:null,cities_explored:null,cities_compared:null,saved_resources:null,
-   progress_outcomes:null,search_count:null,search_empty_rate:null
+   progress_outcomes:null,search_count:null,search_empty_rate:null,
+   external_opens:null,external_hosts:null,external_minutes:null
   },
   portfolio:{enrolled:1,consented:0,fmwp:null,fmwp_rate:null},
   topics:[],places:{cities:[],compared:[],states:[]},pillars:PILLARS.map(p=>({...p,explored:null,prepared:null,next:'Chưa đủ dữ liệu'})),
@@ -181,12 +195,13 @@ function daySeries(slices,keys,tz){
   const daySlices=slices.filter(s=>localDate(s.started_at||s.occurred_at,tz)===date);
   const visible=daySlices.filter(s=>['active_estimate','visible_quiet','visible_unfocused'].includes(s.properties.kind)).map(s=>({start:Date.parse(s.started_at),end:Date.parse(s.ended_at)}));
   const active=daySlices.filter(s=>s.properties.kind==='active_estimate').map(s=>({start:Date.parse(s.started_at),end:Date.parse(s.ended_at)}));
-  return {date,visible_minutes:minutes(unionMs(visible)),active_minutes:minutes(unionMs(active))};
+  const external=daySlices.filter(s=>s.properties.kind==='external_viewer_visible').map(s=>({start:Date.parse(s.started_at),end:Date.parse(s.ended_at)}));
+  return {date,visible_minutes:minutes(unionMs(visible)),active_minutes:minutes(unionMs(active)),external_minutes:minutes(unionMs(external))};
  });
 }
 
 function sessionize(events){
- const marks=events.filter(e=>e.event_name==='time_slice'&&e.properties?.kind==='active_estimate'||['route_viewed','city_profile_opened','resource_save_changed','comparison_viewed'].includes(e.event_name))
+ const marks=events.filter(e=>(e.event_name==='time_slice'&&(e.properties?.kind==='active_estimate'||e.properties?.kind==='external_viewer_visible'))||['route_viewed','city_profile_opened','resource_save_changed','comparison_viewed','source_link_opened','external_link_opened'].includes(e.event_name))
   .map(e=>Date.parse(e.occurred_at||e.received_at)).filter(Number.isFinite).sort((a,b)=>a-b);
  if(!marks.length)return 0;
  let sessions=1;
@@ -200,10 +215,12 @@ function resourceViews(events,slices){
   const id=event.view_id||event.event_id;
   if(!views.has(id))views.set(id,{view_id:id,resource_id:event.context?.resource_id,topic_id:event.context?.topic_id,active_ms:0,reviewed:false,saved:false,source:false});
  }
- for(const slice of slices.filter(s=>s.properties.kind==='active_estimate')){
+ for(const slice of slices.filter(s=>s.properties.kind==='active_estimate'||s.properties.kind==='external_viewer_visible')){
   const id=slice.view_id;
   if(!views.has(id))views.set(id,{view_id:id,resource_id:slice.context?.resource_id,topic_id:slice.context?.topic_id,active_ms:0,reviewed:false,saved:false,source:false});
-  views.get(id).active_ms+=Math.max(0,Date.parse(slice.ended_at)-Date.parse(slice.started_at));
+  const view=views.get(id);
+  view.active_ms+=Math.max(0,Date.parse(slice.ended_at)-Date.parse(slice.started_at));
+  if(slice.properties.kind==='external_viewer_visible')view.source=true;
  }
  for(const event of events){
   const view=views.get(event.view_id);

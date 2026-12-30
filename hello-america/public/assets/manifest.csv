@@ -3,10 +3,10 @@ atlases/character-sheet.png,atlases,Clean generated atlas,1536,1024,2381895
 atlases/icon-sheet.png,atlases,Clean generated atlas,1402,1122,1992901
 atlases/scene-sheet.png,atlases,Clean generated atlas,1536,1024,3316055
 atlases/state-city-sheet.png,atlases,Clean generated atlas,1983,793,3329873
-brand/wordmark-dark.png,brand,Reference screenshot crop,229,84,40256
-brand/wordmark-light.png,brand,Reference screenshot crop,240,83,32933
-brand/wordmark-mentor.png,brand,Reference screenshot crop,330,80,33283
-brand/wordmark-reader.png,brand,Reference screenshot crop,226,91,36397
+brand/wordmark-dark.png,brand,Reference screenshot crop,720,364,213492
+brand/wordmark-light.png,brand,Reference screenshot crop,720,364,213492
+brand/wordmark-mentor.png,brand,Reference screenshot crop,720,364,213492
+brand/wordmark-reader.png,brand,Reference screenshot crop,720,364,213492
 buildings/bank.png,buildings,Landmark scene crop,385,228,179360
 buildings/bridge.png,buildings,Landmark scene crop,355,170,125922
 buildings/english-library.png,buildings,Landmark scene crop,410,210,184494

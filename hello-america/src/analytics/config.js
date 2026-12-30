@@ -1,4 +1,4 @@
-export const METRIC_DEFINITION_VERSION=1;
+export const METRIC_DEFINITION_VERSION=2;
 export const TRACKING_CONFIG_VERSION=1;
 export const CONSENT_VERSION=1;
 export const REPORT_TZ='America/Chicago';
