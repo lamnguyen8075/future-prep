@@ -1287,7 +1287,7 @@ async function applyUser(user){
  bindWorkspace(user?.role==='family'?user.workspace_id:'');
  syncRoleToRoute();
  analytics.stop({clear:true});
- if(user?.role==='family'&&consentAsked())await analytics.grant(consentGranted());
+ if(user?.role==='family')await analytics.hydrate();
  if(state.route==='monitor'&&!isAdminUser())monitorAccount='';
 }
 function fieldValue(id){

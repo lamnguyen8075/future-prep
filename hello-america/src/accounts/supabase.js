@@ -92,3 +92,24 @@ export async function tableRegister({name,email,password}){
  if(!found)fail('unavailable',0);
  return publicFromRow(found);
 }
+
+export async function rest(path,{method='GET',body,prefer}={}){
+ const response=await fetch(SUPABASE_URL+'/rest/v1/'+path,{
+  method,
+  headers:headers(prefer?{Prefer:prefer}:{}),
+  body:body==null?undefined:JSON.stringify(body)
+ });
+ const data=await response.json().catch(()=>null);
+ if(!response.ok){
+  const err=new Error('supabase '+response.status);
+  err.status=response.status;
+  err.data=data;
+  throw err;
+ }
+ return data;
+}
+
+export async function listFamilyUsers(){
+ const rows=await rest('journey_users?role=eq.family&select=id,username,name,role,created_at&order=created_at.asc');
+ return (Array.isArray(rows)?rows:[]).map(publicFromRow);
+}

@@ -1,18 +1,25 @@
-import {randomUUID} from 'node:crypto';
 import {CONSENT_VERSION,METRIC_DEFINITION_VERSION,TRACKING_CONFIG_VERSION} from './config.js';
 import {summarizeWorkspace} from './metrics.js';
-import {validateEvent} from './store.mjs';
-
-const MAX_EVENTS=8000;
+import {blankWorkspace,ingestOn,registerClockOn,setConsentOn} from './log.js';
 
 export async function createMongoStore(db){
  const workspaces=db.collection('analytics_workspaces');
  const events=db.collection('analytics_events');
  const profiles=db.collection('profiles');
- const blank=workspace_id=>({workspace_id,consent:false,consent_version:CONSENT_VERSION,events:[],clocks:{},rejected:0,duplicates:0,config_version:TRACKING_CONFIG_VERSION});
  const load=async workspace_id=>{
   const row=await workspaces.findOne({workspace_id});
-  return row||blank(workspace_id);
+  if(!row)return blankWorkspace(workspace_id);
+  return {
+   workspace_id:row.workspace_id,
+   consent:!!row.consent,
+   consent_version:row.consent_version||CONSENT_VERSION,
+   consent_updated_at:row.consent_updated_at||null,
+   events:Array.isArray(row.events)?row.events:[],
+   clocks:row.clocks&&typeof row.clocks==='object'?row.clocks:{},
+   rejected:row.rejected||0,
+   duplicates:row.duplicates||0,
+   config_version:row.config_version||TRACKING_CONFIG_VERSION
+  };
  };
  const save=async ws=>{
   const {_id,...doc}=ws;
@@ -22,60 +29,43 @@ export async function createMongoStore(db){
   const summary=summarizeWorkspace(ws,{period:'7'});
   await profiles.updateOne(
    {workspace_id:ws.workspace_id},
-   {$set:{consent:!!ws.consent,metrics:summary.family||null,coverage:summary.coverage||null,updated_at:new Date().toISOString()}}
+   {$set:{consent:!!ws.consent,metrics:summary.family||null,coverage:summary.coverage||null,updated_at:new Date().toISOString()}},
+   {upsert:true}
   );
   return summary;
  };
  return {
   async registerClock({workspace_id,visit_id}){
    const ws=await load(workspace_id);
-   if(!ws.consent)return {error:'consent_off'};
-   const clock_id=randomUUID();
-   const token=randomUUID();
-   ws.clocks=ws.clocks||{};
-   ws.clocks[clock_id]={token,visit_id,utc_anchor:new Date().toISOString(),created_at:Date.now()};
+   const clock=registerClockOn(ws,{visit_id});
+   if(clock.error)return clock;
    await save(ws);
-   return {clock_id,token,utc_anchor:ws.clocks[clock_id].utc_anchor,tracking_config_version:TRACKING_CONFIG_VERSION};
+   return clock;
   },
   async setConsent({workspace_id,granted}){
    const ws=await load(workspace_id);
-   ws.consent=!!granted;
-   ws.consent_updated_at=new Date().toISOString();
-   ws.consent_version=CONSENT_VERSION;
-   if(!granted){
-    ws.events=[];
-    await events.deleteMany({workspace_id});
-   }
+   const result=setConsentOn(ws,granted);
+   if(result.cleared)await events.deleteMany({workspace_id});
    await save(ws);
    await snapshot(ws);
-   return {consent:ws.consent,consent_version:ws.consent_version};
+   return {consent:result.consent,consent_version:result.consent_version};
   },
   async ingest({workspace_id,clock_id,token,events:batch}){
    const ws=await load(workspace_id);
-   const accepted=[],duplicate=[],rejected=[];
+   const result=ingestOn(ws,{clock_id,token,events:batch});
    if(!ws.consent){
     await save(ws);
-    return {accepted,duplicate,rejected:(batch||[]).map(e=>({event_id:e.event_id,reason:'consent_off'}))};
+    return {accepted:result.accepted,duplicate:result.duplicate,rejected:result.rejected};
    }
-   const clock=ws.clocks?.[clock_id];
-   if(!clock||clock.token!==token){
-    return {accepted,duplicate,rejected:(batch||[]).map(e=>({event_id:e.event_id,reason:'clock'}))};
+   if(result.rejected.some(row=>row.reason==='clock')&&!result.accepted.length){
+    return {accepted:result.accepted,duplicate:result.duplicate,rejected:result.rejected};
    }
-   const seen=new Set((ws.events||[]).map(e=>e.event_id));
-   for(const raw of batch||[]){
-    const checked=validateEvent(raw);
-    if(!checked.ok){rejected.push({event_id:raw?.event_id,reason:checked.reason});ws.rejected=(ws.rejected||0)+1;continue}
-    if(seen.has(raw.event_id)){duplicate.push(raw.event_id);ws.duplicates=(ws.duplicates||0)+1;continue}
-    const event={...checked.event,received_at:new Date().toISOString(),workspace_id};
-    ws.events.push(event);
-    seen.add(event.event_id);
-    accepted.push(event.event_id);
+   for(const event of result.inserted||[]){
     try{await events.insertOne(event)}catch{}
    }
-   if(ws.events.length>MAX_EVENTS)ws.events=ws.events.slice(-MAX_EVENTS);
    await save(ws);
    await snapshot(ws);
-   return {accepted,duplicate,rejected};
+   return {accepted:result.accepted,duplicate:result.duplicate,rejected:result.rejected};
   },
   async summary({workspace_id,period}){
    const ws=workspace_id?await load(workspace_id):{consent:false,events:[]};

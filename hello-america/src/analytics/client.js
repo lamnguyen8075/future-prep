@@ -1,5 +1,6 @@
 import {CONSENT_VERSION,TRACKING,TRACKING_CONFIG_VERSION} from './config.js';
 import {resultBucket,routeContext} from './context.js';
+import {ingest,loadConsent,portfolio,registerClock,setConsent,summary} from './table-store.js';
 
 const CONSENT_KEY='hello-america-analytics-consent';
 const WORKSPACE_KEY='hello-america-workspace';
@@ -39,16 +40,26 @@ export function workspaceId(){
  return id;
 }
 
+function consentKey(){
+ return CONSENT_KEY+':'+(boundWorkspace||'anon');
+}
+
 export function consentGranted(){
- return read(CONSENT_KEY,'')==='granted';
+ const per=read(consentKey(),'');
+ if(per)return per==='granted';
+ if(boundWorkspace&&read(CONSENT_KEY,'')==='granted'){
+  write(consentKey(),'granted');
+  return true;
+ }
+ return false;
 }
 
 export function consentAsked(){
- return !!read(CONSENT_KEY,'');
+ return !!read(consentKey(),'')||(!!boundWorkspace&&!!read(CONSENT_KEY,''));
 }
 
 export function setConsentLocal(granted){
- write(CONSENT_KEY,granted?'granted':'denied');
+ write(consentKey(),granted?'granted':'denied');
 }
 
 function uuid(){
@@ -74,12 +85,6 @@ export function createAnalytics({getState,onChange}={}){
   previewed:new Set()
  };
 
- async function api(path,options={}){
-  const response=await fetch(path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
-  if(!response.ok)throw new Error('analytics '+response.status);
-  return response.json();
- }
-
  function enqueue(event_name,properties={},context=client.context){
   if(!consentGranted()||context?.excluded)return;
   client.seq+=1;
@@ -103,14 +108,16 @@ export function createAnalytics({getState,onChange}={}){
   if(!consentGranted()||!client.clock||!client.outbox.length)return;
   const batch=client.outbox.splice(0,40);
   try{
-   await api('/api/analytics/v1/events',{method:'POST',body:JSON.stringify({workspace_id:workspaceId(),clock_id:client.clock.clock_id,token:client.clock.token,events:batch})});
+   await ingest({workspace_id:workspaceId(),clock_id:client.clock.clock_id,token:client.clock.token,events:batch});
   }catch{
    client.outbox=batch.concat(client.outbox).slice(0,80);
   }
  }
 
- async function registerClock(){
-  client.clock=await api('/api/analytics/v1/clock',{method:'POST',body:JSON.stringify({workspace_id:workspaceId(),visit_id:client.visitId})});
+ async function requestClock(){
+  const clock=await registerClock({workspace_id:workspaceId(),visit_id:client.visitId});
+  if(clock.error)throw new Error(clock.error);
+  client.clock=clock;
  }
 
  function idleLimit(){
@@ -171,7 +178,7 @@ export function createAnalytics({getState,onChange}={}){
   client.visible=document.visibilityState!=='hidden';
   client.focused=typeof document.hasFocus==='function'?document.hasFocus():true;
   client.lastCheckpoint=performance.now();
-  try{await registerClock()}catch{client.started=false;return}
+  try{await requestClock()}catch{client.started=false;return}
   enqueue('workspace_entered',{consent_version:CONSENT_VERSION});
   setContext(getState?.()||{});
   flush();
@@ -189,10 +196,29 @@ export function createAnalytics({getState,onChange}={}){
 
  async function grant(granted){
   setConsentLocal(granted);
-  try{await api('/api/privacy/analytics-consent',{method:'PUT',body:JSON.stringify({workspace_id:workspaceId(),granted:!!granted})})}catch{}
+  try{await setConsent({workspace_id:workspaceId(),granted:!!granted})}catch{}
   if(granted)await start();
   else stop({clear:true});
   onChange?.();
+ }
+
+ async function hydrate(){
+  if(!boundWorkspace)return;
+  try{
+   const remote=await loadConsent(boundWorkspace);
+   if(remote==null){
+    if(consentGranted()){
+     await setConsent({workspace_id:boundWorkspace,granted:true});
+     await start();
+     onChange?.();
+    }
+    return;
+   }
+   setConsentLocal(remote);
+   if(remote)await start();
+   else stop({clear:true});
+   onChange?.();
+  }catch{}
  }
 
  function bind(){
@@ -226,6 +252,7 @@ export function createAnalytics({getState,onChange}={}){
   start,
   stop,
   grant,
+  hydrate,
   bind,
   setContext,
   intent,
@@ -258,14 +285,9 @@ export function createAnalytics({getState,onChange}={}){
 }
 
 export async function fetchSummary(period='7'){
- const id=workspaceId();
- const response=await fetch('/api/analytics/v1/summary?workspace_id='+encodeURIComponent(id)+'&period='+encodeURIComponent(period),{credentials:'same-origin'});
- if(!response.ok)throw new Error('summary');
- return response.json();
+ return summary({workspace_id:workspaceId(),period});
 }
 
 export async function fetchPortfolio(period='7'){
- const response=await fetch('/api/analytics/v1/portfolio?period='+encodeURIComponent(period),{credentials:'same-origin'});
- if(!response.ok)throw new Error('portfolio');
- return response.json();
+ return portfolio({period});
 }
