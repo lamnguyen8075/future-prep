@@ -99,14 +99,31 @@ function showSidePanel(){
  return state.cityChosen&&locationRoutes.has(state.route);
 }
 const profileName=()=>currentUser()?.name||'Đăng nhập';
-const topbar=()=>'<header class="topbar">'+(showSidePanel()?'<button class="menu-toggle" data-action="menu" aria-label="Mở menu">☰</button>':'<button class="brand-inline" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button>')+'<div class="search"><span class="search-mark" aria-hidden="true"></span><input id="search-input" aria-label="Tìm chủ đề hay thành phố" placeholder="Tìm thành phố, trường học, chủ đề…" autocomplete="off"><div id="search-results" class="search-results" hidden></div></div><button class="profile" data-action="profile">'+pic(artwork.avatar,'','avatar')+'<span>'+esc(profileName())+'</span><span aria-hidden="true">⌄</span></button></header>';
+const topbar=()=>'<header class="topbar">'+(showSidePanel()?'<button class="menu-toggle" data-action="menu" aria-label="Mở menu">☰</button>':'<button class="brand-inline" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button>')+'<div class="search"><span class="search-mark" aria-hidden="true"></span><input id="search-input" aria-label="Tìm chủ đề hay thành phố" placeholder="Tìm thành phố…" autocomplete="off" enterkeyhint="search"><div id="search-results" class="search-results" hidden></div></div><button class="profile" data-action="profile">'+pic(artwork.avatar,'','avatar')+'<span>'+esc(profileName())+'</span></button></header>';
 function nav(){
  if(!showSidePanel())return '';
  const active=['city','compare','section','school','housing','cars'].includes(state.route)?'city':state.route==='resource'?(state.cityChosen?'city':'home'):state.route==='states'?'home':state.route;
  const list=appNav();
  return '<aside id="sidebar" class="sidebar"><button class="brand" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button><nav aria-label="Điều hướng chính">'+list.map(([id,ic,n])=>'<button class="nav-link '+(active===id?'active':'')+'" data-nav="'+id+'" '+(active===id?'aria-current="page"':'')+'>'+icon(ic)+'<span>'+esc(n)+'</span></button>').join('')+'</nav><div class="sidebar-tools"><button data-nav="assets">'+icon('backpack')+' Thư viện đồ họa</button></div></aside>';
 }
-function shell(content){return '<div class="app'+(showSidePanel()?'':' no-sidebar')+'">'+nav()+topbar()+'<main id="main" class="main" tabindex="-1">'+content+'<footer class="app-footer">Mít du ký · Bản mẫu. Tài khoản dùng để đăng nhập và ghi mức dùng.</footer></main></div>';}
+function dock(){
+ const city=state.cityChosen;
+ const route=state.route;
+ const cityActive=['city','section','school','housing','cars'].includes(route);
+ const items=[
+  {nav:'home',icon:'map',label:'Bản đồ',current:route==='home'||route==='states'},
+  {nav:city?'city':'home',icon:'home',label:city?state.selectedCity:'Chọn nơi',current:cityActive,disabled:!city},
+  {nav:'journey',icon:'seedling',label:'Đã học',current:route==='journey'},
+  {action:'profile',icon:'id',label:currentUser()?'Tôi':'Vào',current:route==='login'||route==='account'}
+ ];
+ return '<nav class="app-dock" aria-label="Lối tắt điện thoại">'+items.map(item=>{
+  const current=item.current?' aria-current="page"':'';
+  const disabled=item.disabled?' disabled':'';
+  const attr=item.action?'data-action="'+item.action+'"':'data-nav="'+item.nav+'"';
+  return '<button type="button" class="dock-item'+(item.current?' active':'')+'" '+attr+current+disabled+'>'+icon(item.icon)+'<span>'+esc(item.label)+'</span></button>';
+ }).join('')+'</nav>';
+}
+function shell(content){return '<div class="app'+(showSidePanel()?'':' no-sidebar')+'">'+nav()+(showSidePanel()?'<button class="sidebar-scrim" data-action="menu" aria-label="Đóng menu"></button>':'')+topbar()+'<main id="main" class="main" tabindex="-1">'+content+'<footer class="app-footer">Mít du ký · Bản mẫu. Tài khoản dùng để đăng nhập và ghi mức dùng.</footer></main>'+dock()+'</div>';}
 const note='Số liệu thành phố lấy từ Census ACS 2024 và NOAA. Trường học lấy từ NCES CCD, IPEDS và College Scorecard. Bài chủ đề tóm tắt từ trang chính phủ, kèm đường dẫn nguồn.';
 const railLayout=(body)=>'<div class="flow">'+body+'</div>';
 function sectionLabel(id){
@@ -246,14 +263,14 @@ function cityJourney(){
   const done=state.learned.has('section:'+cityKey()+':'+ch.id);
   const current=Boolean(next&&next.action==='section:'+state.selectedState+':'+state.selectedCity+':'+ch.id);
   const status=done?'Đã tìm hiểu':current?'Đang làm':'Tiếp theo';
-  return '<li class="city-step '+ch.color+(done?' done':'')+(current?' current':'')+'"><span class="city-step-num">'+(i+1)+'</span><img class="city-step-art" src="/assets/buildings/'+attr(chapterArt(ch.id))+'.png" alt="" aria-hidden="true" decoding="async"><strong>'+esc(ch.name)+'</strong><small>'+status+'</small></li>';
+  return '<li><button type="button" class="city-step '+ch.color+(done?' done':'')+(current?' current':'')+'" data-action="section:'+attr(state.selectedState)+':'+attr(state.selectedCity)+':'+ch.id+'"><span class="city-step-num">'+(i+1)+'</span><img class="city-step-art" src="/assets/buildings/'+attr(chapterArt(ch.id))+'.png" alt="" aria-hidden="true" decoding="async"><strong>'+esc(ch.name)+'</strong><small>'+status+'</small></button></li>';
  }).join('')+'</ol>';
 }
 function home(){
  const selected=state.mapState?` selected-state="${attr(state.mapState)}"`:'';
  const started=state.journeyStarted||state.learned.size>0;
  const start=card('<div class="journey-start">'+mascot(started?'map':'wave')+homeSteps()+knowledgeChip()+'</div>','journey-card');
- return pageHead('Chuẩn bị sang Mỹ','Chọn một thành phố trên bản đồ.')+'<div class="home-hero">'+kit('illustrated-hero',{id:'hero-home',title:'Một hành trình mới cùng Mít',description:'Mỗi nơi chỉ giữ vài điều cần biết trước khi sang Mỹ.',imageFolder:'scenes',image:'explorer-hero',cta:'Mở bản đồ',theme:'sage'})+'</div>'+start+'<hello-america-map'+selected+'></hello-america-map>';
+ return '<div class="home-page">'+pageHead('Chuẩn bị sang Mỹ','Chọn một thành phố trên bản đồ.')+'<div class="home-layout"><hello-america-map'+selected+'></hello-america-map>'+start+'<div class="home-hero">'+kit('illustrated-hero',{id:'hero-home',title:'Một hành trình mới cùng Mít',description:'Mỗi nơi chỉ giữ vài điều cần biết trước khi sang Mỹ.',imageFolder:'scenes',image:'explorer-hero',cta:'Mở bản đồ',theme:'sage'})+'</div></div></div>';
 }
 function cityPage(){
  const s=stateByCode(state.selectedState), c=state.selectedCity, fact=cityFact(s.code,c), counts=schoolCounts(s.code,c);

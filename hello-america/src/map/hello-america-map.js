@@ -20,7 +20,7 @@ class HelloAmericaMap extends HTMLElement{
   this.shadowRoot.innerHTML=`<link rel="stylesheet" href="${css}">
   <section class="map-component" aria-label="Bản đồ khám phá nước Mỹ">
    <div class="header">
-     <div class="heading"><span class="eyebrow">Bản đồ hành trình</span><h2>Chọn nơi xây dựng cuộc sống mới</h2><p>Di chuột qua một tiểu bang để xem các thành phố. Bấm để khám phá kỹ hơn.</p></div>
+     <div class="heading"><span class="eyebrow">Bản đồ hành trình</span><h2>Chọn tiểu bang</h2><p>Chọn một tiểu bang trên bản đồ để xem các thành phố.</p></div>
      <div class="stats" aria-label="Phạm vi nghiên cứu"><span><strong>${locations.length}</strong>tiểu bang</span><span class="stats-divider"></span><span><strong>${locations.reduce((n,s)=>n+s.cities.length,0)}</strong>thành phố & vùng đô thị</span></div>
    </div>
    <div class="map-layout">
@@ -92,7 +92,11 @@ class HelloAmericaMap extends HTMLElement{
  }
  updateSelected(){
   this.updateMap();this.updateDetail();
+  this.$('.map-component')?.classList.toggle('has-state',Boolean(this.selected));
   this.shadowRoot.querySelectorAll('[data-chip]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.chip===this.selected));});
+  if(this.selected&&typeof matchMedia==='function'&&matchMedia('(max-width:780px)').matches){
+   this.$('.detail-card')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
  }
  updateMap(){
   const active=this.hovered||this.selected;
