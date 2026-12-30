@@ -949,6 +949,7 @@ function authErrorText(code){
  if(code==='password')return 'Mật khẩu cần ít nhất 8 ký tự.';
  if(code==='exists')return 'Email đã có tài khoản.';
  if(code==='invalid')return 'Email hoặc mật khẩu không đúng.';
+ if(code==='unavailable')return 'Không kết nối được tài khoản. Thử lại.';
  return 'Không đăng nhập được. Thử lại.';
 }
 function loginPage(){

@@ -1,3 +1,5 @@
+import {readStoredUser,tableLogin,tableRegister,writeStoredUser} from './supabase.js';
+
 let current=null;
 
 export function currentUser(){
@@ -9,38 +11,31 @@ export function setCurrentUser(user){
  return current;
 }
 
-async function api(path,options={}){
- const response=await fetch(path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
- const data=await response.json().catch(()=>({}));
- if(!response.ok)throw Object.assign(new Error(data.error||'auth'),{status:response.status,data});
- return data;
+function keep(user){
+ writeStoredUser(user);
+ return setCurrentUser(user);
 }
 
 export async function loadSession(){
- try{
-  const data=await api('/api/auth/me');
-  if(!data||typeof data!=='object'||Array.isArray(data))return setCurrentUser(null);
-  return setCurrentUser(data.user||null);
- }catch{
-  return setCurrentUser(null);
- }
+ return setCurrentUser(readStoredUser());
 }
 
 export async function login(email,password){
- const data=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email,password})});
- return setCurrentUser(data.user);
+ return keep(await tableLogin(email,password));
 }
 
 export async function register(name,email,password){
- const data=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name,email,password})});
- return setCurrentUser(data.user);
+ return keep(await tableRegister({name,email,password}));
 }
 
 export async function logout(){
- try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch{}
+ writeStoredUser(null);
  return setCurrentUser(null);
 }
 
 export async function fetchAccounts(){
- return api('/api/accounts');
+ const response=await fetch('/api/accounts',{credentials:'same-origin'});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw Object.assign(new Error(data.error||'auth'),{status:response.status,data});
+ return data;
 }
