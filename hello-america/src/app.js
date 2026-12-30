@@ -106,21 +106,24 @@ function nav(){
  const list=appNav();
  return '<aside id="sidebar" class="sidebar"><button class="brand" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button><nav aria-label="Điều hướng chính">'+list.map(([id,ic,n])=>'<button class="nav-link '+(active===id?'active':'')+'" data-nav="'+id+'" '+(active===id?'aria-current="page"':'')+'>'+icon(ic)+'<span>'+esc(n)+'</span></button>').join('')+'</nav><div class="sidebar-tools"><button data-nav="assets">'+icon('backpack')+' Thư viện đồ họa</button></div></aside>';
 }
+function shortPlace(name){
+ const s=String(name||'').trim();
+ return s.split(/[–—,]/)[0].trim()||s;
+}
 function dock(){
  const city=state.cityChosen;
  const route=state.route;
  const cityActive=['city','section','school','housing','cars'].includes(route);
  const items=[
   {nav:'home',icon:'map',label:'Bản đồ',current:route==='home'||route==='states'},
-  {nav:city?'city':'home',icon:'home',label:city?state.selectedCity:'Chọn nơi',current:cityActive,disabled:!city},
+  {nav:city?'city':'home',icon:'home',label:city?shortPlace(state.selectedCity):'Nơi',current:cityActive},
   {nav:'journey',icon:'seedling',label:'Đã học',current:route==='journey'},
   {action:'profile',icon:'id',label:currentUser()?'Tôi':'Vào',current:route==='login'||route==='account'}
  ];
  return '<nav class="app-dock" aria-label="Lối tắt điện thoại">'+items.map(item=>{
   const current=item.current?' aria-current="page"':'';
-  const disabled=item.disabled?' disabled':'';
   const attr=item.action?'data-action="'+item.action+'"':'data-nav="'+item.nav+'"';
-  return '<button type="button" class="dock-item'+(item.current?' active':'')+'" '+attr+current+disabled+'>'+icon(item.icon)+'<span>'+esc(item.label)+'</span></button>';
+  return '<button type="button" class="dock-item'+(item.current?' active':'')+'" '+attr+current+'>'+icon(item.icon)+'<span>'+esc(item.label)+'</span></button>';
  }).join('')+'</nav>';
 }
 function shell(content){return '<div class="app'+(showSidePanel()?'':' no-sidebar')+'">'+nav()+(showSidePanel()?'<button class="sidebar-scrim" data-action="menu" aria-label="Đóng menu"></button>':'')+topbar()+'<main id="main" class="main" tabindex="-1">'+content+'<footer class="app-footer">Mít du ký · Bản mẫu. Tài khoản dùng để đăng nhập và ghi mức dùng.</footer></main>'+dock()+'</div>';}
@@ -257,6 +260,14 @@ function cityRoadmap(){
   return {id:ch.id,title:ch.name,icon:chapterIcon(ch.id),status:done?'done':current?'current':'next'};
  })});
 }
+function chapterStrip(){
+ if(!state.cityChosen)return '';
+ return '<nav class="chapter-strip" aria-label="Năm trạm">'+chapters.map(ch=>{
+  const done=state.learned.has('section:'+cityKey()+':'+ch.id);
+  const current=state.route==='section'&&state.section===ch.id;
+  return '<button type="button" class="chapter-pill'+(done?' done':'')+(current?' current':'')+'" data-action="section:'+attr(state.selectedState)+':'+attr(state.selectedCity)+':'+ch.id+'">'+icon(chapterIcon(ch.id))+'<span>'+esc(ch.name)+'</span></button>';
+ }).join('')+'</nav>';
+}
 function cityJourney(){
  const next=nextStop();
  return '<ol class="city-steps" aria-label="Năm trạm chuẩn bị">'+chapters.map((ch,i)=>{
@@ -270,7 +281,7 @@ function home(){
  const selected=state.mapState?` selected-state="${attr(state.mapState)}"`:'';
  const started=state.journeyStarted||state.learned.size>0;
  const start=card('<div class="journey-start">'+mascot(started?'map':'wave')+homeSteps()+knowledgeChip()+'</div>','journey-card');
- return '<div class="home-page">'+pageHead('Chuẩn bị sang Mỹ','Chọn một thành phố trên bản đồ.')+'<div class="home-layout"><hello-america-map'+selected+'></hello-america-map>'+start+'<div class="home-hero">'+kit('illustrated-hero',{id:'hero-home',title:'Một hành trình mới cùng Mít',description:'Mỗi nơi chỉ giữ vài điều cần biết trước khi sang Mỹ.',imageFolder:'scenes',image:'explorer-hero',cta:'Mở bản đồ',theme:'sage'})+'</div></div></div>';
+ return '<div class="home-page'+(state.mapState?' has-map-state':'')+'">'+pageHead('Chuẩn bị sang Mỹ','Chọn một thành phố trên bản đồ.')+'<div class="home-layout"><hello-america-map'+selected+'></hello-america-map>'+start+'<div class="home-hero">'+kit('illustrated-hero',{id:'hero-home',title:'Một hành trình mới cùng Mít',description:'Mỗi nơi chỉ giữ vài điều cần biết trước khi sang Mỹ.',imageFolder:'scenes',image:'explorer-hero',cta:'Mở bản đồ',theme:'sage'})+'</div></div></div>';
 }
 function cityPage(){
  const s=stateByCode(state.selectedState), c=state.selectedCity, fact=cityFact(s.code,c), counts=schoolCounts(s.code,c);
@@ -736,7 +747,7 @@ function withNext(html){
  const next=nextStop();
  const marker='<header class="page-heading"';
  const at=html.indexOf(marker);
- const body=at>=0?html.slice(0,at)+cityRoadmap()+html.slice(at):cityRoadmap()+html;
+ const body=at>=0?html.slice(0,at)+cityRoadmap()+chapterStrip()+html.slice(at):cityRoadmap()+chapterStrip()+html;
  return body+backBar()+(next?'<div class="button-row journey-next">'+button(next.label,next.action,'primary')+'</div>':'');
 }
 function sectionPage(){
@@ -1179,6 +1190,11 @@ function bindMap(){
   map._previewTimer=setTimeout(()=>{if(map.hovered)analytics.mapPreview(map.hovered)},800);
  });
 }
+function resetScroll(){
+ const main=byId('main');
+ if(main)main.scrollTop=0;
+ if(typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'instant'});
+}
 export function render(){byId('app').innerHTML=shell(view());bindMap();document.querySelectorAll?.('.dash-chart-scroll').forEach(el=>{el.scrollLeft=el.scrollWidth});if(quizBlocking)renderQuizDialog()}
 function navigate(route){
  if(quizBlocking&&!quizAllowNav)return;
@@ -1202,7 +1218,7 @@ function navigate(route){
   if(typeof history.pushState==='function')history.pushState(null,'',next);
   else history.replaceState(null,'',next);
  }
- render();window.scrollTo({top:0,behavior:'instant'});byId('main').focus({preventScroll:true});
+ render();resetScroll();byId('main').focus({preventScroll:true});
  analytics.setContext(state);
  if(quizLearnRoutes.has(state.route)&&quizLearner()){
   quizGate=true;
@@ -1539,7 +1555,7 @@ loadSession().then(async user=>{
 if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}
 if(state.route==='quiz')loadQuiz();
 if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){
- window.addEventListener('hashchange',()=>{if(quizBlocking){const next='#'+encodeURIComponent(hashFor());if(location.hash!==next)history.replaceState(null,'',next);return}applyHash();render();window.scrollTo({top:0,behavior:'instant'});const main=byId('main');if(main)main.focus({preventScroll:true});analytics.setContext(state);if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}if(state.route==='quiz')loadQuiz();});
+ window.addEventListener('hashchange',()=>{if(quizBlocking){const next='#'+encodeURIComponent(hashFor());if(location.hash!==next)history.replaceState(null,'',next);return}applyHash();render();resetScroll();const main=byId('main');if(main)main.focus({preventScroll:true});analytics.setContext(state);if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}if(state.route==='quiz')loadQuiz();});
 }
 if(typeof document!=='undefined'){
  const quizDialog=byId('quiz-dialog');

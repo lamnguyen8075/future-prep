@@ -21,8 +21,8 @@ test('account store hashes passwords and keeps family workspaces',async()=>{
   assert.equal(accounts.login({email:'nguyen@example.com',password:'wrong-pass'}).error,'invalid');
   const session=accounts.login({email:'nguyen@example.com',password:'family-pass'});
   assert.equal(accounts.session(session.token).email,'nguyen@example.com');
-  assert.ok(accounts.families().some(u=>u.email==='family@helloamerica.local'));
-  assert.ok(accounts.list().some(u=>u.role==='admin'&&u.email==='admin@helloamerica.local'));
+  assert.ok(accounts.families().some(u=>u.email==='family@helloamerica.com'));
+  assert.ok(accounts.list().some(u=>u.role==='admin'&&u.email==='admin@helloamerica.com'));
   assert.equal(accounts.list().some(u=>u.role==='mentor'),false);
  }finally{await rm(dir,{recursive:true,force:true})}
 });
@@ -48,7 +48,7 @@ test('signed-in family metrics bind to the account workspace',async()=>{
   })})).json();
   assert.deepEqual(ingest.accepted,['route-family']);
   assert.equal((await fetch(origin+'/api/accounts',{headers:{cookie:familyCookie}})).status,401);
-  const admin=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'admin@helloamerica.local',password:'hello-america'})});
+  const admin=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'admin@helloamerica.com',password:'hello-america'})});
   assert.equal(admin.status,200);
   const adminUser=await admin.json();
   assert.equal(adminUser.user.role,'admin');

@@ -14,8 +14,8 @@ Open **http://127.0.0.1:3000**. `npm install` adds the MongoDB driver. `npm run 
 
 Local prototype accounts:
 
-- Admin: `admin@helloamerica.local` / `hello-america`
-- Sample family: `family@helloamerica.local` / `hello-america`
+- Admin: `admin@helloamerica.com` / `hello-america`
+- Sample family: `family@helloamerica.com` / `hello-america`
 - Family: `tien@helloamerica.com` / `Bubu09!`
 - Family: `tuanle@helloamerica.com` / `Lanle`
 - Family: `lanle@helloamerica.com` / `Tuanle`

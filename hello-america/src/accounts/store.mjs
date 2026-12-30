@@ -15,13 +15,19 @@ export function createAccounts(dir,{adminEmail,adminPassword}={}){
  const publicUser=(user)=>user?{id:user.id,email:user.email,name:user.name,role:user.role,workspace_id:user.workspace_id,created_at:user.created_at}:null;
  const seed=()=>{
   const data=load();
-  const email=String(adminEmail||'admin@helloamerica.local').trim().toLowerCase();
+  const email=String(adminEmail||'admin@helloamerica.com').trim().toLowerCase();
   const password=String(adminPassword||'hello-america');
   let changed=false;
   for(const user of Object.values(data.users)){
    if(user.role==='mentor'){
     user.role='admin';
     if(user.name==='Mentor')user.name='Admin';
+    changed=true;
+   }
+  }
+  for(const user of Object.values(data.users)){
+   if(String(user.email||'').endsWith('@helloamerica.local')){
+    user.email=user.email.replace(/@helloamerica\.local$/,'@helloamerica.com');
     changed=true;
    }
   }
@@ -37,7 +43,7 @@ export function createAccounts(dir,{adminEmail,adminPassword}={}){
  };
   const seedFamily=()=>{
    const data=load();
-   const email='family@helloamerica.local';
+   const email='family@helloamerica.com';
    if(!Object.values(data.users).some(u=>u.email===email)){
     const id=randomUUID();
     data.users[id]={id,email,name:'Gia đình mẫu',role:'family',workspace_id:randomUUID(),password:hashPassword('hello-america'),created_at:new Date().toISOString()};

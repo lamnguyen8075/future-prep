@@ -113,7 +113,7 @@ test('analytics HTTP routes accept consented batches and keep POST / forbidden',
   assert.equal(summary.coverage.consent,'granted');
   assert.equal(summary.family.active_minutes==null||summary.family.active_minutes>=0,true);
   assert.equal((await fetch(origin+'/api/analytics/v1/portfolio?period=7')).status,401);
-  const admin=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'admin@helloamerica.local',password:'hello-america'})});
+  const admin=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'admin@helloamerica.com',password:'hello-america'})});
   assert.equal(admin.status,200);
   const cookie=(admin.headers.getSetCookie?.()||[admin.headers.get('set-cookie')]).filter(Boolean).map(v=>v.split(';')[0]).join('; ');
   const portfolio=await (await fetch(origin+'/api/analytics/v1/portfolio?period=7',{headers:{cookie}})).json();

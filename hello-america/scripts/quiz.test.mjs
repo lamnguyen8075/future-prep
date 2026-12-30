@@ -78,7 +78,7 @@ test('family quiz questions and answers persist for the signed-in account',async
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+server.address().port;
  try{
-  const login=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'family@helloamerica.local',password:'hello-america'})});
+  const login=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'family@helloamerica.com',password:'hello-america'})});
   assert.equal(login.status,200);
   const cookie=cookieHeader(login);
   const family=await login.json();
@@ -95,7 +95,7 @@ test('family quiz questions and answers persist for the signed-in account',async
   const history=await (await fetch(origin+'/api/quiz/history',{headers:{cookie}})).json();
   assert.equal(history.items[0].id,payload.question.id);
   assert.equal(history.items[0].answer.choice_index,1);
-  const admin=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'admin@helloamerica.local',password:'hello-america'})});
+  const admin=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'admin@helloamerica.com',password:'hello-america'})});
   const adminCookie=cookieHeader(admin);
   const memberHistory=await (await fetch(origin+'/api/quiz/history?user_id='+encodeURIComponent(family.user.id),{headers:{cookie:adminCookie}})).json();
   assert.ok(memberHistory.items.some(item=>item.id===payload.question.id&&item.answer));

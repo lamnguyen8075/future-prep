@@ -16,10 +16,14 @@ alter table public.journey_users disable row level security;
 
 grant select, insert, update, delete on public.journey_users to anon, authenticated;
 
+update public.journey_users
+set username = replace(username, '@helloamerica.local', '@helloamerica.com')
+where username like '%@helloamerica.local';
+
 insert into public.journey_users (username, password, name, role)
 values
-  ('admin@helloamerica.local', 'hello-america', 'Admin', 'admin'),
-  ('family@helloamerica.local', 'hello-america', 'Gia đình mẫu', 'family'),
+  ('admin@helloamerica.com', 'hello-america', 'Admin', 'admin'),
+  ('family@helloamerica.com', 'hello-america', 'Gia đình mẫu', 'family'),
   ('tien@helloamerica.com', 'Bubu09!', 'Tien', 'family'),
   ('tuanle@helloamerica.com', 'Lanle', 'Tuan Le', 'family'),
   ('lanle@helloamerica.com', 'Tuanle', 'Lan Le', 'family'),

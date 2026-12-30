@@ -16,8 +16,14 @@ export async function createMongoAccounts(db,{adminEmail,adminPassword}={}){
   );
  };
  const seedAdmin=async()=>{
-  const email=String(adminEmail||'admin@helloamerica.local').trim().toLowerCase();
+  const email=String(adminEmail||'admin@helloamerica.com').trim().toLowerCase();
   const password=String(adminPassword||'hello-america');
+  const locals=await users.find({email:{$regex:'@helloamerica\\.local$'}}).toArray();
+  for(const local of locals){
+   const next=local.email.replace(/@helloamerica\.local$/,'@helloamerica.com');
+   await users.updateOne({id:local.id},{$set:{email:next}});
+   await touchProfile({...local,email:next});
+  }
   const mentors=await users.find({role:'mentor'}).toArray();
   for(const mentor of mentors){
    await users.updateOne({id:mentor.id},{$set:{role:'admin',name:mentor.name==='Mentor'?'Admin':mentor.name}});
@@ -35,7 +41,7 @@ export async function createMongoAccounts(db,{adminEmail,adminPassword}={}){
   await touchProfile(user,{consent:false,metrics:null,quiz_count:0});
  };
  const seedFamily=async()=>{
-  const email='family@helloamerica.local';
+  const email='family@helloamerica.com';
   if(await users.findOne({email}))return;
   const id=randomUUID();
   const user={id,email,name:'Gia đình mẫu',role:'family',workspace_id:randomUUID(),password:hashPassword('hello-america'),created_at:new Date().toISOString()};
