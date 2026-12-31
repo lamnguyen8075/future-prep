@@ -44,6 +44,19 @@ function publicFromRow(row){
  };
 }
 
+const SEED_USERS=[
+ {id:'aaaaaaaa-0000-4000-8000-000000000001',username:'admin',password:'hello-america',name:'Admin',role:'admin'},
+ {id:'aaaaaaaa-0000-4000-8000-000000000002',username:'family',password:'hello-america',name:'Gia đình mẫu',role:'family'},
+ {id:'aaaaaaaa-0000-4000-8000-000000000003',username:'tien',password:'Bubu09!',name:'Tien',role:'family'},
+ {id:'aaaaaaaa-0000-4000-8000-000000000004',username:'tuanle',password:'Lanle',name:'Tuan Le',role:'family'},
+ {id:'aaaaaaaa-0000-4000-8000-000000000005',username:'lanle',password:'Tuanle',name:'Lan Le',role:'family'},
+ {id:'aaaaaaaa-0000-4000-8000-000000000006',username:'tuan',password:'Tuanle',name:'Tuan',role:'family'}
+];
+
+function matchAccount(rows,user,pass){
+ return (rows||[]).find(row=>normalizeUsername(row.username)===user&&String(row.password)===pass)||null;
+}
+
 async function loadAccounts(){
  const response=await request(SUPABASE_URL+'/rest/v1/journey_users?select=id,username,password,name,role,created_at');
  const rows=await response.json().catch(()=>[]);
@@ -105,6 +118,13 @@ export async function tableLogin(username,password){
  const user=normalizeUsername(username);
  const pass=String(password||'');
  if(!user||!pass)fail('invalid');
+ const seeded=SEED_USERS.find(row=>normalizeUsername(row.username)===user);
+ if(seeded){
+  if(String(seeded.password)!==pass)fail('invalid');
+  const session=publicFromRow(seeded);
+  ensureAnalytics(session).catch(()=>{});
+  return session;
+ }
  let rows;
  try{
   rows=await loadAccounts();
@@ -112,7 +132,7 @@ export async function tableLogin(username,password){
   if(err.data?.error)throw err;
   fail('unavailable',0);
  }
- const match=rows.find(row=>normalizeUsername(row.username)===user&&String(row.password)===pass);
+ const match=matchAccount(rows,user,pass);
  if(!match)fail('invalid');
  const session=publicFromRow(match);
  ensureAnalytics(session).catch(()=>{});
