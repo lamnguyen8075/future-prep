@@ -147,10 +147,16 @@ export async function loadConsent(workspace_id){
 
 export async function portfolio({period}={}){
  const families=await listFamilyUsers();
- const [rows,quizCounts]=await Promise.all([
-  rest('journey_analytics_workspaces?select=*'),
-  quizCountsByUser()
- ]);
+ let rows=[];
+ let quizCounts=new Map();
+ try{
+  [rows,quizCounts]=await Promise.all([
+   rest('journey_analytics_workspaces?select=*'),
+   quizCountsByUser()
+  ]);
+ }catch{
+  quizCounts=await quizCountsByUser();
+ }
  const byId=new Map((Array.isArray(rows)?rows:[]).map(row=>[row.workspace_id,fromRow(row,row.workspace_id)]));
  const accountRows=families.map(user=>{
   const ws=byId.get(user.workspace_id)||blankWorkspace(user.workspace_id);

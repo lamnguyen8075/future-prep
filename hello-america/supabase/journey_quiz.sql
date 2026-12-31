@@ -35,3 +35,5 @@ alter table public.journey_quiz_answers disable row level security;
 
 grant select, insert, update, delete on public.journey_quiz_questions to anon, authenticated;
 grant select, insert, update, delete on public.journey_quiz_answers to anon, authenticated;
+
+notify pgrst, 'reload schema';

@@ -44,20 +44,38 @@ function publicFromRow(row){
  };
 }
 
-const SEED_USERS=[
- {id:'aaaaaaaa-0000-4000-8000-000000000001',username:'admin',password:'hello-america',name:'Admin',role:'admin'},
- {id:'aaaaaaaa-0000-4000-8000-000000000002',username:'family',password:'hello-america',name:'Gia đình mẫu',role:'family'},
- {id:'aaaaaaaa-0000-4000-8000-000000000003',username:'tien',password:'Bubu09!',name:'Tien',role:'family'},
- {id:'aaaaaaaa-0000-4000-8000-000000000004',username:'tuanle',password:'tuanle',name:'Tuan Le',role:'family'},
- {id:'aaaaaaaa-0000-4000-8000-000000000005',username:'lanle',password:'lanle',name:'Lan Le',role:'family'}
+const KNOWN_USERS=[
+ {id:'52a3d2d7-7187-4eb9-affb-efa71d952592',username:'admin',password:'hello-america',name:'Admin',role:'admin'},
+ {id:'a2e50173-dbaa-4c3a-8545-cc54b5eab609',username:'family',password:'hello-america',name:'Gia đình mẫu',role:'family'},
+ {id:'93567512-877b-400d-a56a-26b4739785d2',username:'tien',password:'Bubu09!',name:'Tien',role:'family'},
+ {id:'8d427413-f5b8-4411-982e-f24a009de75c',username:'tuanle',password:'tuanle',name:'Tuan Le',role:'family'},
+ {id:'d15c8135-8c06-4aa7-9f7a-d149b705fed1',username:'lanle',password:'lanle',name:'Lan Le',role:'family'},
+ {id:'dd64da53-9ce6-4163-b84f-543b77543780',username:'tuan',password:'Tuanle',name:'Tuan',role:'family'}
 ];
 
 function matchAccount(rows,user,pass){
  return (rows||[]).find(row=>normalizeUsername(row.username)===user&&String(row.password)===pass)||null;
 }
 
+function knownByUsername(username){
+ const user=normalizeUsername(username);
+ return KNOWN_USERS.find(row=>normalizeUsername(row.username)===user)||null;
+}
+
+function remapKnownUser(user){
+ if(!user)return null;
+ const known=knownByUsername(user.email||user.username);
+ if(!known)return user;
+ return publicFromRow({...known,created_at:user.created_at||null});
+}
+
+function knownFamilyUsers(){
+ return KNOWN_USERS.filter(row=>row.role==='family').map(publicFromRow);
+}
+
 async function loadAccounts(){
- const response=await request(SUPABASE_URL+'/rest/v1/journey_users?select=id,username,password,name,role,created_at');
+ const timeout=typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(4000):undefined;
+ const response=await request(SUPABASE_URL+'/rest/v1/journey_users?select=id,username,password,name,role,created_at',{signal:timeout});
  const rows=await response.json().catch(()=>[]);
  if(!response.ok)fail('unavailable',response.status);
  return Array.isArray(rows)?rows:[];
@@ -67,7 +85,10 @@ export function readStoredUser(){
  try{
   const raw=localStorage.getItem(STORE);
   const user=raw?JSON.parse(raw):null;
-  return user&&user.id&&user.email?user:null;
+  if(!user||!user.id||!user.email)return null;
+  const next=remapKnownUser(user);
+  if(next&&(next.id!==user.id||next.workspace_id!==user.workspace_id))writeStoredUser(next);
+  return next;
  }catch{
   return null;
  }
@@ -117,25 +138,25 @@ export async function tableLogin(username,password){
  const user=normalizeUsername(username);
  const pass=String(password||'');
  if(!user||!pass)fail('invalid');
- const seeded=SEED_USERS.find(row=>normalizeUsername(row.username)===user);
- if(seeded){
-  if(String(seeded.password)!==pass)fail('invalid');
-  const session=publicFromRow(seeded);
+ try{
+  const rows=await loadAccounts();
+  const match=matchAccount(rows,user,pass);
+  if(!match)fail('invalid');
+  const session=publicFromRow(match);
   ensureAnalytics(session).catch(()=>{});
   return session;
- }
- let rows;
- try{
-  rows=await loadAccounts();
  }catch(err){
+  if(err.data?.error==='invalid')throw err;
+  const known=matchAccount(KNOWN_USERS,user,pass);
+  if(known){
+   const session=publicFromRow(known);
+   ensureAnalytics(session).catch(()=>{});
+   return session;
+  }
+  if(knownByUsername(user))fail('invalid');
   if(err.data?.error)throw err;
   fail('unavailable',0);
  }
- const match=matchAccount(rows,user,pass);
- if(!match)fail('invalid');
- const session=publicFromRow(match);
- ensureAnalytics(session).catch(()=>{});
- return session;
 }
 
 export async function tableRegister({name,email,password}){
@@ -183,6 +204,9 @@ export async function rest(path,{method='GET',body,prefer}={}){
 }
 
 export async function listFamilyUsers(){
- const rows=await rest('journey_users?role=eq.family&select=id,username,name,role,created_at&order=created_at.asc');
- return (Array.isArray(rows)?rows:[]).map(publicFromRow);
+ try{
+  const rows=await rest('journey_users?role=eq.family&select=id,username,name,role,created_at&order=created_at.asc');
+  if(Array.isArray(rows)&&rows.length)return rows.map(publicFromRow);
+ }catch{}
+ return knownFamilyUsers();
 }
