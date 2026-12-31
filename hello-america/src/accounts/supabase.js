@@ -67,6 +67,40 @@ export function writeStoredUser(user){
  return user||null;
 }
 
+async function ensureAnalytics(user){
+ if(!user?.id||user.role!=='family'||!user.workspace_id)return user;
+ const now=new Date().toISOString();
+ const prefer={Prefer:'resolution=ignore-duplicates,return=minimal'};
+ await request(SUPABASE_URL+'/rest/v1/journey_analytics_workspaces?on_conflict=workspace_id',{
+  method:'POST',
+  headers:prefer,
+  body:JSON.stringify({
+   workspace_id:user.workspace_id,
+   user_id:user.id,
+   consent:true,
+   consent_version:1,
+   consent_updated_at:now,
+   clocks:{},
+   events:[],
+   rejected:0,
+   duplicates:0,
+   updated_at:now
+  })
+ });
+ await request(SUPABASE_URL+'/rest/v1/journey_analytics_profiles?on_conflict=workspace_id',{
+  method:'POST',
+  headers:prefer,
+  body:JSON.stringify({
+   workspace_id:user.workspace_id,
+   user_id:user.id,
+   consent:true,
+   quiz_count:0,
+   updated_at:now
+  })
+ });
+ return user;
+}
+
 export async function tableLogin(username,password){
  const user=normalizeUsername(username);
  const pass=String(password||'');
@@ -80,7 +114,9 @@ export async function tableLogin(username,password){
  }
  const match=rows.find(row=>normalizeUsername(row.username)===user&&String(row.password)===pass);
  if(!match)fail('invalid');
- return publicFromRow(match);
+ const session=publicFromRow(match);
+ ensureAnalytics(session).catch(()=>{});
+ return session;
 }
 
 export async function tableRegister({name,email,password}){
@@ -106,7 +142,9 @@ export async function tableRegister({name,email,password}){
  }
  const found=Array.isArray(rows)?rows[0]:rows;
  if(!found)fail('unavailable',0);
- return publicFromRow(found);
+ const session=publicFromRow(found);
+ ensureAnalytics(session).catch(()=>{});
+ return session;
 }
 
 export async function rest(path,{method='GET',body,prefer}={}){

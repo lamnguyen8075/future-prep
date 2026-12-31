@@ -53,3 +53,42 @@ alter table public.journey_analytics_profiles disable row level security;
 grant select, insert, update, delete on public.journey_analytics_workspaces to anon, authenticated;
 grant select, insert, update, delete on public.journey_analytics_events to anon, authenticated;
 grant select, insert, update, delete on public.journey_analytics_profiles to anon, authenticated;
+
+-- Tie every family account to analytics. Workspace id is journey:{user.id}, not the login name.
+insert into public.journey_analytics_workspaces (
+  workspace_id, user_id, consent, consent_version, consent_updated_at,
+  clocks, events, rejected, duplicates, updated_at
+)
+select
+  'journey:' || id::text,
+  id,
+  true,
+  1,
+  now(),
+  '{}'::jsonb,
+  '[]'::jsonb,
+  0,
+  0,
+  now()
+from public.journey_users
+where role = 'family'
+on conflict (workspace_id) do update
+set
+  user_id = excluded.user_id,
+  consent = true;
+
+insert into public.journey_analytics_profiles (
+  workspace_id, user_id, consent, quiz_count, updated_at
+)
+select
+  'journey:' || id::text,
+  id,
+  true,
+  0,
+  now()
+from public.journey_users
+where role = 'family'
+on conflict (workspace_id) do update
+set
+  user_id = excluded.user_id,
+  consent = true;
