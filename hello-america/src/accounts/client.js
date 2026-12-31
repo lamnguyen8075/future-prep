@@ -1,6 +1,6 @@
 import {readStoredUser,tableLogin,tableRegister,writeStoredUser} from './supabase.js';
 
-let current=null;
+let current=readStoredUser();
 
 export function currentUser(){
  return current;

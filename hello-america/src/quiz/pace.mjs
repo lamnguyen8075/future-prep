@@ -2,8 +2,8 @@ export const QUIZ_LEARN_ROUTES=new Set(['city','section','school','housing','car
 export const QUIZ_PAUSE_DEST=new Set(['home','city','journey','backpack','compare']);
 export const QUIZ_SKIP_DEST=new Set(['quiz','login','account','monitor','assets','mentor','members','shared','admin']);
 export const QUIZ_FIRST_PAGES=1;
-export const QUIZ_NEXT_PAGES=2;
-export const QUIZ_MIN_GAP_MS=45000;
+export const QUIZ_NEXT_PAGES=1;
+export const QUIZ_MIN_GAP_MS=8000;
 
 export function quizDestRoute(route){
  return String(route||'').split(':')[0];

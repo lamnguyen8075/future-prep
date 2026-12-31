@@ -1,9 +1,10 @@
 import {chapters,topicCatalog,questionOptions,cities,stateByCode,resolveCatalogCity} from './catalog.js';
 import {artwork,cityArt,cityArtNote} from './assets.js';
 import {cityPhoto,photoSource} from './place-photos.js';
-import {esc,attr,pic,icon,button,card,sectionTitle,pageHead,tile,mascot,companion,sourceStatus,empty,progress,grid,arrow,displayTitle,displayName} from './components.js';
+import {esc,attr,pic,icon,button,card,sectionTitle,pageHead,tile,mascot,companion,sourceStatus,empty,progress,grid,arrow,displayTitle,displayName,plainVi,vi,jobBlurb} from './components.js';
 import {articles,articleByTitle,articleList,retrieved as articleRetrieved} from './articles.js';
 import {cityFact,citySources,retrieved as cityRetrieved} from './city-facts.js';
+import {cityIntro} from './city-intros.js';
 import {schoolsFor,schoolById,schoolCounts,schoolLevels,retrieved as schoolRetrieved} from './city-schools.js';
 import {programsForSchool,localWorkforce,retrieved as aidRetrieved} from './aid-programs.js';
 import {housingFor,housingSources,retrieved as housingRetrieved} from './city-housing.js';
@@ -29,9 +30,9 @@ const isAdminUser=()=>{
  return role==='admin'||role==='mentor';
 };
 const familyNav=()=>{
- const items=[['home','map','Hành trình']];
+ const items=[['home','map','Bản đồ']];
  if(state.cityChosen)items.push(['city','home',state.selectedCity]);
- items.push(['journey','seedling','Kiến thức'],['quiz','chat','Câu hỏi']);
+ items.push(['journey','seedling','Đã xem'],['quiz','chat','Câu hỏi']);
  return items;
 };
 const appNav=()=>{
@@ -56,7 +57,7 @@ function uniqueStores(stores,n){
 }
 function moreNote(shown,total,label){
  if(total<=shown)return '';
- return '<p class="more-note">Hiện '+shown+' '+label+' để dễ đọc trước khi sang Mỹ. Còn '+(total-shown)+' mục khác.</p>';
+ return '<p class="more-note">Hiện '+shown+' '+label+'. Còn '+(total-shown)+' mục khác.</p>';
 }
 function firstSentence(text){
  const value=String(text||'').trim();
@@ -74,10 +75,10 @@ const quizPaceStore='hello-america-quiz-pace';
 let memberQuiz=[],memberQuizFor='',memberQuizLoading=false;
 let memberDaily=[],memberDailyFor='',memberDailyLoading=false;
 const schoolSources=[
- {label:'NCES Common Core of Data 2024–25',url:'https://nces.ed.gov/ccd/files.asp'},
- {label:'IPEDS Directory and Institutional Characteristics 2024',url:'https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx'},
- {label:'IPEDS Student Financial Aid 2023–24',url:'https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx'},
- {label:'College Scorecard',url:'https://collegescorecard.ed.gov/data/'}
+ {label:'Danh mục trường phổ thông liên bang 2024–25',url:'https://nces.ed.gov/ccd/files.asp'},
+ {label:'Danh mục trường cao đẳng và đại học 2024',url:'https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx'},
+ {label:'Số liệu hỗ trợ học phí trường 2023–24',url:'https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx'},
+ {label:'Bảng điểm trường đại học',url:'https://collegescorecard.ed.gov/data/'}
 ];
 let manifest=[];let timer;const byId=id=>document.getElementById(id);
 const money=n=>n==null?'Chưa công bố':'$'+Number(n).toLocaleString('en-US');
@@ -99,7 +100,7 @@ function showSidePanel(){
  return state.cityChosen&&locationRoutes.has(state.route);
 }
 const profileName=()=>currentUser()?.name||'Đăng nhập';
-const topbar=()=>'<header class="topbar">'+(showSidePanel()?'<button class="menu-toggle" data-action="menu" aria-label="Mở menu">☰</button>':'<button class="brand-inline" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button>')+'<div class="search"><span class="search-mark" aria-hidden="true"></span><input id="search-input" aria-label="Tìm chủ đề hay thành phố" placeholder="Tìm thành phố…" autocomplete="off" enterkeyhint="search"><div id="search-results" class="search-results" hidden></div></div><button class="profile" data-action="profile">'+pic(artwork.avatar,'','avatar')+'<span>'+esc(profileName())+'</span></button></header>';
+const topbar=()=>'<header class="topbar">'+(showSidePanel()?'<button class="menu-toggle" data-action="menu" aria-label="Mở menu">☰</button>':'')+'<button class="brand-inline" data-nav="home" aria-label="Mít du ký">'+pic(artwork.logo,'Mít du ký')+'</button><div class="search"><span class="search-mark" aria-hidden="true"></span><input id="search-input" aria-label="Tìm thành phố" placeholder="Tìm thành phố…" autocomplete="off" enterkeyhint="search"><div id="search-results" class="search-results" hidden></div></div><button class="profile" data-action="profile">'+pic(artwork.avatar,'','avatar')+'<span>'+esc(profileName())+'</span></button></header>';
 function nav(){
  if(!showSidePanel())return '';
  const active=['city','compare','section','school','housing','cars'].includes(state.route)?'city':state.route==='resource'?(state.cityChosen?'city':'home'):state.route==='states'?'home':state.route;
@@ -116,9 +117,9 @@ function dock(){
  const cityActive=['city','section','school','housing','cars'].includes(route);
  const items=[
   {nav:'home',icon:'map',label:'Bản đồ',current:route==='home'||route==='states'},
-  {nav:city?'city':'home',icon:'home',label:city?shortPlace(state.selectedCity):'Nơi',current:cityActive},
-  {nav:'journey',icon:'seedling',label:'Đã học',current:route==='journey'},
-  {action:'profile',icon:'id',label:currentUser()?'Tôi':'Vào',current:route==='login'||route==='account'}
+  {nav:city?'city':'home',icon:'home',label:city?shortPlace(state.selectedCity):'Thành phố',current:cityActive},
+  {nav:'journey',icon:'seedling',label:'Đã xem',current:route==='journey'},
+  {action:'profile',icon:'id',label:currentUser()?'Tài khoản':'Đăng nhập',current:route==='login'||route==='account'}
  ];
  return '<nav class="app-dock" aria-label="Lối tắt điện thoại">'+items.map(item=>{
   const current=item.current?' aria-current="page"':'';
@@ -126,8 +127,12 @@ function dock(){
   return '<button type="button" class="dock-item'+(item.current?' active':'')+'" '+attr+current+'>'+icon(item.icon)+'<span>'+esc(item.label)+'</span></button>';
  }).join('')+'</nav>';
 }
-function shell(content){return '<div class="app'+(showSidePanel()?'':' no-sidebar')+'">'+nav()+(showSidePanel()?'<button class="sidebar-scrim" data-action="menu" aria-label="Đóng menu"></button>':'')+topbar()+'<main id="main" class="main" tabindex="-1">'+content+'<footer class="app-footer">Mít du ký · Bản mẫu. Tài khoản dùng để đăng nhập và ghi mức dùng.</footer></main>'+dock()+'</div>';}
-const note='Số liệu thành phố lấy từ Census ACS 2024 và NOAA. Trường học lấy từ NCES CCD, IPEDS và College Scorecard. Bài chủ đề tóm tắt từ trang chính phủ, kèm đường dẫn nguồn.';
+function signedIn(){return !!currentUser()}
+function shell(content){
+ if(!signedIn())return '<div class="app no-sidebar login-gate"><header class="topbar login-topbar"><span class="brand-inline">'+pic(artwork.logo,'Mít du ký')+'</span></header><main id="main" class="main" tabindex="-1">'+content+'</main></div>';
+ return '<div class="app'+(showSidePanel()?'':' no-sidebar')+'">'+nav()+(showSidePanel()?'<button class="sidebar-scrim" data-action="menu" aria-label="Đóng menu"></button>':'')+topbar()+'<main id="main" class="main" tabindex="-1">'+content+'<footer class="app-footer">Mít du ký · Giúp gia đình tìm hiểu trước khi sang Mỹ.</footer></main>'+dock()+'</div>';
+}
+const note='Số liệu thành phố lấy từ điều tra dân số Mỹ 2024 và cơ quan thời tiết Mỹ. Trường học lấy từ danh mục trường của chính phủ. Mỗi bài có đường dẫn nguồn.';
 const railLayout=(body)=>'<div class="flow">'+body+'</div>';
 function sectionLabel(id){
  const chapter=chapters.find(c=>c.id===id);
@@ -199,15 +204,15 @@ function learnKey(){
  return '';
 }
 function praiseFor(key){
- if(key.startsWith('arrive:'))return 'Bạn đã mở hồ sơ '+state.selectedCity+'. Cứ chuẩn bị từng bước, chưa cần nhớ hết.';
+ if(key.startsWith('arrive:'))return 'Bạn đã mở '+state.selectedCity+'. Cứ xem từng mục, chưa cần nhớ hết.';
  if(key.startsWith('section:')){
   const id=key.split(':').pop();
   const chapter=chapters.find(c=>c.id===id);
-  return 'Hay quá! Bạn vừa tìm hiểu '+(chapter?chapter.name.toLowerCase():'một chủ đề')+' tại '+state.selectedCity+'.';
+  return 'Bạn vừa xem '+(chapter?chapter.name.toLowerCase():'một mục')+' tại '+state.selectedCity+'.';
  }
- if(key.startsWith('school:'))return 'Bạn vừa mở thêm một ngôi trường. Kiến thức này sẽ theo bạn khi chọn nơi học.';
- if(key.startsWith('article:'))return 'Bạn vừa đọc xong một bài có nguồn. Cứ đi từng bước như vậy.';
- return 'Bạn vừa học thêm một điều mới.';
+ if(key.startsWith('school:'))return 'Bạn vừa mở một trường. Có thể xem lại khi cần.';
+ if(key.startsWith('article:'))return 'Bạn vừa đọc xong một bài. Cứ xem từng bước như vậy.';
+ return 'Bạn vừa xem thêm một điều mới.';
 }
 function markLearned(announce=false){
  const key=learnKey();
@@ -220,13 +225,13 @@ function markLearned(announce=false){
 }
 function knowledgeMeter(){
  const n=knowledgeCount();
- return '<div class="knowledge-meter"><strong>'+n+' điều đã học</strong>'+progress(Math.min(n,12),12)+'<p>'+(n?'Mỗi trang bạn mở đều được ghi lại.':'Bắt đầu từ bản đồ. Mỗi nơi bạn khám phá sẽ trở thành kiến thức của gia đình.')+'</p></div>';
+ return '<div class="knowledge-meter"><strong>'+n+' điều đã học</strong>'+progress(Math.min(n,12),12)+'<p>'+(n?'Mỗi trang bạn mở đều được ghi lại.':'Bấm bản đồ, chọn thành phố, rồi xem từng mục.')+'</p></div>';
 }
 function nextStop(){
  if(!state.cityChosen)return null;
  const chapter=chapters.find(ch=>!state.learned.has('section:'+cityKey()+':'+ch.id));
- if(chapter)return {label:'Trạm tiếp theo · '+chapter.name,action:'section:'+state.selectedState+':'+state.selectedCity+':'+chapter.id};
- return {label:'Xem kiến thức đã học',action:'nav:journey'};
+ if(chapter)return {label:'Tiếp theo: '+chapter.name,action:'section:'+state.selectedState+':'+state.selectedCity+':'+chapter.id};
+ return {label:'Xem những gì đã mở',action:'nav:journey'};
 }
 function kit(id,props){
  return '<div class="ha-ui"><div class="ha-component-host">'+renderComponent(id,props)+'</div></div>';
@@ -243,8 +248,8 @@ function homeSteps(){
  const steps=[
   {id:'map',title:'Khám phá bản đồ',icon:'map',status:started?'done':'current'},
   {id:'city',title:'Chọn thành phố',icon:'home',status:state.cityChosen?'done':started?'current':'next'},
-  {id:'stops',title:'Đi năm trạm',icon:'trail',status:stopsDone?'done':state.cityChosen?'current':'next'},
-  {id:'learn',title:'Xem kiến thức',icon:'seedling',status:stopsDone?'current':'next'}
+  {id:'stops',title:'Xem năm mục',icon:'trail',status:stopsDone?'done':state.cityChosen?'current':'next'},
+  {id:'learn',title:'Xem lại',icon:'seedling',status:stopsDone?'current':'next'}
  ];
  return '<ol class="home-steps" aria-label="Các bước cần làm">'+steps.map((s,i)=>'<li><button type="button" class="home-step '+s.status+'" data-action="home-step:'+s.id+'" '+(s.status==='current'?'aria-current="step"':'')+'><span class="home-step-num">'+(s.status==='done'?'✓':String(i+1))+'</span>'+icon(s.icon)+'<strong>'+esc(s.title)+'</strong></button></li>').join('')+'</ol>';
 }
@@ -254,7 +259,7 @@ function knowledgeChip(){
 }
 function cityRoadmap(){
  const next=nextStop();
- return kit('journey-roadmap',{id:'city-stops',title:'Đường đi năm trạm',steps:chapters.map(ch=>{
+ return kit('journey-roadmap',{id:'city-stops',title:'Năm mục cần xem',steps:chapters.map(ch=>{
   const done=state.learned.has('section:'+cityKey()+':'+ch.id);
   const current=next&&next.action==='section:'+state.selectedState+':'+state.selectedCity+':'+ch.id;
   return {id:ch.id,title:ch.name,icon:chapterIcon(ch.id),status:done?'done':current?'current':'next'};
@@ -281,19 +286,19 @@ function home(){
  const selected=state.mapState?` selected-state="${attr(state.mapState)}"`:'';
  const started=state.journeyStarted||state.learned.size>0;
  const start=card('<div class="journey-start">'+mascot(started?'map':'wave')+homeSteps()+knowledgeChip()+'</div>','journey-card');
- return '<div class="home-page'+(state.mapState?' has-map-state':'')+'">'+pageHead('Chuẩn bị sang Mỹ','Chọn một thành phố trên bản đồ.')+'<div class="home-layout"><hello-america-map'+selected+'></hello-america-map>'+start+'<div class="home-hero">'+kit('illustrated-hero',{id:'hero-home',title:'Một hành trình mới cùng Mít',description:'Mỗi nơi chỉ giữ vài điều cần biết trước khi sang Mỹ.',imageFolder:'scenes',image:'explorer-hero',cta:'Mở bản đồ',theme:'sage'})+'</div></div></div>';
+ return '<div class="home-page'+(state.mapState?' has-map-state':'')+'">'+pageHead('Chuẩn bị sang Mỹ','Bấm một bang trên bản đồ, rồi chọn thành phố.')+'<div class="home-layout"><hello-america-map'+selected+'></hello-america-map>'+start+'<div class="home-hero">'+kit('illustrated-hero',{id:'hero-home',title:'Cùng Mít tìm hiểu nước Mỹ',description:'Mỗi thành phố chỉ giữ vài điều cần biết trước khi đi.',imageFolder:'scenes',image:'explorer-hero',cta:'Mở bản đồ',theme:'sage'})+'</div></div></div>';
 }
 function cityPage(){
  const s=stateByCode(state.selectedState), c=state.selectedCity, fact=cityFact(s.code,c), counts=schoolCounts(s.code,c);
  const rows=fact?[...housingRows(fact),['Thu nhập hộ gia đình',fact.income]]:[];
- const geo=fact?'<p class="lead">'+esc(c)+' có khoảng '+esc(fact.population.toLocaleString('vi-VN'))+' người. Đây là vài số để hình dung thành phố trước khi đi.</p>':'';
- const schoolNote=counts?'<p class="lead">Có trường trung học, cao đẳng và đại học. Mở trạm Học tập để xem vài ví dụ.</p>':'';
+ const geo=fact?'<p class="lead">'+esc(c)+' có khoảng '+esc(fact.population.toLocaleString('vi-VN'))+' người. Đây là vài số để biết thành phố này.</p>':'';
+ const schoolNote=counts?'<p class="lead">Có trường trung học, cao đẳng và đại học. Mở mục Học tập để xem vài ví dụ.</p>':'';
  const prog=cityProgress(s.code,c);
  const next=nextStop();
  const photo=cityPhoto(c,s.code);
- const photoNote=photo?'<p class="lead photo-credit">Ảnh: '+esc(photo.landmark)+' · '+esc(photo.artist)+' · '+esc(photo.license)+'. '+sourceLink(photo.page,'Wikimedia Commons')+'</p>':'';
+ const photoNote=photo?'<p class="lead photo-credit">Ảnh: '+esc(photo.landmark)+' · '+esc(photo.artist)+' · '+esc(photo.license)+'. '+sourceLink(photo.page,'kho ảnh công cộng')+'</p>':'';
  const sources=fact?[...citySources(fact),photoSource(photo)].filter(Boolean):[];
- const body=card('<div class="city-hero"><img class="cover" src="'+attr(cityArt(c,s.code))+'" alt="'+attr(cityArtNote(c,s.code))+'" decoding="async"></div><div class="city-meta"><span>'+esc(cityArtNote(c,s.code))+'</span><span>Hồ sơ chuẩn bị</span></div>'+photoNote+geo+schoolNote+factList(rows))+card(sectionTitle('Năm trạm chuẩn bị tại '+c,'Đi lần lượt. Mỗi trạm chỉ giữ những điều cần biết trước khi sang Mỹ.')+knowledgeMeterCity(prog)+cityJourney()+(next?'<div class="button-row">'+button(next.label,next.action,'primary')+'</div>':''))+(sources.length?sourceStatus(sources,cityRetrieved):'');
+ const body=card('<div class="city-hero"><img class="cover" src="'+attr(cityArt(c,s.code))+'" alt="'+attr(cityArtNote(c,s.code))+'" decoding="async"></div><div class="city-meta"><span>'+esc(cityArtNote(c,s.code))+'</span><span>Thông tin thành phố</span></div>'+photoNote+geo+schoolNote+factList(rows))+card(sectionTitle('Năm trạm chuẩn bị tại '+c,'Xem lần lượt. Mỗi mục chỉ giữ những điều cần biết trước khi đi.')+knowledgeMeterCity(prog)+cityJourney()+(next?'<div class="button-row">'+button(next.label,next.action,'primary')+'</div>':''))+(sources.length?sourceStatus(sources,cityRetrieved):'');
  return cityCrumb()+pageHead(c,s.name)+railLayout(body);
 }
 function knowledgeMeterCity(prog){
@@ -306,7 +311,7 @@ function localBanner(){
 }
 function schoolCard(level,school){
  const meta=level==='high'?(displayName(school.district)+' · lớp '+school.grades):(school.city+(school.serving?' · phục vụ khu vực này':'')+(school.control?' · '+school.control:''));
- return '<button class="school-row" data-action="school:'+attr(state.selectedState)+':'+attr(state.selectedCity)+':'+attr(level)+':'+attr(school.id)+'"><div><span class="listing-title">'+esc(displayName(school.name))+'</span><small>'+esc(meta)+'</small></div>'+arrow+'</button>';
+ return '<button class="school-row" data-action="school:'+attr(state.selectedState)+':'+attr(state.selectedCity)+':'+attr(level)+':'+attr(school.id)+'"><div><span class="listing-title">'+vi(displayName(school.name))+'</span><small>'+vi(meta)+'</small></div>'+arrow+'</button>';
 }
 function educationSection(){
  const pack=currentPack();
@@ -319,7 +324,7 @@ function educationSection(){
   const list=items.length?groups.map(([name,rows])=>'<div class="school-group">'+(name.trim()?'<h3>'+esc(displayName(name))+'</h3>':'')+rows.map(s=>schoolCard(id,s)).join('')+'</div>').join(''):empty('Không có trường khớp bộ lọc.');
   return card(sectionTitle(vi,matched.length+' trường · vài ví dụ để hình dung')+'<div class="school-list">'+list+'</div>'+(q?'':moreNote(items.length,matched.length,'trường')));
  }).join('');
- return cityCrumb('Học tập')+pageHead('Học tập tại '+state.selectedCity,'Trước khi sang Mỹ, chỉ cần biết thành phố có những bậc học nào. Danh sách đầy đủ có thể tìm sau.')+card('<label class="school-filter-label" for="school-filter">Tìm trường nếu đã có tên</label><input id="school-filter" value="'+attr(state.schoolQuery)+'" placeholder="Ví dụ: Houston Community College, Ardrey Kell…">')+levels+sourceStatus(schoolSources,schoolRetrieved)+'<div class="button-row">'+button('Cách ghi danh high school','topic:High school','secondary')+button('FAFSA và community college','topic:Community college','secondary')+'</div>';
+ return cityCrumb('Học tập')+pageHead('Học tập tại '+state.selectedCity,'Xem trường trung học, cao đẳng và đại học ở đây.')+card('<label class="school-filter-label" for="school-filter">Tìm trường nếu đã có tên</label><input id="school-filter" value="'+attr(state.schoolQuery)+'" placeholder="Ví dụ: Houston Community College, Ardrey Kell…">')+levels+sourceStatus(schoolSources,schoolRetrieved)+'<div class="button-row">'+button('Cách ghi danh trường trung học','topic:High school','secondary')+button('Hỗ trợ học phí cao đẳng cộng đồng','topic:Community college','secondary')+'</div>';
 }
 function groupBy(items,fn){
  const map=new Map();
@@ -334,39 +339,39 @@ function schoolPage(){
  const facts=level==='high'?[
   ['Học khu',displayName(school.district)],['Cấp lớp',school.grades],['Địa chỉ',school.address],['Điện thoại',school.phone||'Chưa công bố']
  ]:[
-  ['Thành phố campus',school.city+(school.serving?' · phục vụ khu vực đang xem':'')],['Loại hình',school.control],
+  ['Thành phố cơ sở',school.city+(school.serving?' · phục vụ khu vực đang xem':'')],['Loại hình',school.control],
   ['Học phí trong bang',money(school.tuitionIn)],['Chi phí năm học',money(school.cost)]
  ];
  const links=[
   school.website?['Trang trường',school.website]:null,
   school.districtWebsite?['Trang học khu',school.districtWebsite]:null,
-  school.aidUrl?['Văn phòng financial aid',school.aidUrl]:null,
+  school.aidUrl?['Văn phòng hỗ trợ học phí',school.aidUrl]:null,
   school.applyUrl?['Nộp đơn',school.applyUrl]:null,
-  school.netPriceUrl?['Net Price Calculator',school.netPriceUrl]:null,
-  school.navigator?['College Navigator',school.navigator]:null,
-  school.scorecard?['College Scorecard',school.scorecard]:null
+  school.netPriceUrl?['Ước tính học phí thực trả',school.netPriceUrl]:null,
+  school.navigator?['So sánh trường',school.navigator]:null,
+  school.scorecard?['Bảng điểm trường',school.scorecard]:null
  ].filter(Boolean);
  const jobs=level==='high'?[
-  'Danh mục NCES không đăng tin tuyển dụng. Hỏi học khu về vị trí trợ giảng, văn phòng, hoặc vệ sinh trường.',
-  school.districtWebsite?'Mở trang học khu để tìm mục Careers / Employment.':'Học khu chưa công bố website trong CCD; dùng điện thoại hoặc địa chỉ trường.',
-  'BLS: 72% việc trợ giảng nằm ở trường tiểu học và trung học công lập địa phương.'
+  'Danh mục trường liên bang không đăng tin tuyển dụng. Hỏi học khu về vị trí trợ giảng, văn phòng, hoặc vệ sinh trường.',
+  school.districtWebsite?'Mở trang học khu để tìm mục tuyển dụng.':'Học khu chưa công bố trang mạng trong danh mục trường; dùng điện thoại hoặc địa chỉ trường.',
+  'Theo số liệu việc làm Mỹ, 72% việc trợ giảng nằm ở trường tiểu học và trung học công lập địa phương.'
  ]:[
-  school.employment?'IPEDS 2024: trường báo cáo có employment services cho sinh viên đang học, gồm hỗ trợ tìm việc bán thời gian để trang trải chi phí học.':'IPEDS 2024: trường không báo cáo employment services cho sinh viên đang học. Vẫn hỏi financial aid về Federal Work-Study.',
-  school.counseling?'Trường có academic/career counseling theo IPEDS.':'IPEDS không ghi nhận academic/career counseling.',
-  school.placement?'Trường có placement services cho người hoàn thành chương trình.':'IPEDS không ghi nhận placement services.',
-  'Federal Work-Study là việc bán thời gian khi đang học, do trường tham gia chương trình sắp xếp. Không có danh sách vị trí đang mở trong dữ liệu liên bang này.'
+  school.employment?'Trường có dịch vụ việc làm cho sinh viên đang học, gồm hỗ trợ tìm việc bán thời gian để trang trải chi phí học.':'Trường không báo cáo dịch vụ việc làm cho sinh viên đang học. Vẫn hỏi văn phòng hỗ trợ học phí về việc làm khi đang học.',
+  school.counseling?'Trường có tư vấn học tập và nghề nghiệp.':'Danh mục trường không ghi nhận tư vấn học tập và nghề nghiệp.',
+  school.placement?'Trường hỗ trợ tìm việc sau khi hoàn thành chương trình.':'Danh mục trường không ghi nhận hỗ trợ tìm việc sau tốt nghiệp.',
+  'Việc làm hỗ trợ học phí liên bang là việc bán thời gian khi đang học, do trường sắp xếp. Không có danh sách vị trí đang mở trong dữ liệu này.'
  ];
- const body=card('<div class="article-top"><div><h1>'+esc(displayName(school.name))+'</h1><span class="topic-tag">'+esc(schoolLevels.find(x=>x[0]===level)?.[2]||level)+'</span></div></div>'+factList(facts)+(links.length?'<div class="link-list">'+links.map(([n,u])=>'<a class="button secondary" href="'+attr(u)+'" target="_blank" rel="noopener noreferrer">'+esc(n)+'</a>').join('')+'</div>':''))+
-  card(sectionTitle('Hỗ trợ tài chính','Vài chương trình chính. Khi đến nơi, hỏi trường về hồ sơ cụ thể.')+take(programs,PREVIEW.aid).map(p=>'<div class="program-row"><h3>'+esc(p.title)+'</h3><p>'+esc(firstSentence(p.how))+'</p>'+sourceLink(p.url)+'</div>').join('')+moreNote(Math.min(programs.length,PREVIEW.aid),programs.length,'chương trình'))+
-  card(sectionTitle(level==='high'?'Khi đến nơi':'Khi đến nơi')+'<p class="lead">'+esc(jobs[0])+'</p>')+
-  sourceStatus([...schoolSources,{label:'Federal Student Aid',url:'https://studentaid.gov/'},...(level==='high'?[{label:'USDA National School Lunch Program',url:'https://www.fns.usda.gov/nslp'}]:[])],aidRetrieved);
+ const body=card('<div class="article-top"><div><h1>'+vi(displayName(school.name))+'</h1><span class="topic-tag">'+vi(schoolLevels.find(x=>x[0]===level)?.[2]||level)+'</span></div></div>'+factList(facts)+(links.length?'<div class="link-list">'+links.map(([n,u])=>'<a class="button secondary" href="'+attr(u)+'" target="_blank" rel="noopener noreferrer">'+vi(n)+'</a>').join('')+'</div>':''))+
+  card(sectionTitle('Hỗ trợ tài chính','Vài chương trình chính. Khi đến nơi, hỏi trường cách nộp đơn.')+take(programs,PREVIEW.aid).map(p=>'<div class="program-row"><h3>'+vi(p.title)+'</h3><p>'+vi(firstSentence(p.how))+'</p>'+sourceLink(p.url)+'</div>').join('')+moreNote(Math.min(programs.length,PREVIEW.aid),programs.length,'chương trình'))+
+  card(sectionTitle(level==='high'?'Khi đến nơi':'Khi đến nơi')+'<p class="lead">'+vi(jobs[0])+'</p>')+
+  sourceStatus([...schoolSources,{label:'Hỗ trợ học phí liên bang',url:'https://studentaid.gov/'},...(level==='high'?[{label:'Chương trình bữa trưa trường học',url:'https://www.fns.usda.gov/nslp'}]:[])],aidRetrieved);
  return cityCrumb(displayName(school.name))+railLayout(body);
 }
 function topicSection(){
  const t=topicCatalog[state.section];
- const extra=state.section==='career'?card(sectionTitle('Việc làm tại '+stateByCode(state.selectedState).name)+'<p>Thu nhập hộ tại '+esc(state.selectedCity)+': '+esc(cityFact(state.selectedState,state.selectedCity)?.income||'')+'.</p><p>Tìm việc và đào tạo qua cơ quan lao động tiểu bang.</p>'+(localWorkforce[state.selectedState]?'<a class="button secondary" href="'+attr(localWorkforce[state.selectedState].url)+'" target="_blank" rel="noopener noreferrer">'+esc(localWorkforce[state.selectedState].label)+'</a>':'')):
+  const extra=state.section==='career'?card(sectionTitle('Việc làm tại '+stateByCode(state.selectedState).name)+'<p>Thu nhập hộ tại '+esc(state.selectedCity)+': '+esc(cityFact(state.selectedState,state.selectedCity)?.income||'')+'.</p><p>Tìm việc và đào tạo qua cơ quan lao động bang.</p>'+(localWorkforce[state.selectedState]?'<a class="button secondary" href="'+attr(localWorkforce[state.selectedState].url)+'" target="_blank" rel="noopener noreferrer">'+esc(localWorkforce[state.selectedState].label)+'</a>':'')):
   state.section==='finance'?card(sectionTitle('Chi phí sinh hoạt tại '+state.selectedCity)+factList([...housingRows(cityFact(state.selectedState,state.selectedCity)),['Thu nhập hộ',cityFact(state.selectedState,state.selectedCity)?.income||'Chưa công bố']])):'';
- const tiles=t.items.map(([n,en,ic,color])=>tile(n,en,'topic:'+n,ic,color)).join('');
+ const tiles=t.items.map(([n,en,ic,color])=>tile(/^[A-Za-z]/.test(n)?en:n,/^[A-Za-z]/.test(n)?'':en,'topic:'+n,ic,color)).join('');
  return cityCrumb(t.title)+pageHead(t.title+' · '+state.selectedCity,t.intro)+localBanner()+extra+railLayout(grid(tiles,3)+card(sectionTitle('Thông tin kiểm chứng')+'<p>'+esc(note)+'</p>'));
 }
 function moneyMonth(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
@@ -383,7 +388,7 @@ function housingRows(fact){
  return [['Giá nhà thuê trung bình','Chưa công bố'],['Giá nhà bán trung bình','Chưa công bố']];
 }
 function factList(rows){
- return '<dl class="fact-list">'+rows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+ return '<dl class="fact-list">'+rows.map(([label,value])=>'<div><dt>'+vi(label)+'</dt><dd>'+vi(value)+'</dd></div>').join('')+'</dl>';
 }
 function mealTable(headers,rows){
  return '<div class="table-scroll"><table class="meal-table"><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+esc(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -420,9 +425,9 @@ function vietMealBlock(){
    ['Mỗi năm',moneyMonth(vietMeal.annual)]
   ])+
   '<p class="lead">Lần đi chợ đầu có thể tốn thêm $'+vietMeal.firstTripLow+'–$'+vietMeal.firstTripHigh+' để mua chai nước mắm, dầu ăn và gia vị đầy đủ.</p></details>'+
-  sourceLink(vietMeal.blsUrl,'BLS giá thực phẩm trung bình')+
-  sourceLink(vietMeal.blsTableUrl,'BLS tháng 11/2026')+
-  sourceLink(foodPlan.url,'USDA Food Plans')+'</div>';
+  sourceLink(vietMeal.blsUrl,'Giá thực phẩm trung bình')+
+  sourceLink(vietMeal.blsTableUrl,'Giá thực phẩm tháng 11/2026')+
+  sourceLink(foodPlan.url,'Kế hoạch ăn uống')+'</div>';
 }
 function foodBreakdown(){
  return [
@@ -439,15 +444,15 @@ function financeMonthList(rows){
  }).join('')+'</dl>';
 }
 function sourceLink(url,label='Xem trang nguồn'){
- return '<a class="source-link" href="'+attr(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+ return '<a class="source-link" href="'+attr(url)+'" target="_blank" rel="noopener noreferrer">'+vi(label)+'</a>';
 }
 const skyText={Clear:'Trời quang','Mostly Clear':'Ít mây','Fog/Mist':'Sương mù'};
 function blockTitle(name,subtitle=''){
- return '<header class="section-title"><h3>'+esc(name)+'</h3>'+(subtitle?'<p>'+esc(subtitle)+'</p>':'')+'</header>';
+ return '<header class="section-title"><h3>'+vi(name)+'</h3>'+(subtitle?'<p>'+vi(subtitle)+'</p>':'')+'</header>';
 }
 function transitBlock(pack,fact){
- const transit=pack.transit.length?pack.transit.map(sys=>'<div class="program-row"><h4>'+esc(sys.name)+'</h4><p>'+esc(sys.fare)+'</p>'+sourceLink(sys.url,sys.name)+'</div>').join(''):empty('Chưa có giá vé phương tiện công cộng cho địa điểm này.');
- const acs=fact?.transit?'<p class="lead">Census ACS 2024: '+esc(fact.transit)+'.</p>':'';
+ const transit=pack.transit.length?pack.transit.map(sys=>'<div class="program-row"><h4>'+vi(sys.name)+'</h4><p>'+vi(sys.fare)+'</p>'+sourceLink(sys.url,sys.name)+'</div>').join(''):empty('Chưa có giá vé phương tiện công cộng cho địa điểm này.');
+ const acs=fact?.transit?'<p class="lead">Điều tra dân số Mỹ 2024: '+vi(fact.transit)+'.</p>':'';
  return '<div class="move-block transit-card">'+blockTitle('Phương tiện công cộng','Giá vé xe buýt và tàu tại '+state.selectedCity+'. Nếu cơ quan công bố vé tháng, đó là mức đi lại đều đặn.')+transit+acs+'</div>';
 }
 function carFeeTotals(payment,fuelAnnual,insuranceAnnual){
@@ -463,7 +468,7 @@ function carFeeBox(kind){
  const insuranceAnnual=used?carBudget.usedInsuranceAnnual:carBudget.newInsuranceAnnual;
  const totals=carFeeTotals(payment,carBudget.fuelAnnual,insuranceAnnual);
  const insuranceUrl=used?carBudget.usedInsuranceUrl:carBudget.newInsuranceUrl;
- const insuranceLabel=used?'Insure.com bảo hiểm xe đã qua sử dụng 2026':'AAA bảo hiểm xe mới 2026';
+ const insuranceLabel=used?'Bảo hiểm xe đã qua sử dụng 2026':'Bảo hiểm xe mới 2026';
  return '<div class="fee-box '+(used?'used-car-box':'new-car-box')+'"><h4>'+(used?'Xe đã qua sử dụng':'Xe mới')+'</h4>'+
   factList([
    ['Trả góp mỗi tháng nếu vay mua xe',moneyMonth(payment)+'/tháng'],
@@ -472,16 +477,16 @@ function carFeeBox(kind){
    ['Tổng mỗi tháng',moneyMonth(totals.monthly)+'/tháng'],
    ['Tổng mỗi năm',moneyMonth(totals.annual)+'/năm']
   ])+
-  '<p class="lead">Trả góp là khoản trả trung bình Experian Q3 2026 khi vay mua xe '+(used?'đã qua sử dụng':'mới')+'. Nhiên liệu là mức AAA 2026 với 15,000 dặm mỗi năm. Bảo hiểm là bảo hiểm toàn diện trung bình. Tổng chỉ gồm 3 khoản này. Đây là trung bình quốc gia, không phải giá tại thành phố này.</p>'+
-  sourceLink(carBudget.paymentUrl,'Experian Q3 2026')+
-  sourceLink(carBudget.fuelUrl,'AAA nhiên liệu 2026')+
+  '<p class="lead">Trả góp là khoản trả trung bình khi vay mua xe '+(used?'đã qua sử dụng':'mới')+' (quý 3/2026). Nhiên liệu là mức trung bình 2026 với 15,000 dặm mỗi năm. Bảo hiểm là bảo hiểm toàn diện trung bình. Tổng chỉ gồm 3 khoản này. Đây là trung bình quốc gia, không phải giá tại thành phố này.</p>'+
+  sourceLink(carBudget.paymentUrl,'Số liệu vay mua xe quý 3/2026')+
+  sourceLink(carBudget.fuelUrl,'Chi phí xăng 2026')+
   sourceLink(insuranceUrl,insuranceLabel)+'</div>';
 }
 function carPostBlock(pack){
  const list=pack.cars.length?'<div class="car-scroll" tabindex="0" aria-label="Tin bán xe"><div class="car-list">'+pack.cars.map(carCard).join('')+'</div></div>':empty('Chưa có tin bán xe cho địa điểm này.');
- return '<div class="move-block car-post-card">'+blockTitle('Tin bán xe','Ảnh chụp tin Craigslist ngày '+lifeRetrieved+'. Cuộn trong hộp để xem thêm. Giá và tình trạng tin có thể đổi.')+
+ return '<div class="move-block car-post-card">'+blockTitle('Tin bán xe','Ảnh chụp tin bán xe ngày '+lifeRetrieved+'. Cuộn trong hộp để xem thêm. Giá và tình trạng tin có thể đổi.')+
   (pack.cars.length?'<p class="job-meta">'+pack.cars.length+' tin · cuộn để xem thêm</p>':'')+list+
-  sourceLink(pack.craigslistUrl,'Craigslist cars and trucks')+'</div>';
+  sourceLink(pack.craigslistUrl,'Tin bán xe Craigslist')+'</div>';
 }
 function personalVehicleBlock(){
  return '<div class="move-block vehicle-card">'+blockTitle('Xe cá nhân','Ước tính trả góp, nhiên liệu và bảo hiểm cho xe mới và xe đã qua sử dụng.')+
@@ -492,10 +497,10 @@ function moveCard(pack,fact){
 }
 function crimeBlock(place){
  const crime=crimeFor(place.state,place.name);
- if(!crime)return empty('Chưa có trang CrimeGrade cho '+place.name+'.');
- return sectionTitle('An toàn','CrimeGrade xếp hạng thành phố. Đây chỉ là mức tham khảo trước khi đi.')+
-  factList([['CrimeGrade '+crime.updated,crime.grade+(crime.cityGrade?' · thành phố':'')]])+
-  sourceLink(crime.source.url,'Mở trang CrimeGrade');
+ if(!crime)return empty('Chưa có bảng điểm an toàn cho '+place.name+'.');
+ return sectionTitle('An toàn','Bảng điểm an toàn xếp hạng thành phố. Đây chỉ là mức tham khảo trước khi đi.')+
+  factList([['Cập nhật '+crime.updated,crime.grade+(crime.cityGrade?' · thành phố':'')]])+
+  sourceLink(crime.source.url,'Mở bảng điểm an toàn');
 }
 function listingCard(listing){
  const senior=listing.senior?' · nhà người cao tuổi':'';
@@ -505,9 +510,9 @@ function listingBlock(listings, emptyText){
  return listings.length?'<div class="listing-scroll" tabindex="0" aria-label="Tin thuê nhà"><div class="listing-list">'+listings.map(listingCard).join('')+'</div></div>':empty(emptyText);
 }
 function housingCityBlock(city){
- const programs=take(city.assistance,PREVIEW.aid).map(p=>'<div class="program-row"><h3>'+esc(p.title)+'</h3><p>'+esc(p.status)+'</p><p>'+esc(firstSentence(p.how))+'</p>'+sourceLink(p.url)+'</div>').join('');
+ const programs=take(city.assistance,PREVIEW.aid).map(p=>'<div class="program-row"><h3>'+vi(p.title)+'</h3><p>'+vi(p.status)+'</p><p>'+vi(firstSentence(p.how))+'</p>'+sourceLink(p.url)+'</div>').join('');
  const listings=city.listings;
- return card(sectionTitle(city.name+', '+city.state,'Giá thuê chuẩn HUD cho căn 2 phòng ngủ năm 2026: $'+city.fmr2br.toLocaleString('en-US'))+
+ return card(sectionTitle(city.name+', '+city.state,'Giá thuê nhà chuẩn của chính phủ cho căn 2 phòng ngủ năm 2026: $'+city.fmr2br.toLocaleString('en-US'))+
   sectionTitle('Tin thuê từ 2 phòng ngủ dưới $2,000','Ảnh chụp ngày '+housingRetrieved+'. Xếp giá từ thấp đến cao. Cuộn trong hộp để xem thêm. Giá có thể đổi.')+
   (listings.length?'<p class="job-meta">'+listings.length+' tin · cuộn để xem thêm</p>':'')+
   listingBlock(listings,city.emptyNote||('Chưa có tin từ 2 phòng ngủ dưới $2,000 tại '+city.name+'.'))+
@@ -523,8 +528,8 @@ function housingPage(){
  const sources=[...housingSources,...pack.flatMap(c=>[...take(c.assistance,PREVIEW.aid).map(p=>({label:p.title,url:p.url})),...(crimeFor(c.state,c.name)?[crimeFor(c.state,c.name).source]:[])])];
  const uniq=[];const seen=new Set();
  for(const s of sources){if(seen.has(s.url))continue;seen.add(s.url);uniq.push(s)}
- const body=pack.map(housingCityBlock).join('')+sourceStatus(uniq,crimeRetrieved)+'<div class="button-row">'+button('Bài HUD về hỗ trợ thuê nhà','topic:Nhà ở HUD','secondary')+'</div>';
- return cityCrumb('Nhà ở')+pageHead('Nhà ở tại '+state.selectedCity,'Tin từ 2 phòng ngủ dưới $2,000 và mức an toàn tham khảo tại '+names+'.')+railLayout(body);
+ const body=pack.map(housingCityBlock).join('')+sourceStatus(uniq,crimeRetrieved)+'<div class="button-row">'+button('Bài về hỗ trợ thuê nhà','topic:Nhà ở HUD','secondary')+'</div>';
+ return cityCrumb('Nhà ở')+pageHead('Nhà ở tại '+state.selectedCity,'Tin thuê nhà 2 phòng ngủ dưới $2,000 và mức an toàn tại '+names+'.')+railLayout(body);
 }
 function storeList(stores){
  if(!stores.length)return empty('Chưa lấy được danh sách cửa hàng cho thành phố này.');
@@ -536,6 +541,15 @@ function storeList(stores){
  }
  return '<div class="store-list">'+groups.map(([place,rows])=>'<div class="store-group">'+(groups.length>1?'<h3>'+esc(place)+'</h3>':'')+rows.map(store=>'<a class="store-row" href="'+attr(store.url)+'" target="_blank" rel="noopener noreferrer"><img class="store-logo" src="'+attr(storeLogo(store))+'" data-fallback="'+attr(cartIcon)+'" alt="" aria-hidden="true" loading="lazy" decoding="async"><span><span class="listing-title">'+esc(store.name)+'</span><small>'+esc(store.address)+'</small></span></a>').join('')+'</div>').join('')+'</div>';
 }
+function cityIntroCard(fact){
+ const intro=cityIntro(state.selectedState,state.selectedCity);
+ const rows=[];
+ if(intro?.region)rows.push(['Khu vực',intro.region]);
+ if(fact?.population)rows.push(['Dân số',fact.population.toLocaleString('vi-VN')+' người']);
+ if(fact?.vietnamese)rows.push(['Người Việt',fact.vietnamese]);
+ if(!intro&&!rows.length)return '';
+ return card(sectionTitle('Về '+state.selectedCity,intro?intro.text:'Vài số để biết thành phố này.')+(rows.length?factList(rows):''),'city-intro');
+}
 function livingPage(){
  if(!state.cityChosen)return home();
  const pack=lifeFor(state.selectedState,state.selectedCity);
@@ -543,14 +557,14 @@ function livingPage(){
  if(!pack)return cityCrumb('Cuộc sống')+empty('Chưa có hồ sơ cuộc sống cho địa điểm này.');
  const weather=pack.weather;
  const electric=electricFor(state.selectedState);
- const weatherCard=card(sectionTitle('Thời tiết','Nhiệt độ hiện tại từ National Weather Service. Trung bình mùa từ NOAA 1991–2020. Đơn vị hiển thị là °C.')+
+ const weatherCard=card(sectionTitle('Thời tiết','Nhiệt độ hiện tại từ cơ quan thời tiết Mỹ. Trung bình mùa từ số liệu khí tượng 1991–2020. Đơn vị hiển thị là °C.')+
   '<p class="weather-temp">'+tempC(weather.currentF)+(weather.currentText?' · '+esc(skyText[weather.currentText]||weather.currentText):'')+'</p>'+
   '<p class="meta">'+esc(weather.currentStationName)+' · ảnh chụp '+esc(lifeRetrieved)+'</p>'+
   '<div class="season-grid">'+[['Xuân',weather.springF,'Tháng 3–5','sage'],['Hè',weather.summerF,'Tháng 6–8','honey'],['Thu',weather.autumnF,'Tháng 9–11','peach'],['Đông',weather.winterF,'Tháng 12–2','sky']].map(([name,temp,months,tone])=>'<div class="season-col '+tone+'"><span>'+esc(name)+'</span><strong>'+tempC(temp)+'</strong><small>'+esc(months)+'</small></div>').join('')+'</div>');
  const groceryPreview=uniqueStores(pack.groceries,PREVIEW.stores);
  const groceryCard=card(sectionTitle('Đi chợ','Một mức tiền ăn cho hộ 4 người, chi phí bữa ăn gia đình Việt, và vài cửa hàng để hình dung.')+
   factList([['Chi phí ăn uống chuẩn · hộ 4 người',moneyMonth(foodPlan.monthly)+'/tháng']])+
-  '<p class="lead">Đây là mức USDA cho 2 người lớn và 2 thanh thiếu niên, không phải hóa đơn của một thành phố. Chi tiết từng người nằm ở trạm Chi phí sinh hoạt.</p>'+
+  '<p class="lead">Đây là mức ăn uống chuẩn của Bộ Nông nghiệp Mỹ cho 2 người lớn và 2 thanh thiếu niên, không phải hóa đơn của một thành phố. Chi tiết nằm ở mục Chi phí sinh hoạt.</p>'+
   vietMealBlock()+
   storeList(groceryPreview)+moreNote(groceryPreview.length,pack.groceries.length,'cửa hàng'));
  const housingPack=housingFor(state.selectedState,state.selectedCity)||[];
@@ -558,7 +572,7 @@ function livingPage(){
  const move=moveCard(pack,fact);
  const healthRows=starterHealth(healthFor(state.selectedState));
  const healthCard=card(sectionTitle('Y tế và bảo hiểm','Chưa cần chọn bảo hiểm trước khi đi. Đây chỉ là vài tên để biết sau này.')+
-  (healthRows.length?healthRows.map(p=>'<div class="program-row health-ref"><h3>'+esc(p.title)+'</h3><p>'+esc(firstSentence(p.requirement))+'</p>'+sourceLink(p.url,'Mở trang chương trình')+'</div>').join(''):empty('Chưa có danh sách chương trình y tế cho bang này.')));
+  (healthRows.length?healthRows.map(p=>'<div class="program-row health-ref"><h3>'+vi(p.title)+'</h3><p>'+vi(firstSentence(p.requirement))+'</p>'+sourceLink(p.url,'Mở trang chương trình')+'</div>').join(''):empty('Chưa có danh sách chương trình y tế cho bang này.')));
  const housingCard=card(sectionTitle('Nhà ở','Giá thuê trung bình và tin nhà từ 2 phòng ngủ dưới $2,000.')+
   factList([...housingRows(fact),['Hóa đơn điện trung bình',electric?moneyMonth(electric.billMonth)+'/tháng':'Chưa công bố']])+
   (rentalAll.length?'<p class="job-meta">'+rentalAll.length+' tin · cuộn để xem thêm</p>':'')+
@@ -567,9 +581,9 @@ function livingPage(){
  const sources=[...lifeSources.filter(s=>!/CHIP|SNAP|WIC|LIHEAP|immigrants/.test(s.label)),...healthRows.map(p=>({label:p.title,url:p.url})),...pack.transit.map(s=>({label:s.name,url:s.url})),...(electric?electric.sources:[])];
  const uniq=[];const seen=new Set();
  for(const s of sources){if(seen.has(s.url))continue;seen.add(s.url);uniq.push(s)}
- const seasonStrip=kit('season-strip',{title:'Bốn mùa tại '+state.selectedCity,note:'Nhiệt độ trung bình mùa từ NOAA 1991–2020, hiển thị bằng °C.',seasons:[['Xuân','🌱',tempC(weather.springF),'sage'],['Hè','☀',tempC(weather.summerF),'honey'],['Thu','🍂',tempC(weather.autumnF),'peach'],['Đông','❄',tempC(weather.winterF),'sky']]});
- const body=seasonStrip+weatherCard+groceryCard+move+healthCard+housingCard+sourceStatus(uniq,lifeRetrieved);
- return cityCrumb('Cuộc sống')+pageHead('Cuộc sống tại '+state.selectedCity,'Vài điều về thời tiết, ăn uống, đi lại, y tế và nhà ở trước khi sang Mỹ.')+railLayout(body);
+ const seasonStrip=kit('season-strip',{title:'Bốn mùa tại '+state.selectedCity,note:'Nhiệt độ trung bình mùa từ số liệu khí tượng 1991–2020, hiển thị bằng °C.',seasons:[['Xuân','🌱',tempC(weather.springF),'sage'],['Hè','☀',tempC(weather.summerF),'honey'],['Thu','🍂',tempC(weather.autumnF),'peach'],['Đông','❄',tempC(weather.winterF),'sky']]});
+ const body=cityIntroCard(fact)+seasonStrip+weatherCard+groceryCard+move+healthCard+housingCard+sourceStatus(uniq,lifeRetrieved);
+ return cityCrumb('Cuộc sống')+pageHead('Cuộc sống tại '+state.selectedCity,'Thời tiết, ăn uống, đi lại, nhà ở và sức khỏe.')+railLayout(body);
 }
 function starterHealth(rows){
  return rows.filter((p,i)=>i<2||p.title==='Medicare'||p.title==='Trung tâm y tế cộng đồng');
@@ -584,21 +598,21 @@ function carsPage(){
  if(!pack)return cityCrumb('Xe đã qua sử dụng')+empty('Chưa có tin bán xe cho địa điểm này.');
  const body=card(sectionTitle('Tin bán xe tại '+state.selectedCity,'Ảnh chụp ngày '+lifeRetrieved+'. Giá và tình trạng tin có thể đổi.')+
   (pack.cars.length?'<div class="car-scroll" tabindex="0" aria-label="Tin bán xe"><div class="car-list">'+pack.cars.map(carCard).join('')+'</div></div>':empty('Chưa có tin bán xe cho địa điểm này.')))+
-  sourceStatus([{label:'Craigslist cars and trucks',url:pack.craigslistUrl},{label:'AAA Your Driving Costs 2026',url:carOwnership.url}],lifeRetrieved);
- return cityCrumb('Xe đã qua sử dụng')+pageHead('Xe đã qua sử dụng · '+state.selectedCity,'Một số tin bán xe, kèm giá và nơi đăng.')+railLayout(body);
+  sourceStatus([{label:'Tin bán xe Craigslist',url:pack.craigslistUrl},{label:'Chi phí lái xe trung bình 2026',url:carOwnership.url}],lifeRetrieved);
+ return cityCrumb('Xe đã qua sử dụng')+pageHead('Xe đã qua sử dụng · '+state.selectedCity,'Tin bán xe, kèm giá và nơi đăng.')+railLayout(body);
 }
 function jobItem(job){
  const company=job.company?job.company+' · ':'';
- const bls=job.salaryKind==='estimate'&&job.blsUrl?'<a class="button secondary" href="'+attr(job.blsUrl)+'" target="_blank" rel="noopener noreferrer">Xem mức lương BLS</a>':'';
- return '<details class="job-item"><summary><span><span class="listing-title">'+esc(displayTitle(job.title))+'</span><span class="job-meta">'+esc(company+job.location)+'</span><span class="job-pay">'+esc(job.salaryLabel)+'</span></span></summary><p class="job-desc">'+esc(job.description)+'</p><div class="link-list"><a class="button secondary" href="'+attr(job.url)+'" target="_blank" rel="noopener noreferrer">Xem tin gốc · '+esc(job.sourceLabel)+'</a>'+bls+'</div></details>';
+ const payHelp=job.salaryKind==='estimate'&&job.blsUrl?'<a class="button secondary" href="'+attr(job.blsUrl)+'" target="_blank" rel="noopener noreferrer">Xem mức lương trung bình</a>':'';
+ return '<details class="job-item"><summary><span><span class="listing-title">'+esc(displayTitle(job.title))+'</span><span class="job-meta">'+esc(company+job.location)+'</span><span class="job-pay">'+vi(job.salaryLabel)+'</span></span></summary><p class="job-desc">'+vi(jobBlurb(job.description))+'</p><div class="link-list"><a class="button secondary" href="'+attr(job.url)+'" target="_blank" rel="noopener noreferrer">Xem tin gốc · '+vi(job.sourceLabel)+'</a>'+payHelp+'</div></details>';
 }
 function jobLevelBlock(level, jobs, placeName){
- const list=jobs.length?'<div class="job-scroll" tabindex="0" aria-label="'+attr(level.name+' · '+level.nameEn)+'"><div class="job-list">'+jobs.map(jobItem).join('')+'</div></div>':empty('Chưa lấy được tin '+level.name.toLowerCase()+' tại '+placeName+' trong ảnh chụp này.');
- return '<section class="job-level '+level.id+'"><h3>'+esc(level.name+' · '+level.nameEn)+'<span class="job-meta">'+jobs.length+' tin · cuộn để xem thêm</span></h3>'+list+'</section>';
+ const list=jobs.length?'<div class="job-scroll" tabindex="0" aria-label="'+attr(level.name)+'"><div class="job-list">'+jobs.map(jobItem).join('')+'</div></div>':empty('Chưa lấy được tin '+level.name.toLowerCase()+' tại '+placeName+' trong ảnh chụp này.');
+ return '<section class="job-level '+level.id+'"><h3>'+esc(level.name)+'<span class="job-meta">'+jobs.length+' tin · cuộn để xem thêm</span></h3>'+list+'</section>';
 }
 function englishItem(item){
  const meta=[item.org,item.address,item.phone].filter(Boolean).join(' · ');
- return '<div class="program-row"><h3>'+esc(item.name)+'</h3>'+(meta?'<p class="meta">'+esc(meta)+'</p>':'')+'<p>'+esc(firstSentence(item.how))+'</p>'+sourceLink(item.url,item.sourceLabel||'Xem trang nguồn')+'</div>';
+ return '<div class="program-row"><h3>'+vi(item.name)+'</h3>'+(meta?'<p class="meta">'+vi(meta)+'</p>':'')+'<p>'+vi(firstSentence(item.how))+'</p>'+sourceLink(item.url,item.sourceLabel||'Xem trang nguồn')+'</div>';
 }
 function englishCityBlock(city,kind){
  const all=city[kind]||[];
@@ -621,12 +635,12 @@ function englishPage(){
   }
  }
  const firstOnline=take(onlinePrograms,1)[0];
- const ticket=firstOnline?kit('class-ticket',{id:'english-online',title:firstOnline.name,provider:firstOnline.org||'Học trực tuyến',schedule:'Có thể bắt đầu từ bây giờ',cost:'Xem trang chương trình',status:'Trước khi đi',icon:'chat',theme:'sky',save:false}):'';
+ const ticket=firstOnline?kit('class-ticket',{id:'english-online',title:plainVi(firstOnline.name),provider:plainVi(firstOnline.org||'Học trực tuyến'),schedule:'Có thể bắt đầu từ bây giờ',cost:'Xem trang chương trình',status:'Trước khi đi',icon:'chat',theme:'sky',save:false}):'';
  const online=card(sectionTitle('Học tiếng Anh trực tuyến','Có thể bắt đầu từ bây giờ, trước khi sang Mỹ.')+take(onlinePrograms,3).map(englishItem).join(''));
  const offline=card(sectionTitle('Học tại chỗ','Khi đến nơi, đây là vài chỗ có thể hỏi lớp người lớn.')+pack.map(city=>englishCityBlock(city,'offline')).join(''));
  const community=card(sectionTitle('Thư viện và trung tâm cộng đồng','Khi đến nơi, thư viện thường có lớp hoặc nhóm luyện nói.')+pack.map(city=>englishCityBlock(city,'community')).join(''));
  const body=ticket+online+offline+community+sourceStatus(sources.slice(0,12),englishRetrieved);
- return cityCrumb('Tiếng Anh')+pageHead('Học tiếng Anh tại '+state.selectedCity,'Bắt đầu học trực tuyến từ bây giờ. Lớp tại chỗ tại '+names+' để dành khi đến nơi.')+railLayout(body);
+ return cityCrumb('Tiếng Anh')+pageHead('Học tiếng Anh tại '+state.selectedCity,'Học trên mạng từ bây giờ. Khi đến '+names+', có lớp gần nhà.')+railLayout(body);
 }
 function financeFigures(place){
  const electric=electricFor(state.selectedState);
@@ -647,19 +661,19 @@ function financeFigures(place){
  const firstHome=familyFour.furnishingsAnnual;
  const firstTotal=firstRent+firstDeposit+firstHome;
  return {place,deposit,firstTotal,month,year,firstRows:[
-  ['Tiền thuê tháng đầu · HUD',moneyMonth(firstRent)],
+  ['Tiền thuê tháng đầu',moneyMonth(firstRent)],
   ['Tiền cọc nhà',deposit&&deposit.months?moneyMonth(firstDeposit)+' · '+deposit.label:deposit?deposit.label:'Chưa công bố'],
-  ['Đồ dùng nhà lần đầu · BLS',moneyMonth(firstHome)]
+  ['Đồ dùng nhà lần đầu',moneyMonth(firstHome)]
  ],monthRows:[
-  ['Nhà ở · HUD căn 2 phòng ngủ',moneyMonth(place.fmr2br)+'/tháng'],
-  ['Ăn uống · USDA hộ 4 người',moneyMonth(foodPlan.monthly)+'/tháng'],
+  ['Nhà ở · căn 2 phòng ngủ',moneyMonth(place.fmr2br)+'/tháng'],
+  ['Ăn uống · hộ 4 người',moneyMonth(foodPlan.monthly)+'/tháng'],
   ['Thuế bán hàng trên thực phẩm',sales?(foodTax?moneyMonth(foodTax)+'/tháng · '+taxPct(sales.foodRate):'Thực phẩm được miễn thuế'):'Chưa công bố'],
   ['Điện · trung bình bang',electric?moneyMonth(electric.billMonth)+'/tháng':'Chưa công bố'],
-  ['Y tế · BLS hộ 4 người',moneyMonth(familyFour.healthcareMonthly)+'/tháng'],
-  ['Điện thoại · BLS hộ 4 người',moneyMonth(phone)+'/tháng'],
-  ['Quần áo · BLS hộ 4 người',moneyMonth(clothes)+'/tháng'],
-  ['Xe · AAA 2026',cars?cars+' xe · '+moneyMonth(transport)+'/tháng':'Không tính xe'],
-  ['Thuế thu nhập và FICA 2026',moneyMonth(taxMonth)+'/tháng'],
+  ['Y tế · hộ 4 người',moneyMonth(familyFour.healthcareMonthly)+'/tháng'],
+  ['Điện thoại · hộ 4 người',moneyMonth(phone)+'/tháng'],
+  ['Quần áo · hộ 4 người',moneyMonth(clothes)+'/tháng'],
+  ['Xe',cars?cars+' xe · '+moneyMonth(transport)+'/tháng':'Không tính xe'],
+  ['Thuế thu nhập, lương hưu và y tế 2026',moneyMonth(taxMonth)+'/tháng'],
   ['Thuế bán hàng tại '+place.name,sales?taxPct(sales.rate):'Chưa công bố']
  ]};
 }
@@ -670,7 +684,7 @@ function financeSummary(figures){
 }
 function financeCityCard(fig,i){
  const place=fig.place,deposit=fig.deposit;
- return card('<div id="finance-detail-'+i+'">'+sectionTitle(place.name+', '+place.state,'Giá thuê chuẩn HUD FY2026 cho '+place.fmrArea+'.')+
+ return card('<div id="finance-detail-'+i+'">'+sectionTitle(place.name+', '+place.state,'Giá thuê nhà chuẩn của chính phủ năm 2026 cho '+place.fmrArea+'.')+
   '<div class="budget-jumps">'+button('Lần đầu đến','jump:finance-first-'+i,'secondary')+button('Hàng tháng','jump:finance-month-'+i,'secondary')+'</div>'+
   '<div class="budget-block" id="finance-first-'+i+'"><h3>Lần đầu đến</h3>'+
   '<p class="budget-total">'+moneyMonth(fig.firstTotal)+'</p>'+
@@ -680,7 +694,7 @@ function financeCityCard(fig,i){
   '<p class="budget-total">'+moneyMonth(fig.month)+'<span class="caption"> / tháng</span></p>'+
   '<p class="budget-year">Khoảng '+moneyMonth(fig.year)+' / năm, gồm thuế. Đây là thu nhập trước thuế hộ cần có để đủ sống.</p>'+
   '<details class="budget-details"><summary>Xem từng khoản hàng tháng</summary>'+financeMonthList(fig.monthRows)+'</details></div>'+
-  '<p class="lead">Thuế ước tính cho vợ chồng khai chung, giảm trừ chuẩn năm 2026, chưa trừ tín dụng thuế con. Quần áo và điện thoại lấy từ mức chi BLS đã gồm thuế lúc mua.</p></div>');
+  '<p class="lead">Thuế ước tính cho vợ chồng khai chung, giảm trừ chuẩn năm 2026, chưa trừ tín dụng thuế con. Quần áo và điện thoại lấy từ mức chi tiêu trung bình đã gồm thuế lúc mua.</p></div>');
 }
 function financePage(){
  if(!state.cityChosen)return home();
@@ -694,23 +708,23 @@ function financePage(){
  const figures=pack.map(financeFigures);
  const intro=card(sectionTitle('Hộ 4 người cần khoảng bao nhiêu?','Xem tiền lần đầu đến và chi phí hàng tháng, gồm thuế, điện thoại và quần áo. Bấm số xe để đổi tổng.')+toggle+
   financeSummary(figures)+
-  '<p class="lead">Hộ mẫu: 2 người lớn và 2 thanh thiếu niên. Ăn uống theo USDA Moderate-Cost tháng 11/2026. Xe theo AAA Your Driving Costs 2026.</p>');
+  '<p class="lead">Hộ mẫu: 2 người lớn và 2 thanh thiếu niên. Ăn uống theo kế hoạch mức trung bình tháng 11/2026. Xe theo chi phí lái xe trung bình 2026.</p>');
  const deposit=depositFor(state.selectedState);
  const sources=[
-  {label:'HUD FY2026 Fair Market Rents',url:'https://www.huduser.gov/portal/datasets/fmr.html'},
-  {label:'USDA Food Plans November 2026',url:foodPlan.url},
-  {label:'EIA Electric Power Annual',url:'https://www.eia.gov/electricity/annual/'},
-  {label:'BLS Consumer Expenditures, hộ 4 người 2025',url:familyFour.url},
-  {label:'AAA Your Driving Costs 2026',url:carOwnership.url},
-  {label:'IRS thuế liên bang 2026',url:federalTax.url},
-  {label:'SSA thuế Social Security và Medicare 2026',url:ficaTax.url},
+  {label:'Giá thuê nhà chuẩn của chính phủ năm 2026',url:'https://www.huduser.gov/portal/datasets/fmr.html'},
+  {label:'Kế hoạch ăn uống tháng 11/2026',url:foodPlan.url},
+  {label:'Thống kê điện năng Mỹ',url:'https://www.eia.gov/electricity/annual/'},
+  {label:'Chi tiêu hộ 4 người 2025',url:familyFour.url},
+  {label:'Chi phí lái xe trung bình 2026',url:carOwnership.url},
+  {label:'Thuế liên bang 2026',url:federalTax.url},
+  {label:'Thuế lương hưu và y tế người lớn tuổi 2026',url:ficaTax.url},
   {label:'Thuế thu nhập '+state.selectedState,url:stateIncomeTax[state.selectedState].url},
-  ...(state.selectedState==='CA'?[{label:'California SDI 2026',url:stateIncomeTax.CA.sdiUrl}]:[]),
+  ...(state.selectedState==='CA'?[{label:'Bảo hiểm khuyết tật California 2026',url:stateIncomeTax.CA.sdiUrl}]:[]),
   {label:'Thuế bán hàng địa phương',url:(salesTaxFor(pack[0].name)||{}).url||'https://www.irs.gov/'},
   ...(deposit?[{label:'Luật tiền cọc nhà',url:deposit.url}]:[])
  ];
  const body=intro+figures.map(financeCityCard).join('')+sourceStatus(sources,taxRetrieved);
- return cityCrumb('Chi phí sinh hoạt')+pageHead('Chi phí sinh hoạt tại '+state.selectedCity,'Hai số chính cho hộ 4 người tại '+names+': tiền lần đầu và tiền mỗi tháng.')+railLayout(body);
+ return cityCrumb('Chi phí sinh hoạt')+pageHead('Chi phí sinh hoạt tại '+state.selectedCity,'Tiền lúc mới đến và tiền mỗi tháng, cho nhà 4 người tại '+names+'.')+railLayout(body);
 }
 function careerPage(){
  if(!state.cityChosen)return home();
@@ -738,10 +752,10 @@ function careerPage(){
   }
  }
  const body=card(sectionTitle('Việc làm tại '+state.selectedCity,'Ba nhóm Dễ, Trung bình, Khó. Mỗi nhóm có nhiều tin để cuộn xem.')+
-  '<p class="geo-note">Ảnh chụp ngày '+esc(jobRetrieved)+'. Tin có thể đã đóng. Nếu tin không ghi lương thì dùng mức BLS và ghi rõ là ước tính.</p>'+
+  '<p class="geo-note">Ảnh chụp ngày '+esc(jobRetrieved)+'. Tin có thể đã đóng. Nếu tin không ghi lương thì dùng mức lương trung bình toàn quốc và ghi rõ là ước tính.</p>'+
   (jobs.length?careerLevels.map(level=>jobLevelBlock(level,jobs.filter(job=>jobLevel(job)===level.id),names)).join(''):empty('Chưa lấy được tin tuyển dụng công khai tại '+names+'.')))+
   sourceStatus(sources.slice(0,10),jobRetrieved);
- return cityCrumb('Nghề nghiệp')+pageHead('Nghề nghiệp tại '+state.selectedCity,'Tin tuyển dụng tại '+names+', xếp theo Dễ, Trung bình, Khó.')+railLayout(body);
+ return cityCrumb('Nghề nghiệp')+pageHead('Nghề nghiệp tại '+state.selectedCity,'Việc đang tuyển tại '+names+', chia theo Dễ, Trung bình, Khó.')+railLayout(body);
 }
 function withNext(html){
  const next=nextStop();
@@ -761,41 +775,42 @@ function sectionPage(){
 }
 function resourcePage(){
  const item=articleByTitle(state.articleTitle)||articles['Công việc trong nhà máy'];
- const article=card('<div class="article-top"><div><h1>'+esc(item.title)+'</h1><span class="topic-tag">'+esc(item.tag)+'</span></div>'+button('↗ Xem nguồn chính thức','source','sky')+'</div>'+pic(artwork.manufacturing,'Minh họa cho bài '+item.title,'article-cover')+
- item.sections.map(([h,ic,col,ls])=>'<div class="article-row"><div class="article-label '+col+'">'+icon(ic)+'<span class="listing-title">'+esc(h)+'</span></div><ul>'+ls.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+sourceStatus(item.sources,articleRetrieved),'article');
+ const heading=item.tag&&/[A-Za-z]{6,}/.test(item.title)&&!/[A-Za-z]{8,}/.test(item.tag)?item.tag:item.title;
+ const article=card('<div class="article-top"><div><h1>'+vi(heading)+'</h1><span class="topic-tag">'+vi(item.tag)+'</span></div>'+button('↗ Xem nguồn chính thức','source','sky')+'</div>'+pic(artwork.manufacturing,'Minh họa cho bài '+heading,'article-cover')+
+ item.sections.map(([h,ic,col,ls])=>'<div class="article-row"><div class="article-label '+col+'">'+icon(ic)+'<span class="listing-title">'+vi(h)+'</span></div><ul>'+ls.map(x=>'<li>'+vi(x)+'</li>').join('')+'</ul></div>').join('')+sourceStatus(item.sources,articleRetrieved),'article');
  let q;
  if(!item.question){q=empty('Bài này không có câu hỏi khám phá.')}
  else if(state.answerStatus){q=empty(state.answerStatus==='skip'?'Bạn đã bỏ qua câu hỏi.':state.answerStatus==='private'?'Đã giữ câu trả lời riêng trong phiên mẫu.':'Đã chia sẻ câu trả lời trong phiên mẫu nội bộ; không gửi qua mạng.')+button('Thử lại','reset-question','secondary')}
  else{q='<div class="question-text">Bạn có cân nhắc làm ca đêm không?</div><div class="options" role="group" aria-label="Lựa chọn của bạn">'+questionOptions.map((o,i)=>'<button class="option '+o.color+(state.choice===i?' chosen':'')+'" aria-pressed="'+(state.choice===i)+'" data-action="choice:'+i+'">'+icon(o.icon)+'<span>'+esc(o.label)+'</span>'+(state.choice===i?'<span class="selected-mark">✓</span>':'')+'</button>').join('')+'</div><div class="button-row">'+button('Lưu riêng','answer:private','primary',state.choice===null?'disabled':'')+button('Chia sẻ','answer:share','secondary',state.choice===null?'disabled':'')+button('Bỏ qua','answer:skip','ghost')+'</div><p class="caption center">Câu hỏi không bắt buộc.</p>'}
  const side=card('<div class="question-illustration">'+pic(artwork.reader,'Mít ngồi đọc và ghi chép','cover')+'<div class="question-bubble">Bạn nghĩ sao?</div></div>'+q,'question-card');
  const chapter=chapters.find(x=>x.id===item.chapter);
- return (state.cityChosen?cityCrumb(item.title):pageNav(item.title))+'<div class="flow">'+article+side+'</div>';
+ return (state.cityChosen?cityCrumb(heading):pageNav(heading))+'<div class="flow">'+article+side+'</div>';
 }
 function comparePage(){
  const picks=state.comparison.length?state.comparison:[];
- const rows=['Nhà ở','Việc làm','High school','Đại học'];
- const table=picks.length?'<div class="table-scroll"><table><thead><tr><th>Tiêu chí</th>'+picks.map(p=>{const f=cityFact(p.state,p.name);return '<th>'+esc(p.name)+'<br><small>'+esc(stateByCode(p.state).name)+'</small></th>'}).join('')+'</tr></thead><tbody>'+rows.map(n=>'<tr><th>'+n+'</th>'+picks.map(p=>{const f=cityFact(p.state,p.name);const c=schoolCounts(p.state,p.name);let v=f?f.compare[n]:'Đang cập nhật';if(n==='High school'&&c)v=c.high+' trường trung học';if(n==='Đại học'&&c)v=c.university+' đại học · '+c.community+' cao đẳng';return '<td>'+esc(v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'+sourceStatus([{label:'U.S. Census Bureau ACS 2024 5-year',url:'https://www.census.gov/programs-surveys/acs'},...schoolSources],cityRetrieved):empty('Bạn chưa chọn thành phố. Mở hồ sơ một thành phố rồi thêm vào so sánh.');
+ const rows=['Nhà ở','Việc làm','Trường trung học','Đại học'];
+ const table=picks.length?'<div class="table-scroll"><table><thead><tr><th>Tiêu chí</th>'+picks.map(p=>{const f=cityFact(p.state,p.name);return '<th>'+esc(p.name)+'<br><small>'+esc(stateByCode(p.state).name)+'</small></th>'}).join('')+'</tr></thead><tbody>'+rows.map(n=>'<tr><th>'+n+'</th>'+picks.map(p=>{const f=cityFact(p.state,p.name);const c=schoolCounts(p.state,p.name);let v=f?f.compare[n]:'Đang cập nhật';if(n==='Trường trung học'&&c)v=c.high+' trường trung học';if(n==='Đại học'&&c)v=c.university+' đại học · '+c.community+' cao đẳng';return '<td>'+esc(v)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'+sourceStatus([{label:'Cục điều tra dân số Mỹ 2024',url:'https://www.census.gov/programs-surveys/acs'},...schoolSources],cityRetrieved):empty('Bạn chưa chọn thành phố. Mở hồ sơ một thành phố rồi thêm vào so sánh.');
  const postcards=picks.length>=2?kit('compare-postcards',{id:'compare-city',left:{title:picks[0].name,folder:'states',image:String(picks[0].state||'tx').toLowerCase(),tag:'Đang tìm hiểu'},right:{title:picks[1].name,folder:'states',image:String(picks[1].state||'nc').toLowerCase(),tag:'Đang tìm hiểu'},description:'So sánh nhà ở, việc làm và trường học trước khi chọn nơi đến.'}):'';
- const kitTable=picks.length?kit('comparison-table',{title:'So sánh lựa chọn',columns:picks.map(p=>p.name),rows:rows.map(n=>[n,...picks.map(p=>{const f=cityFact(p.state,p.name);const c=schoolCounts(p.state,p.name);let v=f?f.compare[n]:'Đang cập nhật';if(n==='High school'&&c)v=c.high+' trường trung học';if(n==='Đại học'&&c)v=c.university+' đại học · '+c.community+' cao đẳng';return v})]),note:'Số liệu từ hồ sơ thành phố đã có nguồn. Mở từng thành phố để đọc chi tiết.'}):'';
- return pageNav('So sánh')+pageHead('So sánh thành phố','Vài số chính để so sánh trước khi chọn nơi đến.',button('Chọn địa điểm','nav:home','secondary'))+railLayout(postcards+kitTable+card(table),kit('companion-note',{id:'compare-may',pose:'thinking',title:'Mít cùng bạn!',message:'Không cần quyết định ngay. Hãy so sánh nhà ở, việc làm và trường học.',theme:'lilac',cta:'Chọn thành phố'}));
+ const kitTable=picks.length?kit('comparison-table',{title:'So sánh lựa chọn',columns:picks.map(p=>p.name),rows:rows.map(n=>[n,...picks.map(p=>{const f=cityFact(p.state,p.name);const c=schoolCounts(p.state,p.name);let v=f?f.compare[n]:'Đang cập nhật';if(n==='Trường trung học'&&c)v=c.high+' trường trung học';if(n==='Đại học'&&c)v=c.university+' đại học · '+c.community+' cao đẳng';return v})]),note:'Số liệu từ hồ sơ thành phố đã có nguồn. Mở từng thành phố để đọc chi tiết.'}):'';
+ return pageNav('So sánh')+pageHead('So sánh thành phố','Xem nhà ở, việc làm và trường học cạnh nhau.',button('Chọn địa điểm','nav:home','secondary'))+railLayout(postcards+kitTable+card(table),kit('companion-note',{id:'compare-may',pose:'thinking',title:'Mít cùng bạn!',message:'Không cần chọn ngay. So sánh nhà ở, việc làm và trường học rồi quyết định.',theme:'lilac',cta:'Chọn thành phố'}));
 }
 function backpack(){
  const saved=[...state.saved.values()];
  const citiesSaved=saved.filter(item=>item.kind==='city');
  const body=saved.length?card(saved.map(s=>'<div class="saved-row">'+icon(s.kind==='city'?'map':'books')+'<div><span class="listing-title">'+esc(s.name)+'</span><p>'+esc(s.kind==='city'?'Thành phố · '+stateByCode(s.state).name:s.kind==='school'?'Trường học · '+s.city:'Tài liệu có nguồn')+'</p></div>'+button('Mở',s.kind==='city'?'city:'+s.state+':'+s.name:s.kind==='school'?'school:'+s.state+':'+s.city+':'+s.level+':'+s.id:'topic:'+s.name,'secondary')+button('Bỏ lưu','unsave:'+s.key,'ghost')+'</div>').join(''))+(citiesSaved.length?kit('shortlist-tray',{id:'pack-cities',title:'Thành phố đã lưu',items:citiesSaved.map(item=>({id:item.state+':'+item.name,name:item.name,folder:'states',image:String(item.state||'tx').toLowerCase()}))}):''):kit('empty-state',{id:'empty-saves',title:'Hành trang còn trống',message:'Hãy lưu thành phố hoặc tài liệu hữu ích để xem lại sau.',pose:'map',cta:'Về bản đồ'});
- return pageNav('Hành trang')+pageHead('Hành trang của bạn','Những tài liệu và thành phố bạn muốn xem lại.')+railLayout(body,kit('companion-note',{id:'pack-may',pose:'wave',title:'Mít cùng bạn!',message:'Hộ chiếu và hành trang giúp bạn lưu lại những điều hữu ích.',theme:'sage',cta:'Về bản đồ'}));
+ return pageNav('Hành trang')+pageHead('Hành trang của bạn','Thành phố và tài liệu bạn đã lưu để xem lại.')+railLayout(body,kit('companion-note',{id:'pack-may',pose:'wave',title:'Mít cùng bạn!',message:'Lưu những điều hữu ích để mở lại sau.',theme:'sage',cta:'Về bản đồ'}));
 }
 function quizLearner(){
  const user=currentUser();
  return !!(user&&(user.role==='family'||isAdminUser()));
 }
 function quizLogList(items){
- return items.length?items.map(item=>'<div class="goal-row"><div><h3>'+esc(item.prompt)+'</h3><p>'+esc(item.answer?item.answer.choice_label:'Chưa trả lời')+'</p></div></div>').join(''):empty('Chưa có câu hỏi nào được lưu.');
+ return items.length?items.map(item=>'<div class="goal-row"><div><h3>'+vi(item.prompt)+'</h3><p>'+vi(item.answer?item.answer.choice_label:'Chưa trả lời')+'</p></div></div>').join(''):empty('Chưa có câu hỏi nào được lưu.');
 }
 function quizDialogHtml(){
- const may='<div class="ha-ui"><aside class="ha-companion-note ha-tone-honey quiz-may">'+mascot('thinking')+'<div><h2 id="quiz-dialog-title">Mít hỏi một chút</h2><p>Chọn điều gần với bạn nhất.</p></div></aside></div>';
+ const may='<div class="ha-ui"><aside class="ha-companion-note ha-tone-honey quiz-may">'+mascot('thinking')+'<div><h2 id="quiz-dialog-title">Mít hỏi một chút</h2><p>Chọn câu gần với bạn nhất. Không có đáp án đúng hay sai.</p></div></aside></div>';
  if(!quizQuestion)return may+'<p class="auth-error">'+esc(quizError||'Chưa tạo được câu hỏi.')+'</p><div class="button-row">'+button('Thử lại','quiz-next','primary',quizBusy?'disabled':'')+'</div>';
- return may+'<div class="question-text">'+esc(quizQuestion.prompt)+'</div><div class="options" role="group" aria-label="Lựa chọn của bạn">'+quizQuestion.options.map((label,i)=>'<button class="option '+(quizChoice===i?'chosen':'')+'" aria-pressed="'+(quizChoice===i)+'" data-action="quiz-choice:'+i+'" '+(quizBusy?'disabled':'')+'><span>'+esc(label)+'</span>'+(quizChoice===i?'<span class="selected-mark">✓</span>':'')+'</button>').join('')+'</div>'+(quizError?'<p class="auth-error">'+esc(quizError)+'</p>':'')+(quizBusy?'<p class="caption">Đang lưu câu trả lời…</p>':'');
+ return may+'<div class="question-text">'+vi(quizQuestion.prompt)+'</div><div class="options" role="group" aria-label="Lựa chọn của bạn">'+quizQuestion.options.map((label,i)=>'<button class="option '+(quizChoice===i?'chosen':'')+'" aria-pressed="'+(quizChoice===i)+'" data-action="quiz-choice:'+i+'" '+(quizBusy?'disabled':'')+'><span>'+vi(label)+'</span>'+(quizChoice===i?'<span class="selected-mark">✓</span>':'')+'</button>').join('')+'</div>'+(quizError?'<p class="auth-error">'+esc(quizError)+'</p>':'')+(quizBusy?'<p class="caption">Đang lưu câu trả lời…</p>':'');
 }
 function renderQuizDialog(){
  const box=byId('quiz-dialog-content');
@@ -811,8 +826,8 @@ function hideQuizDialog(){
  if(dialogEl?.open)dialogEl.close();
 }
 function quizPage(){
- if(!quizLearner())return pageHead('Câu hỏi hành trình','Đăng nhập để xem các câu hỏi và câu trả lời đã lưu.')+card(button('Đăng nhập','nav:login','primary'));
- return pageNav('Câu hỏi')+pageHead('Câu hỏi hành trình','Danh sách câu hỏi và câu trả lời đã lưu. Không có đáp án đúng hay sai.')+card(sectionTitle('Nhật ký câu hỏi')+quizLogList(quizHistory));
+ if(!quizLearner())return pageHead('Câu hỏi','Đăng nhập để xem câu hỏi bạn đã trả lời.')+card(button('Đăng nhập','nav:login','primary'));
+ return pageNav('Câu hỏi')+pageHead('Câu hỏi','Câu hỏi bạn đã trả lời. Không có đáp án đúng hay sai.')+card(sectionTitle('Đã trả lời')+quizLogList(quizHistory));
 }
 function journey(){
  const items=[...state.learned];
@@ -824,9 +839,9 @@ function journey(){
   else if(key.startsWith('school:')){title='Một ngôi trường';note='Học tập'}
   else if(key.startsWith('article:')){title=key.slice(8);note='Bài có nguồn'}
   return '<div class="goal-row">'+icon(key.startsWith('arrive:')?'map':'garden','large')+'<div><h3>'+esc(title)+'</h3><p>'+esc(note)+'</p></div></div>';
- }).join(''):empty('Chưa có trang nào được mở. Bắt đầu hành trình từ bản đồ, rồi chọn một thành phố.');
+ }).join(''):empty('Chưa mở trang nào. Bấm bản đồ, rồi chọn một thành phố.');
  const cityCards=citiesLearned.length?citiesLearned.map(c=>{const prog=cityProgress(c.state,c.name);return '<div class="goal-row">'+icon('map')+'<div><h3>'+esc(c.name)+'</h3><p>'+prog.done+' / '+prog.total+' trạm · '+esc(stateByCode(c.state).name)+'</p>'+progress(prog.done,prog.total)+'</div>'+button('Mở','city:'+c.state+':'+c.name,'secondary')+'</div>'}).join(''):'';
- const garden=kit('progress-garden',{title:'Vườn kiến thức',description:'Mỗi trạm đã mở là một bước tiến.',items:chapters.map(ch=>{
+ const garden=kit('progress-garden',{title:'Những mục đã xem',description:'Mỗi mục bạn mở là một bước tiến.',items:chapters.map(ch=>{
   const total=Math.max(1,citiesLearned.length);
   const done=citiesLearned.filter(c=>state.learned.has('section:'+c.state+':'+c.name+':'+ch.id)).length;
   return {name:ch.name,done,total:citiesLearned.length?total:1};
@@ -838,12 +853,12 @@ function journey(){
   else if(key.startsWith('school:'))title='Đã mở một ngôi trường';
   else if(key.startsWith('article:'))title='Đã đọc '+key.slice(8);
   return {title,date:'Đã tìm hiểu',done:true};
- })}):kit('empty-state',{id:'empty-learn',title:'Chưa có trang nào được mở',message:'Bắt đầu hành trình từ bản đồ, rồi chọn một thành phố.',pose:'map',cta:'Về bản đồ'});
- return pageNav('Kiến thức')+pageHead('Kiến thức đã học','Mỗi trang bạn mở là một bước tiến.')+railLayout(card(sectionTitle('Tiến độ hành trình')+'<div class="stat-num">'+knowledgeCount()+'</div>'+progress(Math.min(knowledgeCount(),12),12)+'<p>Càng khám phá, vườn kiến thức càng đầy. Đi theo nhịp của gia đình.</p>')+garden+timeline+card(sectionTitle('Những điều đã tìm hiểu')+list)+(cityCards?card(sectionTitle('Thành phố trên hành trình')+cityCards):''));
+ }) }):kit('empty-state',{id:'empty-learn',title:'Chưa mở trang nào',message:'Bấm bản đồ, rồi chọn một thành phố.',pose:'map',cta:'Về bản đồ'});
+ return pageNav('Đã xem')+pageHead('Kiến thức đã học','Mỗi trang bạn mở đều được ghi lại.')+railLayout(card(sectionTitle('Tiến độ hành trình')+'<div class="stat-num">'+knowledgeCount()+'</div>'+progress(Math.min(knowledgeCount(),12),12)+'<p>Càng xem nhiều, bạn càng nắm rõ nơi mình muốn đến.</p>')+garden+timeline+card(sectionTitle('Những điều đã tìm hiểu')+list)+(cityCards?card(sectionTitle('Thành phố đã mở')+cityCards):''));
 }
 function assetGallery(){
  const categories=['all',...new Set(manifest.map(x=>x.category))];const items=state.assetFilter==='all'?manifest:manifest.filter(x=>x.category===state.assetFilter);
- return pageHead('Thư viện đồ họa','Tất cả artwork phân tách, có thể xem trước hoặc tải từng asset.')+'<div class="filter-row">'+categories.map(c=>'<button class="filter '+(c===state.assetFilter?'active':'')+'" data-action="asset-filter:'+c+'">'+esc(c==='all'?'Tất cả':c)+'</button>').join('')+'</div>'+grid(items.map(x=>'<div class="asset-tile card"><button data-action="preview:'+x.path+'" class="asset-preview">'+pic('/assets/'+x.path,x.name,'contain')+'</button><h3>'+esc(x.name)+'</h3><small>'+esc(x.kind)+' · '+esc(x.width)+' × '+esc(x.height)+'</small><a class="button secondary" href="/assets/'+attr(x.path)+'" download>Download</a></div>').join(''),4,'assets-grid');
+ return pageHead('Thư viện đồ họa','Tất cả hình minh họa, có thể xem trước hoặc tải từng tệp.')+'<div class="filter-row">'+categories.map(c=>'<button class="filter '+(c===state.assetFilter?'active':'')+'" data-action="asset-filter:'+c+'">'+esc(c==='all'?'Tất cả':c)+'</button>').join('')+'</div>'+grid(items.map(x=>'<div class="asset-tile card"><button data-action="preview:'+x.path+'" class="asset-preview">'+pic('/assets/'+x.path,x.name,'contain')+'</button><h3>'+esc(x.name)+'</h3><small>'+esc(x.kind)+' · '+esc(x.width)+' × '+esc(x.height)+'</small><a class="button secondary" href="/assets/'+attr(x.path)+'" download>Tải xuống</a></div>').join(''),4,'assets-grid');
 }
 function metricValue(value,suffix=''){return formatMetric(value,suffix)}
 function coverageLabel(coverage){
@@ -1060,7 +1075,7 @@ function memberQuizCard(account){
  return card('<div class="dash-card-head"><h2>Câu hỏi và câu trả lời</h2><p>'+esc(account?.name||'')+'</p></div>'+body);
 }
 function monitorPage(){
- if(!isAdminUser())return pageHead('Phân tích','Chỉ tài khoản admin xem được thành viên, mức dùng và câu hỏi.')+(currentUser()?card(button('Về tài khoản','nav:account','primary')):card(button('Đăng nhập','nav:login','primary')));
+ if(!isAdminUser())return pageHead('Phân tích','Chỉ tài khoản quản trị xem được thành viên.')+(currentUser()?card(button('Về tài khoản','nav:account','primary')):card(button('Đăng nhập','nav:login','primary')));
  const data=monitorCache;
  const summary=familySummary();
  const family=summary?.family;
@@ -1136,24 +1151,25 @@ function monitorPage(){
 }
 function authErrorText(code){
  if(code==='name')return 'Cần tên gia đình.';
- if(code==='email')return 'Email không hợp lệ.';
+ if(code==='email')return 'Email chưa đúng.';
  if(code==='password')return 'Mật khẩu cần ít nhất 8 ký tự.';
- if(code==='exists')return 'Email đã có tài khoản.';
- if(code==='invalid')return 'Email hoặc mật khẩu không đúng.';
- if(code==='unavailable')return 'Không kết nối được tài khoản. Thử lại.';
+ if(code==='exists')return 'Email này đã có tài khoản.';
+ if(code==='invalid')return 'Email hoặc mật khẩu chưa đúng.';
+ if(code==='unavailable')return 'Không kết nối được. Thử lại.';
  return 'Không đăng nhập được. Thử lại.';
 }
 function loginPage(){
  if(currentUser())return accountPage();
  const registerMode=authMode==='register';
- return pageHead(registerMode?'Tạo tài khoản':'Đăng nhập','Gia đình đăng nhập để gắn nhật ký dùng ứng dụng với tài khoản. Admin đăng nhập để dùng ứng dụng và mở tab Phân tích.')+card('<form class="auth-form" data-auth-form="'+(registerMode?'register':'login')+'">'+(registerMode?'<label>Tên gia đình<input id="auth-name" name="name" autocomplete="name" required></label>':'')+'<label>Email<input id="auth-email" name="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="'+(registerMode?'new-password':'current-password')+'" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row">'+button(registerMode?'Tạo tài khoản':'Đăng nhập',registerMode?'auth-register':'auth-login','primary','type="button"')+button(registerMode?'Đã có tài khoản':'Tạo tài khoản',registerMode?'auth-mode:login':'auth-mode:register','secondary','type="button"')+'</div></form>');
+ return '<section class="login-card">'+mascot('wave','login-may')+'<h1>'+(registerMode?'Tạo tài khoản':'Xin chào')+'</h1><p>'+(registerMode?'Đặt tên gia đình, email và mật khẩu để bắt đầu.':'Đăng nhập để xem bản đồ và thành phố.')+'</p><form class="auth-form" data-auth-form="'+(registerMode?'register':'login')+'">'+(registerMode?'<label>Tên gia đình<input id="auth-name" name="name" autocomplete="name" required></label>':'')+'<label>Email<input id="auth-email" name="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="'+(registerMode?'new-password':'current-password')+'" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row">'+button(registerMode?'Tạo tài khoản':'Đăng nhập',registerMode?'auth-register':'auth-login','primary','type="button"')+button(registerMode?'Đã có tài khoản':'Tạo tài khoản',registerMode?'auth-mode:login':'auth-mode:register','secondary','type="button"')+'</div></form></section>';
 }
 function accountPage(){
  const user=currentUser();
  if(!user)return loginPage();
- return pageHead('Tài khoản',isAdminUser()?'Tài khoản admin dùng ứng dụng như gia đình, thêm tab Phân tích.':'Tài khoản gia đình gắn với nhật ký dùng ứng dụng.')+card('<div class="goal-row">'+mascot('avatar')+'<div><h3>'+esc(user.name)+'</h3><p>'+esc(user.email)+'</p><p>'+esc(isAdminUser()?'Admin':'Gia đình')+'</p></div></div><p>'+(user.role==='family'?'Mức dùng được ghi cho tài khoản này.':'Admin không tính vào số liệu học của gia đình.')+'</p><div class="button-row">'+(isAdminUser()?button('Phân tích','nav:monitor','primary'):'')+button('Đăng xuất','auth-logout','secondary')+'</div>');
+ return pageHead('Tài khoản',isAdminUser()?'Bạn đang dùng tài khoản quản trị. Có thêm trang Phân tích.':'Những gì gia đình xem được lưu lại.')+card('<div class="goal-row">'+mascot('avatar')+'<div><h3>'+esc(user.name)+'</h3><p>'+esc(user.email)+'</p><p>'+esc(isAdminUser()?'Quản trị viên':'Gia đình')+'</p></div></div><p>'+(user.role==='family'?'Những gì bạn xem được ghi cho tài khoản này.':'Tài khoản quản trị không tính vào số liệu của gia đình.')+'</p><div class="button-row">'+(isAdminUser()?button('Phân tích','nav:monitor','primary'):'')+button('Đăng xuất','auth-logout','secondary')+'</div>');
 }
 function view(){
+ if(!signedIn())return loginPage();
  if(state.route==='home'||state.route==='states')return home();
  if(state.route==='city')return cityPage();
  if(state.route==='section')return sectionPage();
@@ -1196,7 +1212,12 @@ function resetScroll(){
  if(typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'instant'});
 }
 export function render(){byId('app').innerHTML=shell(view());bindMap();document.querySelectorAll?.('.dash-chart-scroll').forEach(el=>{el.scrollLeft=el.scrollWidth});if(quizBlocking)renderQuizDialog()}
+function hashToLogin(){
+ const next='#login';
+ if(typeof location!=='undefined'&&location.hash!==next&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',next);
+}
 function navigate(route){
+ if(!signedIn()&&String(route).split(':')[0]!=='login'){state.route='login';hashToLogin();render();resetScroll();return}
  if(quizBlocking&&!quizAllowNav)return;
  if(!quizAllowNav&&quizShouldAsk({learner:quizLearner()&&quizGate,fromRoute:state.route,dest:route,pagesSinceAsk:quizPagesSinceAsk,lastAskAt:quizLastAskAt,askedOnce:quizAskedOnce})&&String(route)!==hashFor()&&String(route)!==state.route){
   quizPendingRoute=route;
@@ -1231,7 +1252,7 @@ function navigate(route){
 }
 function toast(text){clearTimeout(timer);let t=byId('toast');t.textContent=text;t.classList.add('visible');timer=setTimeout(()=>t.classList.remove('visible'),2600);}
 function dialog(title,body,imagePath=''){
- byId('preview-content').innerHTML='<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>'+(imagePath?pic('/assets/'+imagePath,title,'preview-image')+'<a class="button primary" href="/assets/'+attr(imagePath)+'" download>Download graphic</a>':'');byId('preview').showModal();
+ byId('preview-content').innerHTML='<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>'+(imagePath?pic('/assets/'+imagePath,title,'preview-image')+'<a class="button primary" href="/assets/'+attr(imagePath)+'" download>Tải hình</a>':'');byId('preview').showModal();
 }
 function action(a){
  const parts=a.split(':'),name=parts.shift(),value=parts.join(':');
@@ -1259,10 +1280,10 @@ function action(a){
  if(name==='auth-login'){submitAuth('login');return}
  if(name==='auth-register'){submitAuth('register');return}
  if(name==='auth-logout'){submitLogout();return}
- if(name==='start-journey'){state.journeyStarted=true;saveJourney();render();toast('Hành trình đã bắt đầu. Chọn một thành phố trên bản đồ.');return}
+ if(name==='start-journey'){state.journeyStarted=true;saveJourney();render();toast('Bấm một bang trên bản đồ, rồi chọn thành phố.');return}
  if(name==='home-step'){
   const map=()=>document.querySelector?.('hello-america-map')?.scrollIntoView({behavior:'smooth',block:'start'});
-  if(value==='map'){if(!state.journeyStarted){state.journeyStarted=true;saveJourney();render();toast('Hành trình đã bắt đầu. Chọn một thành phố trên bản đồ.');}map();return}
+  if(value==='map'){if(!state.journeyStarted){state.journeyStarted=true;saveJourney();render();toast('Bấm một bang trên bản đồ, rồi chọn thành phố.');}map();return}
   if(value==='city'){if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else map();return}
   if(value==='stops'){const next=nextStop();if(next)navigate(next.action);else if(state.cityChosen)navigate('city:'+state.selectedState+':'+state.selectedCity);else map();return}
   if(value==='learn'){navigate('journey');return}
@@ -1290,7 +1311,7 @@ function kitAction(kind,detail){
   if(road==='city-stops'&&chapters.some(ch=>ch.id===step)&&state.cityChosen){navigate('section:'+state.selectedState+':'+state.selectedCity+':'+step);return}
  }
  if(actionName==='open'){
-  if(value==='hero-home'){if(!state.journeyStarted){state.journeyStarted=true;saveJourney();render();toast('Hành trình đã bắt đầu. Chọn một thành phố trên bản đồ.');}const map=document.querySelector?.('hello-america-map');if(map&&typeof map.scrollIntoView==='function')map.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(value==='hero-home'){if(!state.journeyStarted){state.journeyStarted=true;saveJourney();render();toast('Bấm một bang trên bản đồ, rồi chọn thành phố.');}const map=document.querySelector?.('hello-america-map');if(map&&typeof map.scrollIntoView==='function')map.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(chapters.some(ch=>ch.id===value)&&state.cityChosen){navigate('section:'+state.selectedState+':'+state.selectedCity+':'+value);return}
   if(value==='city-may'){navigate('journey');return}
   if(value==='living-may'){navigate('housing:'+state.selectedState+':'+state.selectedCity);return}
@@ -1354,7 +1375,7 @@ function loadJourney(){
  }catch{}
 }
 function applyHash(){
- const initial=decodeURIComponent(location.hash.slice(1)||'home');
+ const initial=decodeURIComponent((typeof location!=='undefined'?location.hash.slice(1):'')||'home');
  const parts=initial.split(':');
  if(parts[0]==='city'&&parts.length>=3){if(!adoptCatalogCity(parts[1],parts.slice(2).join(':'))){state.route='home';state.cityChosen=false}else state.route='city'}
  else if(parts[0]==='section'&&parts.length>=4){if(!adoptCatalogCity(parts[1],parts[2])){state.route='home';state.cityChosen=false}else{state.section=parts[3];state.route='section'}}
@@ -1364,6 +1385,7 @@ function applyHash(){
  else if(['home','states','compare','backpack','journey','quiz','mentor','monitor','assets','resource','members','shared','admin','login','account'].includes(parts[0]))state.route=['states','compare','backpack'].includes(parts[0])?'home':parts[0];
  if(adminRoutes.has(state.route))state.route='monitor';
  if(state.route==='resource')state.articleTitle='Công việc trong nhà máy';
+ if(!signedIn()){state.route='login';hashToLogin()}
  syncRoleToRoute();
  markLearned(false);
  saveJourney();
@@ -1530,7 +1552,7 @@ async function submitAuth(mode){
  try{
   const user=mode==='register'?await register(fieldValue('auth-name'),fieldValue('auth-email'),fieldValue('auth-password')):await login(fieldValue('auth-email'),fieldValue('auth-password'));
   await applyUser(user);
-  navigate(isAdminUser()?'home':'account');
+  navigate('home');
  }catch(err){
   authError=authErrorText(err?.data?.error);
   render();

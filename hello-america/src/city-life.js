@@ -1,15 +1,15 @@
 /** City life snapshots: weather, grocery, transit, used cars, food, utilities, health. Retrieved 2026-12-26. */
 export const retrieved='2026-12-26';
 export const foodPlan={
-  "plan": "Moderate-Cost Food Plan",
-  "month": "November 2026",
+  "plan": "Kế hoạch ăn uống mức trung bình",
+  "month": "tháng 11/2026",
   "household": "2 người lớn 20–50 tuổi và 2 thanh thiếu niên 14–19 tuổi",
   "femaleAdult": 338.8,
   "maleAdult": 400.2,
   "femaleTeen": 324.6,
   "maleTeen": 405.0,
   "monthly": 1468.6,
-  "note": "USDA Moderate-Cost Food Plan tháng 11/2026 cho hộ 4 người. Đây là chi phí bữa ăn chuẩn nấu tại nhà, không phải hóa đơn siêu thị của một thành phố.",
+  "note": "Kế hoạch ăn uống mức trung bình tháng 11/2026 cho hộ 4 người. Đây là chi phí bữa ăn chuẩn nấu tại nhà, không phải hóa đơn siêu thị của một thành phố.",
   "url": "https://www.fns.usda.gov/cnpp/usda-food-plans-cost-food-monthly-reports"
 };
 export const vietMeal={
@@ -36,7 +36,7 @@ export const vietMeal={
   "weekDinnerHigh": 112,
   "blsUrl": "https://www.bls.gov/cpi/factsheets/average-prices.htm",
   "blsTableUrl": "https://www.bls.gov/regions/mid-atlantic/data/averageretailfoodandenergyprices_usandmidwest_table.htm",
-  "note": "Ước tính cho hộ 4 người nấu cơm Việt tại nhà, ăn 3 bữa, đi chợ mỗi tuần, mua đồ thường, không gồm ăn ngoài. Giá gạo, thịt heo, trứng, đường, sữa, chuối, khoai tây, cà chua và phô mai lấy từ BLS tháng 11/2026. Rau, gia vị và một số món khác dùng giá siêu thị Mỹ và siêu thị châu Á. Đây là mức mô hình, không phải hóa đơn của một thành phố.",
+  "note": "Ước tính cho hộ 4 người nấu cơm Việt tại nhà, ăn 3 bữa, đi chợ mỗi tuần, mua đồ thường, không gồm ăn ngoài. Giá gạo, thịt heo, trứng, đường, sữa, chuối, khoai tây, cà chua và phô mai lấy từ giá thực phẩm trung bình tháng 11/2026. Rau, gia vị và một số món khác dùng giá siêu thị Mỹ và siêu thị châu Á. Đây là mức mô hình, không phải hóa đơn của một thành phố.",
   "dishes": ["Cơm trắng","Thịt kho trứng","Rau cải xào tỏi","Canh bắp cải"],
   "ingredients": [
     ["Gạo","385 g","$1.12/lb","$0.95"],
@@ -321,18 +321,18 @@ export const electricBills={
 };
 export const healthRetrieved='2026-12-27';
 const marketplaceByState={
-  TX:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
-  NC:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
-  SC:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
-  TN:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  TX:{label:'Trang bảo hiểm y tế liên bang',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  NC:{label:'Trang bảo hiểm y tế liên bang',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  SC:{label:'Trang bảo hiểm y tế liên bang',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  TN:{label:'Trang bảo hiểm y tế liên bang',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
   CA:{label:'Covered California',url:'https://www.coveredca.com/',phone:'1-800-300-1506'},
   GA:{label:'Georgia Access',url:'https://georgiaaccess.gov/',phone:'1-888-687-1503'},
-  FL:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
-  VA:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
-  AZ:{label:'HealthCare.gov',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'}
+  FL:{label:'Trang bảo hiểm y tế liên bang',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  VA:{label:'Trang bảo hiểm y tế liên bang',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'},
+  AZ:{label:'Trang bảo hiểm y tế liên bang',url:'https://www.healthcare.gov/get-coverage/',phone:'1-800-318-2596'}
 };
 const medicaidByState={
-  TX:{label:'Texas Medicaid và CHIP',url:'https://www.hhs.texas.gov/services/health/medicaid-chip',applyLabel:'Your Texas Benefits',applyUrl:'https://www.yourtexasbenefits.com/Learn/Home'},
+  TX:{label:'Texas Medicaid và bảo hiểm y tế trẻ em',url:'https://www.hhs.texas.gov/services/health/medicaid-chip',applyLabel:'Your Texas Benefits',applyUrl:'https://www.yourtexasbenefits.com/Learn/Home'},
   NC:{label:'NC Medicaid',url:'https://medicaid.ncdhhs.gov/',applyLabel:'ePASS North Carolina',applyUrl:'https://epass.nc.gov/'},
   SC:{label:'Healthy Connections Medicaid',url:'https://www.scdhhs.gov/',applyLabel:'SCDHHS application',applyUrl:'https://apply.scdhhs.gov/CitizenPortal/'},
   GA:{label:'Georgia Medicaid và PeachCare for Kids',url:'https://medicaid.georgia.gov/',applyLabel:'Georgia Gateway',applyUrl:'https://gateway.ga.gov/access/'},
@@ -360,14 +360,14 @@ export function healthFor(state){
   return [
     {title:market.label,requirement:'Người có thẻ xanh có thể mua bảo hiểm. Từ 1/1/2027, hỗ trợ giảm phí nếu thu nhập khoảng 100–400% mức nghèo liên bang. Gọi '+market.phone+'.',url:market.url},
     {title:medicaid.label,requirement:'Thu nhập thấp, theo quy định bang. Người có thẻ xanh thường chờ 5 năm. '+ichiaByState[state],url:medicaid.url},
-    {title:'CHIP',requirement:'Trẻ em trong hộ thu nhập cao hơn mức Medicaid. Một số bang cũng dùng CHIP khi mang thai.',url:'https://www.insurekidsnow.gov/'},
+    {title:'Bảo hiểm y tế trẻ em',requirement:'Trẻ em trong hộ thu nhập cao hơn mức Medicaid. Một số bang cũng dùng chương trình này khi mang thai.',url:'https://www.insurekidsnow.gov/'},
     {title:'Medicaid cấp cứu',requirement:'Có thể chi trả cấp cứu nếu đủ thu nhập và cư trú của bang nhưng chưa đủ điều kiện nhập cư cho Medicaid đầy đủ.',url:'https://www.healthcare.gov/immigrants/lawfully-present-immigrants/'},
-    {title:'Medicare',requirement:'Người 65 tuổi trở lên, hoặc sớm hơn nếu khuyết tật, ESRD hoặc ALS. Người có thẻ xanh phải đáp ứng điều kiện cư trú; nếu chưa có phúc lợi Social Security thì thường cần sống liên tục tại Mỹ 5 năm.',url:'https://www.medicare.gov/basics/get-started-with-medicare'},
+    {title:'Medicare',requirement:'Người 65 tuổi trở lên, hoặc sớm hơn nếu khuyết tật, bệnh thận giai đoạn cuối hoặc bệnh ALS. Người có thẻ xanh phải đáp ứng điều kiện cư trú; nếu chưa có phúc lợi an sinh xã hội thì thường cần sống liên tục tại Mỹ 5 năm.',url:'https://www.medicare.gov/basics/get-started-with-medicare'},
     {title:'Trung tâm y tế cộng đồng',requirement:'Khám khi chưa có bảo hiểm. Phí theo thu nhập và số người trong hộ; không bị từ chối vì không trả được.',url:'https://findahealthcenter.hrsa.gov/'},
-    {title:medicaid.applyLabel,requirement:'Cổng nộp Medicaid, CHIP và một số phúc lợi của bang.',url:medicaid.applyUrl},
-    {title:'SNAP',requirement:'Hộ thu nhập thấp. Người không phải công dân thường cần sống tại Mỹ 5 năm, nhận trợ cấp khuyết tật, hoặc là trẻ dưới 18. Nộp tại bang đang ở.',url:'https://www.fns.usda.gov/snap/recipient/eligibility'},
-    {title:'WIC',requirement:'Phụ nữ mang thai, mới sinh hoặc đang cho con bú, và trẻ dưới 5 tuổi. Liên hệ cơ quan WIC địa phương.',url:'https://www.fns.usda.gov/wic/apply'},
-    {title:'LIHEAP',requirement:'Hộ thu nhập thấp cần hỗ trợ hóa đơn điện hoặc sưởi. Mỗi bang nhận đơn riêng.',url:'https://www.acf.hhs.gov/ocs/programs/liheap'}
+    {title:medicaid.applyLabel,requirement:'Cổng nộp Medicaid, bảo hiểm y tế trẻ em và một số phúc lợi của bang.',url:medicaid.applyUrl},
+    {title:'Trợ cấp thực phẩm',requirement:'Hộ thu nhập thấp. Người không phải công dân thường cần sống tại Mỹ 5 năm, nhận trợ cấp khuyết tật, hoặc là trẻ dưới 18. Nộp tại bang đang ở.',url:'https://www.fns.usda.gov/snap/recipient/eligibility'},
+    {title:'Hỗ trợ dinh dưỡng bà mẹ và trẻ nhỏ',requirement:'Phụ nữ mang thai, mới sinh hoặc đang cho con bú, và trẻ dưới 5 tuổi. Liên hệ cơ quan địa phương.',url:'https://www.fns.usda.gov/wic/apply'},
+    {title:'Hỗ trợ tiền điện',requirement:'Hộ thu nhập thấp cần hỗ trợ hóa đơn điện hoặc sưởi. Mỗi bang nhận đơn riêng.',url:'https://www.acf.hhs.gov/ocs/programs/liheap'}
   ];
 }
 export function healthSources(state){
@@ -18346,25 +18346,25 @@ export const cityLife={
 export function lifeFor(state,city){return cityLife[state+':'+city]||null}
 export function electricFor(state){return electricBills[state]||null}
 export const lifeSources=[
-  {label:'National Weather Service',url:'https://www.weather.gov/'},
-  {label:'NOAA Climate Normals 1991–2020',url:'https://www.ncei.noaa.gov/access/us-climate-normals/'},
-  {label:'OpenStreetMap grocery stores',url:'https://www.openstreetmap.org/'},
-  {label:'USDA Food Plans November 2026',url:'https://www.fns.usda.gov/cnpp/usda-food-plans-cost-food-monthly-reports'},
-  {label:'BLS average food prices',url:'https://www.bls.gov/cpi/factsheets/average-prices.htm'},
-  {label:'BLS average retail food prices November 2026',url:'https://www.bls.gov/regions/mid-atlantic/data/averageretailfoodandenergyprices_usandmidwest_table.htm'},
-  {label:'AAA Your Driving Costs 2026',url:'https://newsroom.aaa.com/2026/09/aaa-new-vehicle-ownership-costs-hit-12863-annually/'},
-  {label:'AAA Your Driving Costs calculator',url:'https://www.aaa.com/autorepair/drivingcosts'},
-  {label:'AAA fuel cost 2026',url:'https://www.ace.aaa.com/automotive/advocacy/cost-of-driving.html'},
-  {label:'Experian auto finance Q3 2026',url:'https://us-preview.experian.com/content/dam/noindex/na/us/automotive/finance-trends/2026/experian-safm-q3-2026.pdf'},
-  {label:'Insure.com used car insurance 2026',url:'https://www.insure.com/car-insurance/used-car-insurance/'},
-  {label:'BLS Consumer Expenditures, hộ 4 người 2025',url:'https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2025.xlsx'},
-  {label:'Craigslist cars and trucks',url:'https://www.craigslist.org/'},
-  {label:'HealthCare.gov immigrants',url:'https://www.healthcare.gov/immigrants/lawfully-present-immigrants/'},
-  {label:'InsureKidsNow CHIP',url:'https://www.insurekidsnow.gov/'},
-  {label:'Medicare.gov',url:'https://www.medicare.gov/basics/get-started-with-medicare'},
-  {label:'HRSA Find a Health Center',url:'https://findahealthcenter.hrsa.gov/'},
-  {label:'USDA SNAP eligibility',url:'https://www.fns.usda.gov/snap/recipient/eligibility'},
-  {label:'USDA WIC apply',url:'https://www.fns.usda.gov/wic/apply'},
-  {label:'LIHEAP',url:'https://www.acf.hhs.gov/ocs/programs/liheap'},
-  {label:'EIA Electric Power Annual',url:'https://www.eia.gov/electricity/annual/'}
+  {label:'Cơ quan thời tiết Mỹ',url:'https://www.weather.gov/'},
+  {label:'Số liệu khí hậu 1991–2020',url:'https://www.ncei.noaa.gov/access/us-climate-normals/'},
+  {label:'Cửa hàng trên bản đồ mở',url:'https://www.openstreetmap.org/'},
+  {label:'Kế hoạch ăn uống tháng 11/2026',url:'https://www.fns.usda.gov/cnpp/usda-food-plans-cost-food-monthly-reports'},
+  {label:'Giá thực phẩm trung bình',url:'https://www.bls.gov/cpi/factsheets/average-prices.htm'},
+  {label:'Giá thực phẩm tháng 11/2026',url:'https://www.bls.gov/regions/mid-atlantic/data/averageretailfoodandenergyprices_usandmidwest_table.htm'},
+  {label:'Chi phí lái xe trung bình 2026',url:'https://newsroom.aaa.com/2026/09/aaa-new-vehicle-ownership-costs-hit-12863-annually/'},
+  {label:'Công cụ chi phí lái xe',url:'https://www.aaa.com/autorepair/drivingcosts'},
+  {label:'Chi phí xăng 2026',url:'https://www.ace.aaa.com/automotive/advocacy/cost-of-driving.html'},
+  {label:'Số liệu vay mua xe quý 3/2026',url:'https://us-preview.experian.com/content/dam/noindex/na/us/automotive/finance-trends/2026/experian-safm-q3-2026.pdf'},
+  {label:'Bảo hiểm xe đã qua sử dụng 2026',url:'https://www.insure.com/car-insurance/used-car-insurance/'},
+  {label:'Chi tiêu hộ 4 người 2025',url:'https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2025.xlsx'},
+  {label:'Tin bán xe Craigslist',url:'https://www.craigslist.org/'},
+  {label:'Bảo hiểm y tế cho người nhập cư',url:'https://www.healthcare.gov/immigrants/lawfully-present-immigrants/'},
+  {label:'Bảo hiểm y tế trẻ em',url:'https://www.insurekidsnow.gov/'},
+  {label:'Trang Medicare',url:'https://www.medicare.gov/basics/get-started-with-medicare'},
+  {label:'Tìm trung tâm y tế cộng đồng',url:'https://findahealthcenter.hrsa.gov/'},
+  {label:'Trợ cấp thực phẩm',url:'https://www.fns.usda.gov/snap/recipient/eligibility'},
+  {label:'Hỗ trợ dinh dưỡng bà mẹ và trẻ nhỏ',url:'https://www.fns.usda.gov/wic/apply'},
+  {label:'Hỗ trợ tiền điện',url:'https://www.acf.hhs.gov/ocs/programs/liheap'},
+  {label:'Thống kê điện năng Mỹ',url:'https://www.eia.gov/electricity/annual/'}
 ];

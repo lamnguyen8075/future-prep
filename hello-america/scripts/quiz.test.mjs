@@ -50,8 +50,9 @@ test('Mít asks after a content page, including topic changes',()=>{
  assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'city:TX:Houston',pagesSinceAsk:0}),false);
  assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'city:TX:Houston',pagesSinceAsk:1}),true);
  assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'quiz',pagesSinceAsk:4}),false);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:2,askedOnce:true,lastAskAt:Date.now()-1000}),false);
- assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:2,askedOnce:true,lastAskAt:Date.now()-46000}),true);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:1,askedOnce:true,lastAskAt:Date.now()-1000}),false);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'city',dest:'home',pagesSinceAsk:1,askedOnce:true,lastAskAt:Date.now()-9000}),true);
+ assert.equal(quizShouldAsk({learner:true,fromRoute:'section',dest:'section:TX:Houston:english',pagesSinceAsk:1,askedOnce:true,lastAskAt:Date.now()-9000}),true);
 });
 
 test('missing MiniMax key uses a fallback question',async()=>{

@@ -38,6 +38,8 @@ câu hỏi trắc nghiệm phục vụ một trong hai mục tiêu:
 
 - Tạo đúng một câu hỏi dựa trên nội dung được cung cấp.
 - Câu hỏi và câu trả lời phải hoàn toàn bằng tiếng Việt.
+- Không dùng chữ viết tắt tiếng Anh như ESL, BLS, FAFSA, HUD, ACS.
+  Viết bằng tiếng Việt thường, ví dụ lớp tiếng Anh, hỗ trợ học phí.
 - Sử dụng ngôn ngữ đời thường, tự nhiên, dễ hiểu,
   phù hợp với nhiều độ tuổi và trình độ học vấn.
 - Câu hỏi không quá 18 từ.

@@ -1,18 +1,18 @@
 /** City-level English learning options: online, in-person programs, and library or community sites. Retrieved 2026-12-27. */
 export const retrieved='2026-12-27';
 export const englishSources=[
-  {label:'USAGov: Find courses to help you learn English',url:'https://www.usa.gov/learn-english'},
+  {label:'Cổng chính phủ: tìm lớp tiếng Anh',url:'https://www.usa.gov/learn-english'},
   {label:'USA Learns',url:'https://www.usalearns.org/'},
-  {label:'USAGov: Find libraries',url:'https://www.usa.gov/libraries-and-archives'},
-  {label:'National Literacy Directory',url:'https://www.nld.org/'},
-  {label:'USCIS: Find help in your community',url:'https://www.uscis.gov/citizenship/apply-for-citizenship/find-help-in-your-community'},
-  {label:'USCIS Citizenship Resource Center',url:'https://www.uscis.gov/citizenship'}
+  {label:'Cổng chính phủ: tìm thư viện',url:'https://www.usa.gov/libraries-and-archives'},
+  {label:'Danh mục lớp đọc viết toàn quốc',url:'https://www.nld.org/'},
+  {label:'Cơ quan nhập cư: tìm lớp gần nhà',url:'https://www.uscis.gov/citizenship/apply-for-citizenship/find-help-in-your-community'},
+  {label:'Tài liệu ôn quốc tịch',url:'https://www.uscis.gov/citizenship'}
 ];
 export const onlinePrograms=[
-  {name:'USA Learns',org:'Sacramento County Office of Education',how:'USAGov giới thiệu USALearns.org để học tiếng Anh miễn phí bằng video và bài học trực tuyến. Có khóa người mới, trung cấp, đời sống tại Mỹ và luyện thi quốc tịch.',url:'https://www.usalearns.org/',sourceLabel:'USA Learns'},
-  {name:'USAGov: tìm lớp học tiếng Anh',org:'USAGov',how:'Trang chính phủ hướng dẫn tìm lớp ESL miễn phí hoặc giá thấp, gồm học trực tuyến và học tại chỗ.',url:'https://www.usa.gov/learn-english',sourceLabel:'USAGov: Learn English'},
-  {name:'National Literacy Directory',org:'NCFL và ProLiteracy',how:'Tìm chương trình đọc viết và học tiếng Anh theo mã ZIP. Gọi 1-877-389-6874 nếu cần người hướng dẫn.',url:'https://www.nld.org/',sourceLabel:'National Literacy Directory'},
-  {name:'USCIS: lớp tiếng Anh và quốc tịch',org:'U.S. Citizenship and Immigration Services',how:'Tìm lớp tiếng Anh hoặc luyện thi quốc tịch do tổ chức nhận tài trợ USCIS. Trung tâm tài nguyên có tài liệu ôn tiếng Anh và civics.',url:'https://www.uscis.gov/citizenship/apply-for-citizenship/find-help-in-your-community',sourceLabel:'USCIS: Find help in your community'}
+  {name:'USA Learns',org:'Sở giáo dục hạt Sacramento',how:'Trang chính phủ giới thiệu USA Learns để học tiếng Anh miễn phí bằng video và bài học trực tuyến. Có khóa người mới, trung cấp, đời sống tại Mỹ và luyện thi quốc tịch.',url:'https://www.usalearns.org/',sourceLabel:'USA Learns'},
+  {name:'Tìm lớp học tiếng Anh',org:'Cổng thông tin chính phủ Mỹ',how:'Trang chính phủ hướng dẫn tìm lớp tiếng Anh miễn phí hoặc giá thấp, gồm học trực tuyến và học tại chỗ.',url:'https://www.usa.gov/learn-english',sourceLabel:'Tìm lớp tiếng Anh'},
+  {name:'Danh mục lớp đọc viết toàn quốc',org:'NCFL và ProLiteracy',how:'Tìm chương trình đọc viết và học tiếng Anh theo mã bưu điện. Gọi 1-877-389-6874 nếu cần người hướng dẫn.',url:'https://www.nld.org/',sourceLabel:'Danh mục lớp đọc viết toàn quốc'},
+  {name:'Lớp tiếng Anh và quốc tịch',org:'Cơ quan nhập cư Mỹ',how:'Tìm lớp tiếng Anh hoặc luyện thi quốc tịch do tổ chức nhận tài trợ. Có tài liệu ôn tiếng Anh và kiến thức công dân.',url:'https://www.uscis.gov/citizenship/apply-for-citizenship/find-help-in-your-community',sourceLabel:'Lớp tiếng Anh và quốc tịch'}
 ];
 const p=(name,org,how,url,extra={})=>({name,org,how,url,sourceLabel:extra.sourceLabel||name,phone:extra.phone||'',address:extra.address||''});
 export const cityEnglish={

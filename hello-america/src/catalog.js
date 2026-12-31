@@ -17,13 +17,13 @@ export const chapters=[
  {id:'finance',name:'Chi phí sinh hoạt',subtitle:'Tiền lần đầu và hàng tháng',icon:'bank',color:'honey'}
 ];
 export const topicCatalog={
- career:{title:'Xây dựng sự nghiệp',intro:'Việc xếp theo Dễ, Trung bình, Khó, kèm tin tuyển dụng công khai theo từng thành phố.',items:[]},
- education:{title:'Hành trình học tập',intro:'Tìm hiểu các con đường giáo dục phù hợp với mình.',items:[['High school','Trường trung học','books','sky'],['Community college','Cao đẳng cộng đồng','books','sage'],['University','Đại học','books','lilac'],['Học nghề','Vocational training','hardhat','peach']]},
- living:{title:'Cuộc sống thường ngày',intro:'Nhà ở, mua sắm, giao thông và bốn mùa.',items:[['Nhà ở','Housing','home','sage'],['Đi chợ','Grocery','grocery','peach'],['Di chuyển','Transportation','bus','sky'],['Thời tiết','Weather','sunrise','honey'],['Y tế và bảo hiểm','Healthcare','chat','rose']]},
- english:{title:'Học tiếng Anh',intro:'Học trực tuyến, ghi danh lớp tại chỗ, và đến thư viện hoặc trung tâm cộng đồng.',items:[]},
- finance:{title:'Chi phí sinh hoạt',intro:'Ước tính tiền lần đầu và chi phí hàng tháng cho hộ 4 người.',items:[]}
+ career:{title:'Việc làm',intro:'Việc đang tuyển, chia theo Dễ, Trung bình, Khó.',items:[]},
+ education:{title:'Học tập',intro:'Xem trường trung học, cao đẳng, đại học và học nghề.',items:[['High school','Ghi danh trường trung học','books','sky'],['Community college','Học phí cao đẳng cộng đồng','books','sage'],['University','Học đại học','books','lilac'],['Học nghề','Đào tạo nghề','hardhat','peach']]},
+ living:{title:'Cuộc sống',intro:'Nhà ở, đi chợ, đi lại, thời tiết và sức khỏe.',items:[['Nhà ở','Thuê nhà và hỗ trợ','home','sage'],['Đi chợ','Siêu thị và ăn uống','grocery','peach'],['Di chuyển','Xe buýt, tàu và ô tô','bus','sky'],['Thời tiết','Bốn mùa tại chỗ','sunrise','honey'],['Y tế và bảo hiểm','Chăm sóc sức khỏe','chat','rose']]},
+ english:{title:'Học tiếng Anh',intro:'Học trên mạng từ bây giờ. Khi đến nơi, có lớp gần nhà.',items:[]},
+ finance:{title:'Chi phí sinh hoạt',intro:'Tiền lúc mới đến và tiền mỗi tháng, cho nhà 4 người.',items:[]}
 };
-export const missions=['So sánh hai thành phố','Tìm một chương trình ESL','Tìm hiểu công việc đầu tiên','Lập ngân sách gia đình','Chọn mục tiêu của mình'];
+export const missions=['So sánh hai thành phố','Tìm một lớp tiếng Anh','Tìm hiểu công việc đầu tiên','Lập ngân sách gia đình','Chọn mục tiêu của mình'];
 export const questionOptions=[
  {label:'Có, tôi sẵn sàng',icon:'moon',color:'sage'},
  {label:'Có thể cân nhắc',icon:'signpost',color:'sky'},

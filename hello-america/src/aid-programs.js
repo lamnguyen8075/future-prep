@@ -2,14 +2,14 @@
 export const retrieved='2026-12-26';
 
 export const federalAid=[
- {id:'fafsa',title:'FAFSA',who:'Sinh viên cao đẳng, đại học và trường nghề Title IV',how:'Nộp đơn miễn phí tại StudentAid.gov. Hạn liên bang năm học 2026–27 là 30/6/2027.',url:'https://studentaid.gov/h/apply-for-aid/fafsa'},
- {id:'pell',title:'Pell Grant',who:'Sinh viên đại học/cao đẳng đủ điều kiện',how:'Năm học 2026–27, Pell Grant tối đa $7,395. Không phải hoàn trả nếu giữ điều kiện.',url:'https://studentaid.gov/understand-aid/types/grants/pell'},
- {id:'fws',title:'Federal Work-Study',who:'Sinh viên có nhu cầu tài chính tại trường tham gia chương trình',how:'Việc làm bán thời gian trong lúc đang học. Hỏi văn phòng financial aid của trường; quỹ có hạn.',url:'https://studentaid.gov/understand-aid/types/work-study'}
+ {id:'fafsa',title:'Hồ sơ xin hỗ trợ học phí liên bang',who:'Sinh viên cao đẳng, đại học và trường nghề được hỗ trợ học phí liên bang',how:'Nộp đơn miễn phí tại StudentAid.gov. Hạn liên bang năm học 2026–27 là 30/6/2027.',url:'https://studentaid.gov/h/apply-for-aid/fafsa'},
+ {id:'pell',title:'Học bổng Pell',who:'Sinh viên đại học/cao đẳng đủ điều kiện',how:'Năm học 2026–27, học bổng Pell tối đa $7,395. Không phải hoàn trả nếu giữ điều kiện.',url:'https://studentaid.gov/understand-aid/types/grants/pell'},
+ {id:'fws',title:'Việc làm hỗ trợ học phí liên bang',who:'Sinh viên có nhu cầu tài chính tại trường tham gia chương trình',how:'Việc làm bán thời gian trong lúc đang học. Hỏi văn phòng hỗ trợ học phí của trường; quỹ có hạn.',url:'https://studentaid.gov/understand-aid/types/work-study'}
 ];
 
 export const highSchoolAid=[
- {id:'nslp',title:'National School Lunch Program',who:'Học sinh trường công và trường tư phi lợi nhuận tham gia',how:'Bữa trưa miễn phí hoặc giảm giá theo thu nhập hộ. Gia đình nộp đơn với trường hoặc học khu.',url:'https://www.fns.usda.gov/nslp'},
- {id:'school-jobs',title:'Việc hỗ trợ tại trường phổ thông',who:'Người lớn tìm việc trợ giảng hoặc vệ sinh trường',how:'BLS: trợ giảng thường cần ít nhất 2 năm đại học; lương trung vị $36,780/năm (5/2025). Hỏi học khu về vị trí đang tuyển.',url:'https://www.bls.gov/ooh/education-training-and-library/teacher-assistants.htm'}
+ {id:'nslp',title:'Chương trình bữa trưa trường học',who:'Học sinh trường công và trường tư phi lợi nhuận tham gia',how:'Bữa trưa miễn phí hoặc giảm giá theo thu nhập hộ. Gia đình nộp đơn với trường hoặc học khu.',url:'https://www.fns.usda.gov/nslp'},
+ {id:'school-jobs',title:'Việc hỗ trợ tại trường phổ thông',who:'Người lớn tìm việc trợ giảng hoặc vệ sinh trường',how:'Trợ giảng thường cần ít nhất 2 năm đại học; lương trung vị $36,780/năm (5/2025). Hỏi học khu về vị trí đang tuyển.',url:'https://www.bls.gov/ooh/education-training-and-library/teacher-assistants.htm'}
 ];
 
 export const stateAid={

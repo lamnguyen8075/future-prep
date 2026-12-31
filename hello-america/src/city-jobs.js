@@ -18,7 +18,7 @@ export const jobSources=[
     "url": "https://www.governmentjobs.com/"
   },
   {
-    "label": "BLS — Sổ tay nghề nghiệp",
+    "label": "Sổ tay nghề nghiệp",
     "url": "https://www.bls.gov/ooh/"
   },
   {

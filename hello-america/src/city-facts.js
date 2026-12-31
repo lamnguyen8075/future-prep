@@ -665,6 +665,6 @@ export const cityFacts={
 };
 export const cityFact=(state,name)=>cityFacts[state+':'+name];
 export const citySources=(fact)=>[
-  {label:'U.S. Census Bureau, ACS 2024 5-year estimates', url:'https://www.census.gov/programs-surveys/acs'},
-  {label:'ACS geography: '+fact.geography, url:'https://data.census.gov/table/ACSDT5Y2024.B19013'}
+  {label:'Cục điều tra dân số Mỹ 2024', url:'https://www.census.gov/programs-surveys/acs'},
+  {label:'Khu vực thống kê: '+fact.geography, url:'https://data.census.gov/table/ACSDT5Y2024.B19013'}
 ];

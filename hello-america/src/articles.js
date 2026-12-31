@@ -110,53 +110,53 @@ export const articles={
   ]
  },
  'High school':{
-  chapter:'education',title:'High school',tag:'Trường trung học',cover:'manufacturing',
+  chapter:'education',title:'Trường trung học',tag:'Trường trung học',cover:'manufacturing',
   sections:[
    ['Ghi danh','gears','honey',[
     'Giáo dục công lập do tiểu bang và học khu địa phương quản lý. Gia đình liên hệ học khu hoặc trường để biết giấy tờ ghi danh.',
     'USAGov hướng dẫn tìm chính quyền tiểu bang và địa phương để lấy thông tin dịch vụ công.'
    ]],
    ['Hỗ trợ học sinh học tiếng Anh','id','sky',[
-    'Nếu có con đi học, USAGov khuyên hỏi nhà trường về lớp ESL trong học khu.',
-    'Bộ Giáo dục có Office of English Language Acquisition hỗ trợ học sinh đang học tiếng Anh.'
+    'Nếu có con đi học, trang chính phủ khuyên hỏi nhà trường về lớp tiếng Anh trong học khu.',
+    'Bộ Giáo dục có văn phòng hỗ trợ học sinh đang học tiếng Anh.'
    ]],
    ['Nhu cầu đặc biệt','calendar','lilac',[
     'Trẻ từ 3 tuổi trở lên có thể được học khu đánh giá nhu cầu giáo dục đặc biệt, kể cả khi chưa đi học công.',
-    'Dịch vụ special education đủ điều kiện được cung cấp không thu phí gia đình.'
+    'Dịch vụ giáo dục đặc biệt đủ điều kiện được cung cấp không thu phí gia đình.'
    ]]
   ],
   sources:[
-   src('USAGov: Education','https://www.usa.gov/education'),
-   src('USAGov: State and local governments','https://www.usa.gov/state-local-governments'),
-   src('USAGov: Special education','https://www.usa.gov/special-education'),
-   src('USAGov: Learn English','https://www.usa.gov/learn-english')
+   src('Cổng chính phủ: giáo dục','https://www.usa.gov/education'),
+   src('Cổng chính phủ: chính quyền địa phương','https://www.usa.gov/state-local-governments'),
+   src('Cổng chính phủ: giáo dục đặc biệt','https://www.usa.gov/special-education'),
+   src('Cổng chính phủ: học tiếng Anh','https://www.usa.gov/learn-english')
   ]
  },
  'Community college':{
-  chapter:'education',title:'Community college',tag:'Cao đẳng cộng đồng',cover:'manufacturing',
+  chapter:'education',title:'Cao đẳng cộng đồng',tag:'Cao đẳng cộng đồng',cover:'manufacturing',
   sections:[
    ['Vai trò','gears','honey',[
-    'Cộng đồng college và career school nằm trong hệ thống hỗ trợ học phí liên bang cùng với đại học.',
-    'USAGov dẫn tới Federal Student Aid cho học sinh học career school, community college và đại học.'
+    'Cao đẳng cộng đồng và trường nghề nằm trong hệ thống hỗ trợ học phí liên bang cùng với đại học.',
+    'Trang chính phủ dẫn tới hỗ trợ học phí liên bang cho học sinh học trường nghề, cao đẳng cộng đồng và đại học.'
    ]],
    ['Học phí và hỗ trợ','id','sky',[
-    'FAFSA là đơn miễn phí để xét grant, scholarship, work-study và khoản vay.',
-    'Pell Grant năm học 2026–27 tối đa $7,395 cho sinh viên đại học/cao đẳng đủ điều kiện.'
+    'Hồ sơ xin hỗ trợ học phí liên bang là đơn miễn phí để xét học bổng, việc làm khi đang học và khoản vay.',
+    'Học bổng Pell năm học 2026–27 tối đa $7,395 cho sinh viên đại học/cao đẳng đủ điều kiện.'
    ]],
    ['Cách so sánh trường','calendar','lilac',[
-    'Bộ Giáo dục có College Navigator và College Scorecard để so sánh học phí, ngành học và quy mô trường.',
-    'Mỗi trường có Net Price Calculator để ước tính số tiền thực trả sau hỗ trợ.'
+    'Bộ Giáo dục có trang so sánh trường và bảng điểm trường để so sánh học phí, ngành học và quy mô trường.',
+    'Mỗi trường có công cụ ước tính học phí thực trả sau hỗ trợ.'
    ]]
   ],
   sources:[
-   src('USAGov: FAFSA','https://www.usa.gov/fafsa'),
-   src('Federal Student Aid: Grants','https://studentaid.gov/understand-aid/types/grants'),
-   src('USAGov: Estimate college cost','https://www.usa.gov/estimate-college-cost'),
-   src('NCES College Navigator','https://nces.ed.gov/collegenavigator/')
+   src('Cổng chính phủ: hồ sơ hỗ trợ học phí','https://www.usa.gov/fafsa'),
+   src('Học bổng liên bang','https://studentaid.gov/understand-aid/types/grants'),
+   src('Cổng chính phủ: ước tính học phí','https://www.usa.gov/estimate-college-cost'),
+   src('Trang so sánh trường','https://nces.ed.gov/collegenavigator/')
   ]
  },
  'University':{
-  chapter:'education',title:'University',tag:'Đại học',cover:'manufacturing',
+  chapter:'education',title:'Đại học',tag:'Đại học',cover:'manufacturing',
   sections:[
    ['Chuẩn bị hồ sơ','gears','honey',[
     'USAGov có mục Study in the U.S. về nộp đơn, tài chính và học đại học.',
@@ -179,7 +179,7 @@ export const articles={
   ]
  },
  'Học nghề':{
-  chapter:'education',title:'Học nghề',tag:'Vocational training',cover:'manufacturing',
+  chapter:'education',title:'Học nghề',tag:'Học nghề',cover:'manufacturing',
   sections:[
    ['Tìm chương trình','gears','honey',[
     'USAGov: hầu hết tiểu bang có chương trình đào tạo việc làm; bắt đầu từ trang labor department của tiểu bang.',
@@ -202,7 +202,7 @@ export const articles={
   ]
  },
  'Nhà ở':{
-  chapter:'living',title:'Nhà ở',tag:'Housing',cover:'manufacturing',
+  chapter:'living',title:'Nhà ở',tag:'Nhà ở',cover:'manufacturing',
   sections:[
    ['Thuê nhà','gears','honey',[
     'HUD không trực tiếp cho thuê nhà. Public housing và Housing Choice Voucher do Public Housing Agency địa phương quản lý.',
@@ -224,7 +224,7 @@ export const articles={
   ]
  },
  'Đi chợ':{
-  chapter:'living',title:'Đi chợ',tag:'Grocery',cover:'manufacturing',
+  chapter:'living',title:'Đi chợ',tag:'Đi chợ',cover:'manufacturing',
   sections:[
    ['Chi tiêu thực phẩm','gears','honey',[
     'BLS: năm 2025, hộ gia đình Mỹ chi trung bình $10,633 cho thực phẩm, trong đó $6,491 là food at home.',
@@ -245,7 +245,7 @@ export const articles={
   ]
  },
  'Đi lại':{
-  chapter:'living',title:'Đi lại',tag:'Transportation',cover:'manufacturing',
+  chapter:'living',title:'Đi lại',tag:'Đi lại',cover:'manufacturing',
   sections:[
    ['Bằng lái và đăng ký xe','gears','honey',[
     'USAGov dẫn tới cơ quan DMV từng tiểu bang để lấy hoặc gia hạn bằng lái, đăng ký xe và làm Real ID.',
@@ -267,7 +267,7 @@ export const articles={
   ]
  },
  'Thời tiết':{
-  chapter:'living',title:'Thời tiết',tag:'Weather',cover:'manufacturing',
+  chapter:'living',title:'Thời tiết',tag:'Thời tiết',cover:'manufacturing',
   sections:[
    ['Nắng nóng','gears','honey',[
     'Ready.gov: nắng nóng cực đoan là trên 32°C trong ít nhất 2–3 ngày. Đây là thiên tai thời tiết gây nhiều ca tử vong nhất mỗi năm.',
@@ -289,7 +289,7 @@ export const articles={
   ]
  },
  'Y tế và bảo hiểm':{
-  chapter:'living',title:'Y tế và bảo hiểm',tag:'Healthcare',cover:'manufacturing',
+  chapter:'living',title:'Y tế và bảo hiểm',tag:'Y tế',cover:'manufacturing',
   sections:[
    ['Bảo hiểm Marketplace','gears','honey',[
     'Mọi gói Marketplace phải có 10 quyền lợi thiết yếu, gồm cấp cứu, nhập viện, thai sản, thuốc kê đơn và chăm sóc phòng ngừa.',
@@ -313,7 +313,7 @@ export const articles={
   ]
  },
  'Lớp ESL':{
-  chapter:'english',title:'Lớp ESL',tag:'English as a Second Language',cover:'manufacturing',
+  chapter:'english',title:'Lớp tiếng Anh',tag:'Học tiếng Anh',cover:'manufacturing',
   sections:[
    ['Học trực tuyến','gears','honey',[
     'USAGov giới thiệu USALearns.org để học tiếng Anh bằng video và bài học trực tuyến.',
