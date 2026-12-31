@@ -48,9 +48,8 @@ const SEED_USERS=[
  {id:'aaaaaaaa-0000-4000-8000-000000000001',username:'admin',password:'hello-america',name:'Admin',role:'admin'},
  {id:'aaaaaaaa-0000-4000-8000-000000000002',username:'family',password:'hello-america',name:'Gia đình mẫu',role:'family'},
  {id:'aaaaaaaa-0000-4000-8000-000000000003',username:'tien',password:'Bubu09!',name:'Tien',role:'family'},
- {id:'aaaaaaaa-0000-4000-8000-000000000004',username:'tuanle',password:'Lanle',name:'Tuan Le',role:'family'},
- {id:'aaaaaaaa-0000-4000-8000-000000000005',username:'lanle',password:'Tuanle',name:'Lan Le',role:'family'},
- {id:'aaaaaaaa-0000-4000-8000-000000000006',username:'tuan',password:'Tuanle',name:'Tuan',role:'family'}
+ {id:'aaaaaaaa-0000-4000-8000-000000000004',username:'tuanle',password:'tuanle',name:'Tuan Le',role:'family'},
+ {id:'aaaaaaaa-0000-4000-8000-000000000005',username:'lanle',password:'lanle',name:'Lan Le',role:'family'}
 ];
 
 function matchAccount(rows,user,pass){

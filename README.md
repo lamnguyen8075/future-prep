@@ -17,8 +17,8 @@ Local prototype accounts:
 - Admin: `admin@helloamerica.com` / `hello-america`
 - Sample family: `family@helloamerica.com` / `hello-america`
 - Family: `tien@helloamerica.com` / `Bubu09!`
-- Family: `tuanle@helloamerica.com` / `Lanle`
-- Family: `lanle@helloamerica.com` / `Tuanle`
+- Family: `tuanle@helloamerica.com` / `tuanle`
+- Family: `lanle@helloamerica.com` / `lanle`
 - Family: `tuan@helloamerica.com` / `Tuanle`
 
 Families can also create an account on `#login`. Admin sign-in uses the same family tabs, plus `#monitor` to list members and open each member’s usage and quiz answers. Copy `hello-america/.env.example` to `hello-america/.env` for `MINIMAX_API_KEY`, `MONGODB_URI`, and `MONGODB_DB`; the MiniMax key and Mongo URI stay on the server.

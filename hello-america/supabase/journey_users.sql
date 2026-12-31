@@ -26,8 +26,8 @@ values
   ('admin', 'hello-america', 'Admin', 'admin'),
   ('family', 'hello-america', 'Gia đình mẫu', 'family'),
   ('tien', 'Bubu09!', 'Tien', 'family'),
-  ('tuanle', 'Lanle', 'Tuan Le', 'family'),
-  ('lanle', 'Tuanle', 'Lan Le', 'family'),
+  ('tuanle', 'tuanle', 'Tuan Le', 'family'),
+  ('lanle', 'lanle', 'Lan Le', 'family'),
   ('tuan', 'Tuanle', 'Tuan', 'family')
 on conflict (username) do update
 set
