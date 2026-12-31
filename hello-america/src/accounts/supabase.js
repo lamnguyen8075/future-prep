@@ -16,6 +16,14 @@ function fail(error,status=401){
  throw Object.assign(new Error(error),{status,data:{error}});
 }
 
+function request(url,extra={}){
+ return fetch(url,{...extra,headers:headers(extra.headers||{}),signal:extra.signal||AbortSignal.timeout(12000)});
+}
+
+export function normalizeUsername(raw){
+ return String(raw||'').trim().toLowerCase().replace(/@helloamerica\.(com|local)$/,'').replace(/\s+/g,'');
+}
+
 function publicFromRow(row){
  if(!row||!row.id)return null;
  return {
@@ -45,17 +53,18 @@ export function writeStoredUser(user){
 }
 
 export async function tableLogin(username,password){
- const user=String(username||'').trim().toLowerCase();
+ const user=normalizeUsername(username);
  const pass=String(password||'');
  if(!user||!pass)fail('invalid');
+ const aliases=[user,user+'@helloamerica.com',user+'@helloamerica.local'].map(v=>'"'+v.replaceAll('"','')+'"');
  const query=new URLSearchParams({
-  username:'eq.'+user,
+  username:'in.('+aliases.join(',')+')',
   password:'eq.'+pass,
   select:'id,username,name,role,created_at'
  });
  let rows;
  try{
-  const response=await fetch(SUPABASE_URL+'/rest/v1/journey_users?'+query,{headers:headers()});
+  const response=await request(SUPABASE_URL+'/rest/v1/journey_users?'+query);
   rows=await response.json().catch(()=>[]);
   if(!response.ok)fail('unavailable',response.status);
  }catch(err){
@@ -68,17 +77,17 @@ export async function tableLogin(username,password){
 }
 
 export async function tableRegister({name,email,password}){
- const username=String(email||'').trim().toLowerCase();
  const cleanName=String(name||'').trim();
+ const username=normalizeUsername(email||name);
  const pass=String(password||'');
  if(!cleanName)fail('name',400);
- if(!username.includes('@'))fail('email',400);
+ if(!username)fail('name',400);
  if(!pass)fail('password',400);
  let rows;
  try{
-  const response=await fetch(SUPABASE_URL+'/rest/v1/journey_users',{
+  const response=await request(SUPABASE_URL+'/rest/v1/journey_users',{
    method:'POST',
-   headers:headers({'Prefer':'return=representation'}),
+   headers:{Prefer:'return=representation'},
    body:JSON.stringify({username,password:pass,name:cleanName,role:'family'})
   });
   rows=await response.json().catch(()=>[]);
@@ -94,9 +103,9 @@ export async function tableRegister({name,email,password}){
 }
 
 export async function rest(path,{method='GET',body,prefer}={}){
- const response=await fetch(SUPABASE_URL+'/rest/v1/'+path,{
+ const response=await request(SUPABASE_URL+'/rest/v1/'+path,{
   method,
-  headers:headers(prefer?{Prefer:prefer}:{}),
+  headers:prefer?{Prefer:prefer}:{},
   body:body==null?undefined:JSON.stringify(body)
  });
  const data=await response.json().catch(()=>null);

@@ -295,7 +295,7 @@ test('render and simulated user interaction flow',async()=>{
  const memory=()=>{const m=new Map();return{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),clear:()=>m.clear()}};
  globalThis.localStorage=memory();
  globalThis.sessionStorage=memory();
- globalThis.localStorage.setItem('hello-america-user',JSON.stringify({id:'test-family',email:'family@helloamerica.com',name:'Gia đình',role:'family',workspace_id:'journey:test-family'}));
+ globalThis.localStorage.setItem('hello-america-user',JSON.stringify({id:'test-family',email:'family',name:'Gia đình',role:'family',workspace_id:'journey:test-family'}));
  globalThis.sessionStorage.setItem('hello-america-quiz-pace',JSON.stringify({pagesSinceAsk:0,lastAskAt:Date.now(),askedOnce:true}));
  globalThis.HTMLElement=class{};
  globalThis.customElements={get:()=>undefined,define(){}};
@@ -304,7 +304,7 @@ test('render and simulated user interaction flow',async()=>{
   const originalFetch=globalThis.fetch;globalThis.fetch=async()=>({ok:true,json:async()=>manifest});
  try{
   const {setCurrentUser}=await import('../src/accounts/client.js');
-  setCurrentUser({id:'test-family',email:'family@helloamerica.com',name:'Gia đình',role:'family',workspace_id:'journey:test-family'});
+  setCurrentUser({id:'test-family',email:'family',name:'Gia đình',role:'family',workspace_id:'journey:test-family'});
   await import('../src/app.js');
   await new Promise(r=>setImmediate(r));
   const html=()=>elements.get('app').innerHTML;
@@ -332,14 +332,14 @@ test('render and simulated user interaction flow',async()=>{
   click({nav:'resource'});assert.match(html(),/ca đêm/);click({action:'choice:2'});click({action:'answer:share'});assert.match(html(),/Đã chia sẻ/);
   click({nav:'monitor'});assert.match(html(),/Phân tích/);assert.match(html(),/Chỉ tài khoản quản trị xem được thành viên/);assert.match(html(),/Về tài khoản/);assert.doesNotMatch(html(),/Tổng quan mentor|Thư viện nội dung|Cổng mentor|effort score|bảng xếp hạng nỗ lực/);
   assert.doesNotMatch(html(),/Phân tích<\/span>/);
-  click({action:'profile'});assert.match(html(),/Tài khoản/);assert.match(html(),/Đăng xuất/);assert.match(html(),/family@helloamerica.com/);
+  click({action:'profile'});assert.match(html(),/Tài khoản/);assert.match(html(),/Đăng xuất/);assert.match(html(),/>family</);
   click({nav:'assets'});assert.match(html(),/Thư viện đồ họa/);assert.match(html(),/adventure town/);
   click({action:'asset-filter:characters'});assert.match(html(),/may avatar/);assert.doesNotMatch(html(),/adventure town/);
   click({nav:'journey'});assert.match(html(),/Kiến thức đã học/);assert.match(html(),/điều đã học|Tiến độ hành trình/);assert.match(html(),/Charlotte/);assert.doesNotMatch(html(),/Chưa hoàn thành/);
   click({action:'auth-logout'});
   await new Promise(r=>setImmediate(r));
   await new Promise(r=>setImmediate(r));
-  assert.match(html(),/Đăng nhập/);assert.match(html(),/Xin chào/);assert.match(html(),/Đăng nhập để xem bản đồ/);assert.match(html(),/Email/);assert.doesNotMatch(html(),/hello-america-map/);
+  assert.match(html(),/Đăng nhập/);assert.match(html(),/Xin chào/);assert.match(html(),/Đăng nhập để xem bản đồ/);assert.match(html(),/<label>Tên/);assert.match(html(),/type="submit"/);assert.doesNotMatch(html(),/type="email"/);assert.doesNotMatch(html(),/hello-america-map/);
   click({nav:'home'});assert.match(html(),/Đăng nhập/);assert.doesNotMatch(html(),/hello-america-map/);assert.doesNotMatch(html(),/Chuẩn bị sang Mỹ/);
  }finally{globalThis.fetch=originalFetch;delete globalThis.document;delete globalThis.location;delete globalThis.history;delete globalThis.window;delete globalThis.HTMLElement;delete globalThis.customElements;delete globalThis.localStorage;delete globalThis.sessionStorage;}
 });

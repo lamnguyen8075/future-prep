@@ -1,6 +1,6 @@
 -- Paste this in Supabase → SQL → New query → Run.
 -- Plaintext usernames and passwords for the Hello America prototype.
--- No hashing, no Supabase Auth.
+-- No hashing, no Supabase Auth. Login is a short name, not an email.
 
 create table if not exists public.journey_users (
   id uuid primary key default gen_random_uuid(),
@@ -16,18 +16,19 @@ alter table public.journey_users disable row level security;
 
 grant select, insert, update, delete on public.journey_users to anon, authenticated;
 
+-- Strip @helloamerica.com / .local so people log in with the name only.
 update public.journey_users
-set username = replace(username, '@helloamerica.local', '@helloamerica.com')
-where username like '%@helloamerica.local';
+set username = lower(split_part(username, '@', 1))
+where username like '%@%';
 
 insert into public.journey_users (username, password, name, role)
 values
-  ('admin@helloamerica.com', 'hello-america', 'Admin', 'admin'),
-  ('family@helloamerica.com', 'hello-america', 'Gia đình mẫu', 'family'),
-  ('tien@helloamerica.com', 'Bubu09!', 'Tien', 'family'),
-  ('tuanle@helloamerica.com', 'Lanle', 'Tuan Le', 'family'),
-  ('lanle@helloamerica.com', 'Tuanle', 'Lan Le', 'family'),
-  ('tuan@helloamerica.com', 'Tuanle', 'Tuan', 'family')
+  ('admin', 'hello-america', 'Admin', 'admin'),
+  ('family', 'hello-america', 'Gia đình mẫu', 'family'),
+  ('tien', 'Bubu09!', 'Tien', 'family'),
+  ('tuanle', 'Lanle', 'Tuan Le', 'family'),
+  ('lanle', 'Tuanle', 'Lan Le', 'family'),
+  ('tuan', 'Tuanle', 'Tuan', 'family')
 on conflict (username) do update
 set
   password = excluded.password,

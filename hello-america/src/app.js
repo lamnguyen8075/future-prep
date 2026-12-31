@@ -1150,18 +1150,18 @@ function monitorPage(){
  return pageNav(account.name)+pageHead('Phân tích · '+account.name,esc(account.email||'')+' · workspace '+esc(account.workspace_id||''))+toolbar+scores+days+grain+grid(week+funnelCard,2,'mentor-grid')+grid(topics+routes,2,'mentor-grid')+grid(pillars+places,2,'mentor-grid')+outcomes+catalog+memberQuizCard(account);
 }
 function authErrorText(code){
- if(code==='name')return 'Cần tên gia đình.';
- if(code==='email')return 'Email chưa đúng.';
+ if(code==='name')return 'Cần tên đăng nhập.';
+ if(code==='email')return 'Tên chưa đúng.';
  if(code==='password')return 'Mật khẩu cần ít nhất 8 ký tự.';
- if(code==='exists')return 'Email này đã có tài khoản.';
- if(code==='invalid')return 'Email hoặc mật khẩu chưa đúng.';
+ if(code==='exists')return 'Tên này đã có tài khoản.';
+ if(code==='invalid')return 'Tên hoặc mật khẩu chưa đúng.';
  if(code==='unavailable')return 'Không kết nối được. Thử lại.';
  return 'Không đăng nhập được. Thử lại.';
 }
 function loginPage(){
  if(currentUser())return accountPage();
  const registerMode=authMode==='register';
- return '<section class="login-card">'+mascot('wave','login-may')+'<h1>'+(registerMode?'Tạo tài khoản':'Xin chào')+'</h1><p>'+(registerMode?'Đặt tên gia đình, email và mật khẩu để bắt đầu.':'Đăng nhập để xem bản đồ và thành phố.')+'</p><form class="auth-form" data-auth-form="'+(registerMode?'register':'login')+'">'+(registerMode?'<label>Tên gia đình<input id="auth-name" name="name" autocomplete="name" required></label>':'')+'<label>Email<input id="auth-email" name="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="'+(registerMode?'new-password':'current-password')+'" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row">'+button(registerMode?'Tạo tài khoản':'Đăng nhập',registerMode?'auth-register':'auth-login','primary','type="button"')+button(registerMode?'Đã có tài khoản':'Tạo tài khoản',registerMode?'auth-mode:login':'auth-mode:register','secondary','type="button"')+'</div></form></section>';
+ return '<section class="login-card">'+mascot('wave','login-may')+'<h1>'+(registerMode?'Tạo tài khoản':'Xin chào')+'</h1><p>'+(registerMode?'Đặt tên và mật khẩu để bắt đầu.':'Đăng nhập để xem bản đồ và thành phố.')+'</p><form class="auth-form" data-auth-form="'+(registerMode?'register':'login')+'" novalidate><label>Tên<input id="auth-user" name="username" type="text" inputmode="text" autocapitalize="none" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="'+(registerMode?'new-password':'current-password')+'" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row"><button type="submit" class="button primary">'+(registerMode?'Tạo tài khoản':'Đăng nhập')+'</button>'+button(registerMode?'Đã có tài khoản':'Tạo tài khoản',registerMode?'auth-mode:login':'auth-mode:register','secondary','type="button"')+'</div></form></section>';
 }
 function accountPage(){
  const user=currentUser();
@@ -1549,8 +1549,11 @@ function fieldValue(id){
 async function submitAuth(mode){
  if(authBusy)return;
  authBusy=true;authError='';
+ const submitBtn=document.querySelector?.('[data-auth-form] button[type="submit"]');
+ if(submitBtn){submitBtn.disabled=true;submitBtn.textContent=mode==='register'?'Đang tạo...':'Đang vào...'}
  try{
-  const user=mode==='register'?await register(fieldValue('auth-name'),fieldValue('auth-email'),fieldValue('auth-password')):await login(fieldValue('auth-email'),fieldValue('auth-password'));
+  const name=fieldValue('auth-user');
+  const user=mode==='register'?await register(name,name,fieldValue('auth-password')):await login(name,fieldValue('auth-password'));
   await applyUser(user);
   navigate('home');
  }catch(err){
