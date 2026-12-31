@@ -250,7 +250,7 @@ test('development server serves app, stylesheet and all images',async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+server.address().port;
  try{
-   for(const route of ['/','/src/app.js','/src/styles.css','/src/ui-kit/components.js','/src/ui-kit/components.css','/src/ui-kit/tokens.css','/src/ui-kit/assets/scenes/explorer-hero.png','/src/ui-kit/assets/characters/may-thinking.png','/src/catalog.js','/src/components.js','/src/assets.js','/src/place-photos.js','/src/articles.js','/src/city-facts.js','/src/city-schools.js','/src/aid-programs.js','/src/city-housing.js','/src/city-life.js','/src/city-jobs.js','/src/career-paths.js','/src/city-english.js','/src/crimegrade.js','/src/listing-thumbs.js','/src/store-logos.js','/src/analytics/client.js','/src/analytics/config.js','/src/analytics/context.js','/src/analytics/metrics.js','/src/analytics/log.js','/src/analytics/validate.js','/src/analytics/table-store.js','/src/accounts/client.js','/src/accounts/supabase.js','/src/map/hello-america-map.js','/src/map/model.js','/src/map/cities.js','/src/map/geometry.js','/src/map/map.css','/src/map/usa-map.svg','/assets/manifest.json','/assets/icons/cart.svg','/assets/icons/car.svg',...manifest.map(x=>'/assets/'+x.path),...Object.values(statePhotos).map(p=>p.src),...Object.values(cityPhotos).map(p=>p.src)]){
+   for(const route of ['/','/version.json','/src/version-check.js','/src/app.js','/src/styles.css','/src/ui-kit/components.js','/src/ui-kit/components.css','/src/ui-kit/tokens.css','/src/ui-kit/assets/scenes/explorer-hero.png','/src/ui-kit/assets/characters/may-thinking.png','/src/catalog.js','/src/components.js','/src/assets.js','/src/place-photos.js','/src/articles.js','/src/city-facts.js','/src/city-schools.js','/src/aid-programs.js','/src/city-housing.js','/src/city-life.js','/src/city-jobs.js','/src/career-paths.js','/src/city-english.js','/src/crimegrade.js','/src/listing-thumbs.js','/src/store-logos.js','/src/analytics/client.js','/src/analytics/config.js','/src/analytics/context.js','/src/analytics/metrics.js','/src/analytics/log.js','/src/analytics/validate.js','/src/analytics/table-store.js','/src/accounts/client.js','/src/accounts/supabase.js','/src/map/hello-america-map.js','/src/map/model.js','/src/map/cities.js','/src/map/geometry.js','/src/map/map.css','/src/map/usa-map.svg','/assets/manifest.json','/assets/icons/cart.svg','/assets/icons/car.svg',...manifest.map(x=>'/assets/'+x.path),...Object.values(statePhotos).map(p=>p.src),...Object.values(cityPhotos).map(p=>p.src)]){
     const response=await fetch(origin+route,{method:'HEAD'});assert.equal(response.status,200,route);assert.ok(Number(response.headers.get('content-length'))>0);
    }
    assert.equal((await fetch(origin+'/package.json')).status,404);
@@ -300,7 +300,8 @@ test('render and simulated user interaction flow',async()=>{
  globalThis.HTMLElement=class{};
  globalThis.customElements={get:()=>undefined,define(){}};
  globalThis.document={getElementById(id){if(!elements.has(id))elements.set(id,make(id));return elements.get(id)},querySelector(){return null},addEventListener(name,handler){handlers[name]=handler}};
- globalThis.location={hash:''};globalThis.history={replaceState(_a,_b,url){location.hash=url},pushState(_a,_b,url){location.hash=url}};globalThis.window={scrollTo(){},addEventListener(){},removeEventListener(){}};globalThis.document.visibilityState='visible';globalThis.document.hasFocus=()=>true;
+ const hashOf=url=>{const text=String(url||'');const i=text.indexOf('#');return i>=0?text.slice(i):text};
+ globalThis.location={hash:'',pathname:'/',search:''};globalThis.history={replaceState(_a,_b,url){location.hash=hashOf(url);const i=String(url).indexOf('?');location.search=i>=0?String(url).slice(i).split('#')[0]:''},pushState(_a,_b,url){location.hash=hashOf(url);const i=String(url).indexOf('?');location.search=i>=0?String(url).slice(i).split('#')[0]:''}};globalThis.window={scrollTo(){},addEventListener(){},removeEventListener(){}};globalThis.document.visibilityState='visible';globalThis.document.hasFocus=()=>true;
   const originalFetch=globalThis.fetch;globalThis.fetch=async()=>({ok:true,json:async()=>manifest});
  try{
   const {setCurrentUser}=await import('../src/accounts/client.js');
@@ -339,7 +340,7 @@ test('render and simulated user interaction flow',async()=>{
   click({action:'auth-logout'});
   await new Promise(r=>setImmediate(r));
   await new Promise(r=>setImmediate(r));
-  assert.match(html(),/Đăng nhập/);assert.match(html(),/Xin chào/);assert.match(html(),/Đăng nhập để xem bản đồ/);assert.match(html(),/<label>Tên/);assert.match(html(),/type="submit"/);assert.doesNotMatch(html(),/type="email"/);assert.doesNotMatch(html(),/hello-america-map/);
+  assert.match(html(),/Đăng nhập/);assert.match(html(),/Xin chào/);assert.match(html(),/Đăng nhập để xem bản đồ/);assert.match(html(),/<label>Tên/);assert.match(html(),/type="submit"/);assert.doesNotMatch(html(),/type="email"/);assert.doesNotMatch(html(),/Tạo tài khoản/);assert.doesNotMatch(html(),/hello-america-map/);
   click({nav:'home'});assert.match(html(),/Đăng nhập/);assert.doesNotMatch(html(),/hello-america-map/);assert.doesNotMatch(html(),/Chuẩn bị sang Mỹ/);
  }finally{globalThis.fetch=originalFetch;delete globalThis.document;delete globalThis.location;delete globalThis.history;delete globalThis.window;delete globalThis.HTMLElement;delete globalThis.customElements;delete globalThis.localStorage;delete globalThis.sessionStorage;}
 });

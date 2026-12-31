@@ -316,6 +316,10 @@ export function createServer(base=root,{liveReload=false,dataDir=path.join(base,
     return;
    }
    if(pathname==='/')pathname='/index.html';
+   if(pathname==='/version.json'){
+    const body=JSON.stringify({version:process.env.APP_VERSION||'local'});
+    return send(res,200,{'Content-Type':'application/json; charset=utf-8','Content-Length':Buffer.byteLength(body),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},body,req.method);
+   }
    if(!allow(pathname)||pathname.includes('\0')||pathname.includes('..')){res.writeHead(404);return res.end('Not found');}
    const candidate=path.resolve(base,pathname.startsWith('/assets/')?'public'+pathname:'.'+pathname);
    if(!candidate.startsWith(base+path.sep)||!existsSync(candidate)||!statSync(candidate).isFile()){res.writeHead(404);return res.end('Not found');}

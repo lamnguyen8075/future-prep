@@ -1,4 +1,4 @@
-import {readStoredUser,tableLogin,tableRegister,writeStoredUser} from './supabase.js';
+import {readStoredUser,tableLogin,writeStoredUser} from './supabase.js';
 
 let current=readStoredUser();
 
@@ -22,10 +22,6 @@ export async function loadSession(){
 
 export async function login(email,password){
  return keep(await tableLogin(email,password));
-}
-
-export async function register(name,email,password){
- return keep(await tableRegister({name,email,password}));
 }
 
 export async function logout(){

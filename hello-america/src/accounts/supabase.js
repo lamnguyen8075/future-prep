@@ -159,34 +159,6 @@ export async function tableLogin(username,password){
  }
 }
 
-export async function tableRegister({name,email,password}){
- const cleanName=String(name||'').trim();
- const username=normalizeUsername(email||name);
- const pass=String(password||'');
- if(!cleanName)fail('name',400);
- if(!username)fail('name',400);
- if(!pass)fail('password',400);
- let rows;
- try{
-  const response=await request(SUPABASE_URL+'/rest/v1/journey_users',{
-   method:'POST',
-   headers:{Prefer:'return=representation'},
-   body:JSON.stringify({username,password:pass,name:cleanName,role:'family'})
-  });
-  rows=await response.json().catch(()=>[]);
-  if(response.status===409)fail('exists',400);
-  if(!response.ok)fail('unavailable',response.status);
- }catch(err){
-  if(err.data?.error)throw err;
-  fail('unavailable',0);
- }
- const found=Array.isArray(rows)?rows[0]:rows;
- if(!found)fail('unavailable',0);
- const session=publicFromRow(found);
- ensureAnalytics(session).catch(()=>{});
- return session;
-}
-
 export async function rest(path,{method='GET',body,prefer}={}){
  const response=await request(SUPABASE_URL+'/rest/v1/'+path,{
   method,

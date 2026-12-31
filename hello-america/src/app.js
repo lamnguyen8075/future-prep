@@ -18,7 +18,7 @@ import {storeLogo,cartIcon} from './store-logos.js';
 import {createAnalytics,fetchDaily,fetchPortfolio,bindWorkspace} from './analytics/client.js';
 import {formatMetric} from './analytics/metrics.js';
 import {REPORT_TZ} from './analytics/config.js';
-import {currentUser,loadSession,login,register,logout} from './accounts/client.js';
+import {currentUser,loadSession,login,logout} from './accounts/client.js';
 import {QUIZ_LEARN_ROUTES,quizShouldAsk} from './quiz/pace.mjs';
 import {localHistory,nextLocalQuestion,saveLocalAnswer} from './quiz/table-store.js';
 import {renderComponent,bindUI} from './ui-kit/components.js';
@@ -66,7 +66,7 @@ function firstSentence(text){
 }
 const analytics=createAnalytics({getState:()=>state,onChange:()=>render()});
 let monitorCache=null,monitorPeriod='7',monitorLoading=false,monitorAccount='',searchTimer=null;
-let authMode='login',authError='',authBusy=false;
+let authError='',authBusy=false;
 let quizQuestion=null,quizHistory=[],quizChoice=null,quizBusy=false,quizError='',quizLoaded=false;
 let quizGate=false,quizBlocking=false,quizPendingRoute='',quizAllowNav=false,quizPrefetching=false;
 let quizPagesSinceAsk=0,quizLastAskAt=0,quizAskedOnce=false;
@@ -1160,8 +1160,7 @@ function authErrorText(code){
 }
 function loginPage(){
  if(currentUser())return accountPage();
- const registerMode=authMode==='register';
- return '<section class="login-card">'+mascot('wave','login-may')+'<h1>'+(registerMode?'Tạo tài khoản':'Xin chào')+'</h1><p>'+(registerMode?'Đặt tên và mật khẩu để bắt đầu.':'Đăng nhập để xem bản đồ và thành phố.')+'</p><form class="auth-form" data-auth-form="'+(registerMode?'register':'login')+'" novalidate><label>Tên<input id="auth-user" name="username" type="text" inputmode="text" autocapitalize="none" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="'+(registerMode?'new-password':'current-password')+'" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row"><button type="submit" class="button primary">'+(registerMode?'Tạo tài khoản':'Đăng nhập')+'</button>'+button(registerMode?'Đã có tài khoản':'Tạo tài khoản',registerMode?'auth-mode:login':'auth-mode:register','secondary','type="button"')+'</div></form></section>';
+ return '<section class="login-card">'+mascot('wave','login-may')+'<h1>Xin chào</h1><p>Đăng nhập để xem bản đồ và thành phố.</p><form class="auth-form" data-auth-form="login" novalidate><label>Tên<input id="auth-user" name="username" type="text" inputmode="text" autocapitalize="none" autocomplete="username" required></label><label>Mật khẩu<input id="auth-password" name="password" type="password" autocomplete="current-password" required></label>'+(authError?'<p class="auth-error">'+esc(authError)+'</p>':'')+'<div class="button-row"><button type="submit" class="button primary">Đăng nhập</button></div></form></section>';
 }
 function accountPage(){
  const user=currentUser();
@@ -1212,9 +1211,16 @@ function resetScroll(){
  if(typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'instant'});
 }
 export function render(){byId('app').innerHTML=shell(view());bindMap();document.querySelectorAll?.('.dash-chart-scroll').forEach(el=>{el.scrollLeft=el.scrollWidth});if(quizBlocking)renderQuizDialog()}
+function pageUrl(hash){
+ const next=String(hash||'').startsWith('#')?String(hash):'#'+String(hash||'');
+ if(typeof location==='undefined')return next;
+ const path=typeof location.pathname==='string'?location.pathname:'';
+ const search=typeof location.search==='string'?location.search:'';
+ return path+search+next;
+}
 function hashToLogin(){
  const next='#login';
- if(typeof location!=='undefined'&&location.hash!==next&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',next);
+ if(typeof location!=='undefined'&&location.hash!==next&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',pageUrl(next));
 }
 function navigate(route){
  if(!signedIn()&&String(route).split(':')[0]!=='login'){state.route='login';hashToLogin();render();resetScroll();return}
@@ -1236,8 +1242,8 @@ function navigate(route){
  state.answerStatus=null;state.choice=null;markLearned(true);
  const next='#'+encodeURIComponent(hashFor());
  if(location.hash!==next){
-  if(typeof history.pushState==='function')history.pushState(null,'',next);
-  else history.replaceState(null,'',next);
+  if(typeof history.pushState==='function')history.pushState(null,'',pageUrl(next));
+  else history.replaceState(null,'',pageUrl(next));
  }
  render();resetScroll();byId('main').focus({preventScroll:true});
  analytics.setContext(state);
@@ -1276,9 +1282,7 @@ function action(a){
  if(name==='monitor-back'){monitorAccount='';memberQuiz=[];memberQuizFor='';memberDaily=[];memberDailyFor='';navigate('monitor');return}
  if(name==='viewer-close'){analytics.closeViewer();return}
  if(name==='viewer-newtab'){analytics.openViewerTab();return}
- if(name==='auth-mode'){authMode=value==='register'?'register':'login';authError='';render();return}
  if(name==='auth-login'){submitAuth('login');return}
- if(name==='auth-register'){submitAuth('register');return}
  if(name==='auth-logout'){submitLogout();return}
  if(name==='start-journey'){state.journeyStarted=true;saveJourney();render();toast('Bấm một bang trên bản đồ, rồi chọn thành phố.');return}
  if(name==='home-step'){
@@ -1342,7 +1346,7 @@ document.addEventListener('submit',e=>{
  const form=e.target.closest?.('[data-auth-form]');
  if(!form)return;
  e.preventDefault();
- submitAuth(form.dataset.authForm==='register'?'register':'login',new FormData(form));
+ submitAuth('login',new FormData(form));
 });
 function normalize(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d')}
 function schoolSearchIndex(){
@@ -1391,7 +1395,7 @@ function applyHash(){
  saveJourney();
  if(['city','section','school','housing','cars'].includes(state.route)){
   const next='#'+encodeURIComponent(hashFor());
-  if(typeof location!=='undefined'&&location.hash!==next&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',next);
+  if(typeof location!=='undefined'&&location.hash!==next&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',pageUrl(next));
  }
 }
 async function loadMonitor(){
@@ -1554,11 +1558,11 @@ async function submitAuth(mode,formData){
  if(authBusy)return;
  authBusy=true;authError='';
  const submitBtn=document.querySelector?.('[data-auth-form] button[type="submit"]');
- if(submitBtn){submitBtn.disabled=true;submitBtn.textContent=mode==='register'?'Đang tạo...':'Đang vào...'}
+ if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='Đang vào...'}
  try{
   const name=formField(formData,'username','auth-user');
   const password=formField(formData,'password','auth-password');
-  const user=mode==='register'?await register(name,name,password):await login(name,password);
+  const user=await login(name,password);
   await applyUser(user);
   navigate('home');
  }catch(err){
@@ -1585,7 +1589,7 @@ loadSession().then(async user=>{
 if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}
 if(state.route==='quiz')loadQuiz();
 if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){
- window.addEventListener('hashchange',()=>{if(quizBlocking){const next='#'+encodeURIComponent(hashFor());if(location.hash!==next)history.replaceState(null,'',next);return}applyHash();render();resetScroll();const main=byId('main');if(main)main.focus({preventScroll:true});analytics.setContext(state);if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}if(state.route==='quiz')loadQuiz();});
+ window.addEventListener('hashchange',()=>{if(quizBlocking){const next='#'+encodeURIComponent(hashFor());if(location.hash!==next)history.replaceState(null,'',pageUrl(next));return}applyHash();render();resetScroll();const main=byId('main');if(main)main.focus({preventScroll:true});analytics.setContext(state);if(state.route==='monitor'||adminRoutes.has(state.route)){loadMonitor();if(monitorAccount){loadMemberQuiz();loadMemberDaily()}}if(state.route==='quiz')loadQuiz();});
 }
 if(typeof document!=='undefined'){
  const quizDialog=byId('quiz-dialog');

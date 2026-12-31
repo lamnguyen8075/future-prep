@@ -33,6 +33,7 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hello-america/dist
