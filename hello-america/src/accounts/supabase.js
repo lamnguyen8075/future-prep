@@ -17,7 +17,20 @@ function fail(error,status=401){
 }
 
 function request(url,extra={}){
- return fetch(url,{...extra,headers:headers(extra.headers||{}),signal:extra.signal||AbortSignal.timeout(12000)});
+ return fetch(url,{...extra,headers:headers(extra.headers||{}),signal:extra.signal||AbortSignal.timeout(20000)});
+}
+
+async function lookupUser(name,pass){
+ const query=new URLSearchParams({
+  username:'eq.'+name,
+  password:'eq.'+pass,
+  select:'id,username,name,role,created_at',
+  limit:'1'
+ });
+ const response=await request(SUPABASE_URL+'/rest/v1/journey_users?'+query);
+ const rows=await response.json().catch(()=>[]);
+ if(!response.ok)fail('unavailable',response.status);
+ return Array.isArray(rows)?rows[0]:null;
 }
 
 export function normalizeUsername(raw){
@@ -53,27 +66,21 @@ export function writeStoredUser(user){
 }
 
 export async function tableLogin(username,password){
+ const typed=String(username||'').trim().toLowerCase();
  const user=normalizeUsername(username);
  const pass=String(password||'');
  if(!user||!pass)fail('invalid');
- const aliases=[user,user+'@helloamerica.com',user+'@helloamerica.local'].map(v=>'"'+v.replaceAll('"','')+'"');
- const query=new URLSearchParams({
-  username:'in.('+aliases.join(',')+')',
-  password:'eq.'+pass,
-  select:'id,username,name,role,created_at'
- });
- let rows;
+ const names=[...new Set([typed,user,user+'@helloamerica.com',user+'@helloamerica.local'].filter(Boolean))];
  try{
-  const response=await request(SUPABASE_URL+'/rest/v1/journey_users?'+query);
-  rows=await response.json().catch(()=>[]);
-  if(!response.ok)fail('unavailable',response.status);
+  for(const name of names){
+   const found=await lookupUser(name,pass);
+   if(found)return publicFromRow(found);
+  }
  }catch(err){
   if(err.data?.error)throw err;
   fail('unavailable',0);
  }
- const found=Array.isArray(rows)?rows[0]:null;
- if(!found)fail('invalid');
- return publicFromRow(found);
+ fail('invalid');
 }
 
 export async function tableRegister({name,email,password}){

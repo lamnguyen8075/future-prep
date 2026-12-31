@@ -1342,7 +1342,7 @@ document.addEventListener('submit',e=>{
  const form=e.target.closest?.('[data-auth-form]');
  if(!form)return;
  e.preventDefault();
- submitAuth(form.dataset.authForm==='register'?'register':'login');
+ submitAuth(form.dataset.authForm==='register'?'register':'login',new FormData(form));
 });
 function normalize(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d')}
 function schoolSearchIndex(){
@@ -1540,20 +1540,25 @@ async function applyUser(user){
  bindWorkspace(user?.role==='family'?user.workspace_id:'');
  syncRoleToRoute();
  analytics.stop({clear:true});
- if(user?.role==='family')await analytics.hydrate();
+ if(user?.role==='family')analytics.hydrate().catch(()=>{});
  if(state.route==='monitor'&&!isAdminUser())monitorAccount='';
 }
 function fieldValue(id){
  return String(byId(id)?.value||'').trim();
 }
-async function submitAuth(mode){
+function formField(data,key,id){
+ const fromForm=data&&typeof data.get==='function'?String(data.get(key)||'').trim():'';
+ return fromForm||fieldValue(id);
+}
+async function submitAuth(mode,formData){
  if(authBusy)return;
  authBusy=true;authError='';
  const submitBtn=document.querySelector?.('[data-auth-form] button[type="submit"]');
  if(submitBtn){submitBtn.disabled=true;submitBtn.textContent=mode==='register'?'Đang tạo...':'Đang vào...'}
  try{
-  const name=fieldValue('auth-user');
-  const user=mode==='register'?await register(name,name,fieldValue('auth-password')):await login(name,fieldValue('auth-password'));
+  const name=formField(formData,'username','auth-user');
+  const password=formField(formData,'password','auth-password');
+  const user=mode==='register'?await register(name,name,password):await login(name,password);
   await applyUser(user);
   navigate('home');
  }catch(err){
