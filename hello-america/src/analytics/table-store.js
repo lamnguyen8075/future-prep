@@ -149,13 +149,17 @@ export async function portfolio({period}={}){
  const families=await listFamilyUsers();
  let rows=[];
  let quizCounts=new Map();
+ let analyticsUnavailable=false;
  try{
-  [rows,quizCounts]=await Promise.all([
-   rest('journey_analytics_workspaces?select=*'),
-   quizCountsByUser()
-  ]);
+  rows=await rest('journey_analytics_workspaces?select=*',{timeoutMs:2500});
  }catch{
+  analyticsUnavailable=true;
+  rows=[];
+ }
+ try{
   quizCounts=await quizCountsByUser();
+ }catch{
+  quizCounts=new Map();
  }
  const byId=new Map((Array.isArray(rows)?rows:[]).map(row=>[row.workspace_id,fromRow(row,row.workspace_id)]));
  const accountRows=families.map(user=>{
@@ -173,6 +177,7 @@ export async function portfolio({period}={}){
   observed:accountRows.filter(row=>row.summary?.coverage?.status==='observed').length,
   fmwp:withOutcome.length,
   fmwp_rate:consented.length?Math.round(1000*withOutcome.length/consented.length)/10:null,
+  analytics_unavailable:analyticsUnavailable,
   accounts:accountRows
  };
 }

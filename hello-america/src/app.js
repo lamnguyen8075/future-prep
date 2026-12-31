@@ -19,6 +19,9 @@ import {createAnalytics,fetchDaily,fetchPortfolio,bindWorkspace} from './analyti
 import {formatMetric} from './analytics/metrics.js';
 import {REPORT_TZ} from './analytics/config.js';
 import {currentUser,loadSession,login,logout} from './accounts/client.js';
+import {fallbackFamilyUsers} from './accounts/supabase.js';
+import {blankWorkspace} from './analytics/log.js';
+import {summarizeWorkspace} from './analytics/metrics.js';
 import {QUIZ_LEARN_ROUTES,quizShouldAsk} from './quiz/pace.mjs';
 import {localHistory,nextLocalQuestion,saveLocalAnswer} from './quiz/table-store.js';
 import {renderComponent,bindUI} from './ui-kit/components.js';
@@ -1097,7 +1100,8 @@ function monitorPage(){
    ['fmwp',data?.fmwp,'accounts'],
    ['fmwp_rate',data?.fmwp_rate==null?null:data.fmwp_rate+'%','']
   ]));
-  return pageHead('Phân tích','Chọn một thành viên để xem mức dùng, rồi câu hỏi và câu trả lời. Không xếp hạng gia đình.')+cohort+card('<div class="dash-card-head"><h2>Thành viên</h2><p>Không xếp hạng gia đình</p></div>'+list);
+  const apiNote=data?.analytics_unavailable?card('<p>Máy chủ số liệu chưa trả lời. Danh sách thành viên vẫn hiện. Mức dùng sẽ cập nhật khi máy chủ chạy lại.</p>'):'';
+  return pageHead('Phân tích','Chọn một thành viên để xem mức dùng, rồi câu hỏi và câu trả lời. Không xếp hạng gia đình.')+apiNote+cohort+card('<div class="dash-card-head"><h2>Thành viên</h2><p>Không xếp hạng gia đình</p></div>'+list);
  }
  const idle=idleMinutes(family);
  const fmwp=(coverage?.consent==='granted'&&(family?.progress_outcomes||0)>0)?1:0;
@@ -1398,11 +1402,25 @@ function applyHash(){
   if(typeof location!=='undefined'&&location.hash!==next&&typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',pageUrl(next));
  }
 }
+function placeholderPortfolio(){
+ const families=fallbackFamilyUsers();
+ const accounts=families.map(user=>{
+  const summary=summarizeWorkspace(blankWorkspace(user.workspace_id),{period:monitorPeriod});
+  return {id:user.id,name:user.name,email:user.email,role:user.role,workspace_id:user.workspace_id,consent:false,summary,quiz_count:0};
+ });
+ return {enrolled:families.length,consented:0,observed:0,fmwp:0,fmwp_rate:null,analytics_unavailable:true,accounts};
+}
 async function loadMonitor(){
  if(monitorLoading)return;
  monitorLoading=true;
- try{monitorCache=await fetchPortfolio(monitorPeriod)}
- catch{monitorCache={enrolled:null,consented:null,fmwp:null,fmwp_rate:null,workspaces:[],accounts:[]}}
+ if(!monitorCache?.accounts?.length)monitorCache=placeholderPortfolio();
+ if(state.route==='monitor'||adminRoutes.has(state.route))render();
+ try{
+  const next=await fetchPortfolio(monitorPeriod);
+  if(next?.accounts?.length)monitorCache=next;
+ }catch{
+  if(!monitorCache?.accounts?.length)monitorCache=placeholderPortfolio();
+ }
  monitorLoading=false;
  if(state.route==='monitor'||adminRoutes.has(state.route))render();
 }

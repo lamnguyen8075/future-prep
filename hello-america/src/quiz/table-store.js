@@ -74,7 +74,7 @@ export async function localHistory({user_id,limit=40}={}){
 
 export async function quizCountsByUser(){
  try{
-  const rows=await rest('journey_quiz_answers?select=user_id');
+  const rows=await rest('journey_quiz_answers?select=user_id',{timeoutMs:2500});
   const map=new Map();
   for(const row of Array.isArray(rows)?rows:[]){
    if(!row?.user_id)continue;
