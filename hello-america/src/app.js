@@ -1155,7 +1155,7 @@ function authErrorText(code){
  if(code==='password')return 'Mật khẩu cần ít nhất 8 ký tự.';
  if(code==='exists')return 'Tên này đã có tài khoản.';
  if(code==='invalid')return 'Tên hoặc mật khẩu chưa đúng.';
- if(code==='unavailable')return 'Không kết nối được. Thử lại.';
+ if(code==='unavailable')return 'Máy chủ chưa trả lời. Thử lại sau.';
  return 'Không đăng nhập được. Thử lại.';
 }
 function loginPage(){

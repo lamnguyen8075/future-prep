@@ -2,14 +2,16 @@ const SUPABASE_URL='https://fyaabujafqenjewdvjhu.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_90NHqBfpxsGS-5NSSlljmQ_JeEPdJoY';
 const STORE='hello-america-user';
 
-function headers(extra={}){
+function getHeaders(){
  return {
   apikey:SUPABASE_ANON_KEY,
   Authorization:'Bearer '+SUPABASE_ANON_KEY,
-  Accept:'application/json',
-  'Content-Type':'application/json',
-  ...extra
+  Accept:'application/json'
  };
+}
+
+function jsonHeaders(extra={}){
+ return {...getHeaders(),'Content-Type':'application/json',...extra};
 }
 
 function fail(error,status=401){
@@ -17,20 +19,13 @@ function fail(error,status=401){
 }
 
 function request(url,extra={}){
- return fetch(url,{...extra,headers:headers(extra.headers||{}),signal:extra.signal||AbortSignal.timeout(20000)});
-}
-
-async function lookupUser(name,pass){
- const query=new URLSearchParams({
-  username:'eq.'+name,
-  password:'eq.'+pass,
-  select:'id,username,name,role,created_at',
-  limit:'1'
+ const timeout=typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(8000):undefined;
+ const json=extra.method&&extra.method!=='GET';
+ return fetch(url,{
+  ...extra,
+  headers:json?jsonHeaders(extra.headers||{}):{...getHeaders(),...(extra.headers||{})},
+  signal:extra.signal||timeout
  });
- const response=await request(SUPABASE_URL+'/rest/v1/journey_users?'+query);
- const rows=await response.json().catch(()=>[]);
- if(!response.ok)fail('unavailable',response.status);
- return Array.isArray(rows)?rows[0]:null;
 }
 
 export function normalizeUsername(raw){
@@ -47,6 +42,13 @@ function publicFromRow(row){
   workspace_id:'journey:'+row.id,
   created_at:row.created_at||null
  };
+}
+
+async function loadAccounts(){
+ const response=await request(SUPABASE_URL+'/rest/v1/journey_users?select=id,username,password,name,role,created_at');
+ const rows=await response.json().catch(()=>[]);
+ if(!response.ok)fail('unavailable',response.status);
+ return Array.isArray(rows)?rows:[];
 }
 
 export function readStoredUser(){
@@ -66,21 +68,19 @@ export function writeStoredUser(user){
 }
 
 export async function tableLogin(username,password){
- const typed=String(username||'').trim().toLowerCase();
  const user=normalizeUsername(username);
  const pass=String(password||'');
  if(!user||!pass)fail('invalid');
- const names=[...new Set([typed,user,user+'@helloamerica.com',user+'@helloamerica.local'].filter(Boolean))];
+ let rows;
  try{
-  for(const name of names){
-   const found=await lookupUser(name,pass);
-   if(found)return publicFromRow(found);
-  }
+  rows=await loadAccounts();
  }catch(err){
   if(err.data?.error)throw err;
   fail('unavailable',0);
  }
- fail('invalid');
+ const match=rows.find(row=>normalizeUsername(row.username)===user&&String(row.password)===pass);
+ if(!match)fail('invalid');
+ return publicFromRow(match);
 }
 
 export async function tableRegister({name,email,password}){
