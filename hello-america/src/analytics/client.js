@@ -1,6 +1,7 @@
 import {CONSENT_VERSION,TRACKING,TRACKING_CONFIG_VERSION} from './config.js';
 import {resultBucket,routeContext} from './context.js';
-import {daily,ingest,portfolio,registerClock,setConsent,summary} from './table-store.js';
+import {daily,ingest,portfolio,registerClock,saveSession,setConsent,summary} from './table-store.js';
+import {lookupSessionPlace} from './session-place.js';
 
 const CONSENT_KEY='hello-america-analytics-consent';
 const WORKSPACE_KEY='hello-america-workspace';
@@ -67,6 +68,15 @@ function uuid(){
  return crypto.randomUUID();
 }
 
+function readLoginAt(){
+ try{
+  const user=JSON.parse(read('hello-america-user','')||'null');
+  return user?.login_at||'';
+ }catch{
+  return '';
+ }
+}
+
 export function createAnalytics({getState,onChange}={}){
  const client={
   started:false,
@@ -80,6 +90,13 @@ export function createAnalytics({getState,onChange}={}){
   timer:null,
   lastCheckpoint:0,
   lastIntent:null,
+  loginAt:'',
+  place:null,
+  screenMs:0,
+  activeMs:0,
+  startedAt:'',
+  flushing:null,
+  flushAgain:false,
   visible:true,
   focused:true,
   context:routeContext(getState?.()||{}),
@@ -109,12 +126,43 @@ export function createAnalytics({getState,onChange}={}){
 
  async function flush(){
   if(!consentGranted()||!client.clock||!client.outbox.length)return;
-  const batch=client.outbox.splice(0,40);
-  try{
-   await ingest({workspace_id:workspaceId(),clock_id:client.clock.clock_id,token:client.clock.token,events:batch});
-  }catch{
-   client.outbox=batch.concat(client.outbox).slice(0,80);
+  if(client.flushing){
+   client.flushAgain=true;
+   return client.flushing;
   }
+  client.flushing=(async()=>{
+   do{
+    client.flushAgain=false;
+    if(!client.outbox.length)break;
+    const batch=client.outbox.splice(0,40);
+    try{
+     await ingest({workspace_id:workspaceId(),clock_id:client.clock.clock_id,token:client.clock.token,events:batch});
+     persistSession();
+    }catch{
+     client.outbox=batch.concat(client.outbox).slice(0,80);
+     break;
+    }
+   }while(client.flushAgain||client.outbox.length);
+  })().finally(()=>{client.flushing=null});
+  return client.flushing;
+ }
+
+ function persistSession(){
+  if(!client.startedAt||!boundWorkspace)return;
+  saveSession({
+   session_id:client.visitId,
+   workspace_id:workspaceId(),
+   login_at:client.loginAt||client.startedAt,
+   started_at:client.startedAt,
+   last_seen_at:new Date().toISOString(),
+   ip:client.place?.ip||'',
+   city:client.place?.city||'',
+   region:client.place?.region||'',
+   country:client.place?.country||'',
+   location:client.place?.location||'',
+   screen_time_ms:client.screenMs,
+   active_time_ms:client.activeMs
+  }).catch(()=>{});
  }
 
  async function requestClock(){
@@ -148,6 +196,7 @@ export function createAnalytics({getState,onChange}={}){
    return;
   }
   if(!client.visible)return;
+  client.screenMs+=end-start;
   const startOffset=Math.round(start);
   const endOffset=Math.round(end);
   if(client.viewer){
@@ -160,7 +209,10 @@ export function createAnalytics({getState,onChange}={}){
   }
   const cutoff=Math.min(end,client.lastIntent==null?start:client.lastIntent+idleLimit());
   const activeEnd=Math.min(end,Math.max(start,cutoff));
-  if(activeEnd>start)enqueue('time_slice',{checkpoint_id:uuid(),start_offset_ms:startOffset,end_offset_ms:Math.round(activeEnd),kind:'active_estimate',last_intent_offset_ms:client.lastIntent==null?null:Math.round(client.lastIntent)});
+  if(activeEnd>start){
+   client.activeMs+=activeEnd-start;
+   enqueue('time_slice',{checkpoint_id:uuid(),start_offset_ms:startOffset,end_offset_ms:Math.round(activeEnd),kind:'active_estimate',last_intent_offset_ms:client.lastIntent==null?null:Math.round(client.lastIntent)});
+  }
   if(end>activeEnd)enqueue('time_slice',{checkpoint_id:uuid(),start_offset_ms:Math.round(activeEnd),end_offset_ms:endOffset,kind:'visible_quiet',last_intent_offset_ms:client.lastIntent==null?null:Math.round(client.lastIntent)});
  }
 
@@ -191,12 +243,27 @@ export function createAnalytics({getState,onChange}={}){
   if(client.started||!consentGranted())return;
   if(typeof document==='undefined'||typeof performance==='undefined')return;
   client.started=true;
-  bind();
   client.visible=document.visibilityState!=='hidden';
   client.focused=typeof document.hasFocus==='function'?document.hasFocus():true;
   client.lastCheckpoint=performance.now();
+  client.startedAt=new Date().toISOString();
+  client.loginAt=readLoginAt()||client.startedAt;
+  client.screenMs=0;
+  client.activeMs=0;
   try{await requestClock()}catch{client.started=false;return}
+  client.place=await lookupSessionPlace();
+  bind();
+  enqueue('session_started',{
+   login_at:client.loginAt,
+   started_at:client.startedAt,
+   ip:client.place?.ip||'',
+   city:client.place?.city||'',
+   region:client.place?.region||'',
+   country:client.place?.country||'',
+   location:client.place?.location||''
+  });
   enqueue('workspace_entered',{consent_version:CONSENT_VERSION});
+  persistSession();
   setContext(getState?.()||{});
   flush();
   client.timer=setInterval(()=>{checkpoint();flush()},TRACKING.heartbeatMs);
@@ -208,6 +275,7 @@ export function createAnalytics({getState,onChange}={}){
   client.started=false;
   clearInterval(client.timer);
   client.timer=null;
+  persistSession();
   if(clear)client.outbox=[];
   else flush();
  }

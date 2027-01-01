@@ -5,7 +5,8 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createServer} from './server.mjs';
 import {createStore} from '../src/analytics/store.mjs';
-import {summarizeWorkspace,unionMs} from '../src/analytics/metrics.js';
+import {mergeSessionRows,summarizeSessions,summarizeWorkspace,unionMs} from '../src/analytics/metrics.js';
+import {validateEvent} from '../src/analytics/validate.js';
 import {routeContext} from '../src/analytics/context.js';
 
 test('interval union does not double-count overlapping tabs',()=>{
@@ -46,6 +47,39 @@ test('calendar day grain keeps Chicago date bounds',()=>{
  assert.equal(day.coverage.events,1);
  assert.equal(day.window.fromKey,'2026-12-28');
  assert.equal(day.funnel.visited,1);
+});
+
+test('each visit keeps login time, IP, location, and screen time',()=>{
+ const events=[
+  {event_name:'session_started',visit_id:'s1',occurred_at:'2026-12-28T18:00:00.000Z',properties:{login_at:'2026-12-28T17:58:00.000Z',ip:'203.0.113.10',city:'Charlotte',region:'North Carolina',country:'United States',location:'Charlotte, North Carolina, United States'}},
+  {event_name:'workspace_entered',visit_id:'s1',occurred_at:'2026-12-28T18:00:01.000Z'},
+  {event_name:'time_slice',visit_id:'s1',occurred_at:'2026-12-28T18:00:20.000Z',started_at:'2026-12-28T18:00:05.000Z',ended_at:'2026-12-28T18:00:20.000Z',properties:{kind:'active_estimate'}},
+  {event_name:'time_slice',visit_id:'s1',occurred_at:'2026-12-28T18:00:30.000Z',started_at:'2026-12-28T18:00:20.000Z',ended_at:'2026-12-28T18:00:30.000Z',properties:{kind:'visible_quiet'}},
+  {event_name:'route_viewed',visit_id:'s2',occurred_at:'2026-12-28T19:00:00.000Z',context:{route_id:'home'}}
+ ];
+ const rows=summarizeSessions(events);
+ assert.equal(rows.length,2);
+ assert.equal(rows[1].session_id,'s1');
+ assert.equal(rows[1].login_at,'2026-12-28T17:58:00.000Z');
+ assert.equal(rows[1].ip,'203.0.113.10');
+ assert.equal(rows[1].location,'Charlotte, North Carolina, United States');
+ assert.ok(rows[1].screen_minutes>0);
+ assert.ok(rows[1].active_minutes>0);
+ const summary=summarizeWorkspace({consent:true,events},{period:'all',now:Date.parse('2026-12-28T20:00:00.000Z')});
+ assert.equal(summary.sessions[1].ip,'203.0.113.10');
+ const merged=mergeSessionRows(rows,[{session_id:'s1',workspace_id:'journey:1',ip:'203.0.113.10',screen_time_ms:30000,active_time_ms:15000,started_at:'2026-12-28T18:00:00.000Z'}]);
+ assert.equal(merged.find(row=>row.session_id==='s1').screen_minutes>=0.4,true);
+});
+
+test('session_started events keep place fields and reject query text',()=>{
+ const ok=validateEvent({
+  event_id:'sess-1',event_name:'session_started',client_occurred_at:'2026-12-28T18:00:00.000Z',visit_id:'s1',view_id:'v1',
+  properties:{login_at:'2026-12-28T17:58:00.000Z',ip:'203.0.113.10',city:'Charlotte',region:'North Carolina',country:'United States',location:'Charlotte, North Carolina, United States'}
+ });
+ assert.equal(ok.ok,true);
+ assert.equal(ok.event.properties.ip,'203.0.113.10');
+ const bad=validateEvent({event_id:'sess-2',event_name:'session_started',properties:{query:'password'}});
+ assert.equal(bad.ok,false);
 });
 
 test('mentor and monitor routes stay out of family study context',()=>{

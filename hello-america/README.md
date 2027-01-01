@@ -30,7 +30,7 @@ Deploy the contents of `dist/` to a static host at its root URL. The repository 
 - **Career, education, everyday living, English and finance** — topic articles summarized from U.S. government pages, with source URLs.
 - **Topic reader** — sourced article, optional manufacturing question, keep private, share or skip. No correctness score.
 - **Backpack & future garden** — save resources and cities, complete personal goals and review progress in the current session.
-- **Admin analytics** — admin sign-in keeps the family tabs and adds Phân tích. The analytics tab lists members; opening a member shows usage, then that member’s questions and answers.
+- **Admin analytics** — admin sign-in keeps the family tabs and adds Phân tích. The analytics tab lists members; opening a member shows usage, each login session (login time, IP, location, screen time), then that member’s questions and answers.
 - **Journey questions** — MiniMax, as Mít, asks one short question from the viewed page after a few stops, and only when the family pauses. `#quiz` lists saved questions and answers.
 - **Graphics library** — click “Thư viện đồ họa” in the sidebar to preview, filter and download individual assets.
 

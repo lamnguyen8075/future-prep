@@ -62,7 +62,7 @@ function remapKnownUser(user){
  if(!user)return null;
  const known=knownByUsername(user.email||user.username);
  if(!known)return user;
- return publicFromRow({...known,created_at:user.created_at||null});
+ return {...publicFromRow({...known,created_at:user.created_at||null}),login_at:user.login_at||null};
 }
 
 function knownFamilyUsers(){

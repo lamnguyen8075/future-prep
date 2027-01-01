@@ -21,7 +21,9 @@ export async function loadSession(){
 }
 
 export async function login(email,password){
- return keep(await tableLogin(email,password));
+ const user=await tableLogin(email,password);
+ if(user)user.login_at=new Date().toISOString();
+ return keep(user);
 }
 
 export async function logout(){

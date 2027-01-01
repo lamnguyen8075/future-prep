@@ -18,7 +18,7 @@ export const TRACKING={
 };
 
 export const EVENT_NAMES=new Set([
- 'workspace_entered','route_viewed','time_slice','measurement_gap',
+ 'workspace_entered','session_started','route_viewed','time_slice','measurement_gap',
  'map_state_previewed','map_state_selected','city_profile_opened',
  'comparison_viewed','comparison_item_changed',
  'resource_opened','source_link_opened','external_link_opened',

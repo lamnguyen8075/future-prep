@@ -932,6 +932,20 @@ function stackedDayChart(days){
  const table='<div class="table-scroll dash-day-table"><table><thead><tr><th>date</th><th>visible_minutes</th><th>active_minutes</th><th>idle_minutes</th><th>external_minutes</th><th>active_proportion</th><th>cum_visible</th><th>cum_active</th></tr></thead><tbody>'+series.map(d=>'<tr><td>'+esc(d.date)+'</td><td>'+esc(String(d.visible))+'</td><td>'+esc(String(d.active))+'</td><td>'+esc(String(d.idle))+'</td><td>'+esc(String(d.external))+'</td><td>'+esc(d.pct==null?'—':d.pct+'%')+'</td><td>'+esc(String(d.cum_visible))+'</td><td>'+esc(String(d.cum_active))+'</td></tr>').join('')+'</tbody></table></div>';
  return '<div class="dash-chart-scroll"><svg class="dash-bars dash-stack" style="min-width:'+w+'px" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Phút hiện trên app và phút chủ động theo ngày">'+axis+bars+'</svg></div><div class="dash-legend-row"><span><i class="dash-swatch active"></i>active_minutes</span><span><i class="dash-swatch visible"></i>idle = visible − active</span></div>'+table;
 }
+function formatWhen(iso){
+ if(!iso)return '—';
+ const t=Date.parse(iso);
+ if(!Number.isFinite(t))return '—';
+ return new Intl.DateTimeFormat('vi-VN',{timeZone:REPORT_TZ,dateStyle:'short',timeStyle:'short'}).format(new Date(t));
+}
+function sessionTable(rows){
+ const list=Array.isArray(rows)?rows:[];
+ if(!list.length)return empty('Chưa có phiên đăng nhập trong kỳ này.');
+ const fmt=v=>v==null||v===''?'—':String(v);
+ return '<div class="table-scroll dash-day-table"><table><thead><tr><th>Thời gian đăng nhập</th><th>Địa chỉ IP</th><th>Vị trí</th><th>Thời gian trên màn hình</th><th>Thời gian chủ động</th><th>Bắt đầu phiên</th><th>Lần cuối</th></tr></thead><tbody>'+
+  list.map(row=>'<tr><td>'+esc(formatWhen(row.login_at||row.started_at))+'</td><td>'+esc(fmt(row.ip))+'</td><td>'+esc(fmt(row.location||[row.city,row.region,row.country].filter(Boolean).join(', ')))+'</td><td>'+esc(row.screen_minutes==null?'—':row.screen_minutes+' phút')+'</td><td>'+esc(row.active_minutes==null?'—':row.active_minutes+' phút')+'</td><td>'+esc(formatWhen(row.started_at))+'</td><td>'+esc(formatWhen(row.ended_at||row.last_seen_at))+'</td></tr>').join('')+
+  '</tbody></table></div>';
+}
 function dailyGrainTable(rows){
  const list=Array.isArray(rows)?rows:[];
  if(!list.length)return empty(memberDailyLoading?'Đang tải daily grain…':'Chưa có daily grain. Scheduler ghi một hàng mỗi 24 giờ.');
@@ -1140,6 +1154,7 @@ function monitorPage(){
    ['quiz_count',account.quiz_count||0,'']
   ])+
  '</div>'+compositionBar(family));
+ const sessions=card('<div class="dash-card-head"><h2>Phiên đăng nhập</h2><p>Mỗi phiên có thời gian đăng nhập, địa chỉ IP, vị trí và thời gian trên màn hình.</p></div>'+sessionTable(summary?.sessions));
  const days=card('<div class="dash-card-head"><h2>Thời gian theo ngày</h2><p>stacked bars: active_minutes + idle_minutes (= visible − active), kèm cumulative</p></div>'+stackedDayChart(summary?.days));
  const grain=card('<div class="dash-card-head"><h2>Daily grain</h2><p>scheduler 24h · America/Chicago · một hàng / ngày</p></div>'+dailyGrainTable(memberDailyFor===account.id?memberDaily:[]));
  const week=card('<div class="dash-card-head"><h2>Theo thứ</h2><p>Tổng visible vs active trong kỳ</p></div>'+weekdayBars(summary?.days));
@@ -1151,7 +1166,7 @@ function monitorPage(){
  const routeNames={home:'Bản đồ',city:'Thành phố',section:'Chủ đề',housing:'Nhà ở',cars:'Xe',school:'Trường',resource:'Bài đọc',compare:'So sánh',journey:'Kiến thức',backpack:'Hành trang',quiz:'Câu hỏi'};
  const routes=card('<div class="dash-card-head"><h2>route_viewed</h2><p>count và share</p></div>'+rankBars((summary?.routes||[]).map(r=>({label:(r.id||'')+' · '+(routeNames[r.id]||r.id),value:r.count}))));
  const catalog=card('<div class="dash-card-head"><h2>Bảng metric</h2><p>Mọi field family / coverage / portfolio</p></div>'+metricCatalog(summary,account));
- return pageNav(account.name)+pageHead('Phân tích · '+account.name,esc(account.email||'')+' · workspace '+esc(account.workspace_id||''))+toolbar+scores+days+grain+grid(week+funnelCard,2,'mentor-grid')+grid(topics+routes,2,'mentor-grid')+grid(pillars+places,2,'mentor-grid')+outcomes+catalog+memberQuizCard(account);
+ return pageNav(account.name)+pageHead('Phân tích · '+account.name,esc(account.email||'')+' · workspace '+esc(account.workspace_id||''))+toolbar+scores+sessions+days+grain+grid(week+funnelCard,2,'mentor-grid')+grid(topics+routes,2,'mentor-grid')+grid(pillars+places,2,'mentor-grid')+outcomes+catalog+memberQuizCard(account);
 }
 function authErrorText(code){
  if(code==='name')return 'Cần tên đăng nhập.';

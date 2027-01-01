@@ -145,7 +145,8 @@ export function summarizeWorkspace(workspace,{period='7',now=Date.now(),tz=REPOR
   outcomes:outcomes.slice(-12).reverse(),
   funnel,
   routes:routeCounts(events),
-  days:daySeries(slices,dayKeys(bounds,events,tz,now),tz)
+  days:daySeries(slices,dayKeys(bounds,events,tz,now),tz),
+  sessions:summarizeSessions(events)
  };
 }
 
@@ -167,7 +168,7 @@ function emptySummary(period,bounds,coverage,tz,now){
   },
   portfolio:{enrolled:1,consented:0,fmwp:null,fmwp_rate:null},
   topics:[],places:{cities:[],compared:[],states:[]},pillars:PILLARS.map(p=>({...p,explored:null,prepared:null,next:'Chưa đủ dữ liệu'})),
-  outcomes:[],funnel:{visited:null,active:null,meaningful:null,outcome:null},routes:[],days:[]
+  outcomes:[],funnel:{visited:null,active:null,meaningful:null,outcome:null},routes:[],days:[],sessions:[]
  };
 }
 
@@ -198,6 +199,74 @@ function daySeries(slices,keys,tz){
   const external=daySlices.filter(s=>s.properties.kind==='external_viewer_visible').map(s=>({start:Date.parse(s.started_at),end:Date.parse(s.ended_at)}));
   return {date,visible_minutes:minutes(unionMs(visible)),active_minutes:minutes(unionMs(active)),external_minutes:minutes(unionMs(external))};
  });
+}
+
+export function summarizeSessions(events){
+ const groups=new Map();
+ for(const event of events||[]){
+  const id=String(event?.visit_id||'');
+  if(!id)continue;
+  if(!groups.has(id))groups.set(id,[]);
+  groups.get(id).push(event);
+ }
+ const rows=[];
+ for(const [session_id,list] of groups){
+  const ordered=list.slice().sort((a,b)=>Date.parse(a.occurred_at||a.received_at||'')-Date.parse(b.occurred_at||b.received_at||''));
+  const first=ordered[0]||{};
+  const last=ordered[ordered.length-1]||{};
+  const marker=ordered.find(event=>event.event_name==='session_started')||ordered.find(event=>event.event_name==='workspace_entered')||first;
+  const props=marker?.properties||{};
+  const started_at=first.occurred_at||first.received_at||null;
+  const ended_at=last.ended_at||last.occurred_at||last.received_at||null;
+  const slices=ordered.filter(event=>event.event_name==='time_slice'&&event.properties);
+  const visible=slices.filter(slice=>['active_estimate','visible_quiet','visible_unfocused'].includes(slice.properties.kind)).map(slice=>({start:Date.parse(slice.started_at),end:Date.parse(slice.ended_at)}));
+  const active=slices.filter(slice=>slice.properties.kind==='active_estimate').map(slice=>({start:Date.parse(slice.started_at),end:Date.parse(slice.ended_at)}));
+  const location=String(props.location||[props.city,props.region,props.country].filter(Boolean).join(', '));
+  rows.push({
+   session_id,
+   login_at:props.login_at||started_at,
+   started_at,
+   ended_at,
+   ip:String(props.ip||''),
+   city:String(props.city||''),
+   region:String(props.region||''),
+   country:String(props.country||''),
+   location,
+   screen_minutes:minutes(unionMs(visible)),
+   active_minutes:minutes(unionMs(active))
+  });
+ }
+ return rows.sort((a,b)=>Date.parse(b.started_at||0)-Date.parse(a.started_at||0));
+}
+
+export function mergeSessionRows(derived,stored,{from,to}={}){
+ const byId=new Map();
+ for(const row of derived||[]){
+  if(row?.session_id)byId.set(row.session_id,{...row});
+ }
+ for(const row of stored||[]){
+  const id=String(row?.session_id||'');
+  if(!id)continue;
+  const started=Date.parse(row.started_at||row.login_at||'');
+  if(Number.isFinite(from)&&Number.isFinite(to)&&Number.isFinite(started)&&(started<from||started>=to))continue;
+  const prev=byId.get(id)||{session_id:id};
+  const storedScreen=Number.isFinite(Number(row.screen_time_ms))?minutes(Number(row.screen_time_ms)):row.screen_minutes;
+  const storedActive=Number.isFinite(Number(row.active_time_ms))?minutes(Number(row.active_time_ms)):row.active_minutes;
+  byId.set(id,{
+   session_id:id,
+   login_at:prev.login_at||row.login_at||row.started_at||null,
+   started_at:prev.started_at||row.started_at||null,
+   ended_at:prev.ended_at||row.last_seen_at||row.ended_at||null,
+   ip:prev.ip||row.ip||'',
+   city:prev.city||row.city||'',
+   region:prev.region||row.region||'',
+   country:prev.country||row.country||'',
+   location:prev.location||row.location||[row.city,row.region,row.country].filter(Boolean).join(', '),
+   screen_minutes:Math.max(Number(prev.screen_minutes)||0,Number(storedScreen)||0),
+   active_minutes:Math.max(Number(prev.active_minutes)||0,Number(storedActive)||0)
+  });
+ }
+ return [...byId.values()].sort((a,b)=>Date.parse(b.started_at||0)-Date.parse(a.started_at||0));
 }
 
 function sessionize(events){
